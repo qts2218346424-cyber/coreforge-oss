@@ -1491,6 +1491,7 @@ export default function Quiz({ lockedDomain }: QuizProps = {}) {
     if (view !== 'quiz' || questions.length === 0) return
 
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.isComposing) return
       // 优先响应 ⌘J / Ctrl+J：携带当前题目上下文立即唤起 AI 助手
       if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'j') {
         const curQ = questions[currentIndex]
@@ -1555,11 +1556,26 @@ export default function Quiz({ lockedDomain }: QuizProps = {}) {
           setShowFeedback(prev => !prev)
         }
       }
+      // 6. M 键：标记/取消标记当前题
+      else if (upperKey === 'M') {
+        e.preventDefault()
+        toggleBookmark(curQ.id)
+      }
+      // 7. G 键：快捷打开演草纸工具
+      else if (upperKey === 'G') {
+        e.preventDefault()
+        handleOpenSideTool('scratchpad')
+      }
+      // 8. H 键：快捷打开答题卡/题号盘
+      else if (upperKey === 'H') {
+        e.preventDefault()
+        handleOpenSideTool('palette')
+      }
     }
 
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [view, mode, currentIndex, questions, answers, multiDraft, handleOptionSelect, handleMultiSubmit, advanceQuestion, goToQuestion, handleAskAI])
+  }, [view, mode, currentIndex, questions, answers, multiDraft, handleOptionSelect, handleMultiSubmit, advanceQuestion, goToQuestion, handleAskAI, toggleBookmark, handleOpenSideTool])
 
 
   const handleExitWithOption = useCallback((option: 'save' | 'clear') => {
