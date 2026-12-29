@@ -14,6 +14,7 @@ import { useVaultHealth } from '../hooks/useVaultData'
 import { DefuddlePanel, QueryPanel, FoldPanel, ThinkPanel } from '../components/workflow/SkillPanels'
 import TagManager from '../components/workflow/TagManager'
 import DuplicatesPanel from '../components/workflow/DuplicatesPanel'
+import WorkflowAuditBar from '../components/workflow/WorkflowAuditBar'
 import {
   type PipelineStep, nodeTypes, getLayoutedElements, delay,
 } from '../components/workflow/shared'
@@ -823,6 +824,7 @@ export default function Workflow() {
 
   return (
     <div className="space-y-5 h-full flex flex-col">
+      <WorkflowAuditBar onSelectPipeline={setActivePipeline} />
       {/* Pipeline selector */}
       <div className="flex gap-2 shrink-0 flex-wrap">
         {[
