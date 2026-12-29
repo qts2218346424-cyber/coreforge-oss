@@ -10,13 +10,14 @@ import {
   Link, Table, Hash, Sparkles, Wand2,
   Undo2, Copy, Check, Quote, Strikethrough, Minus, ListOrdered,
   Sigma, Target, Image as ImageIcon, PenTool, MoreHorizontal, FileText,
-  Compass, BookOpen, Download, ListTree, History, LayoutTemplate,
+  Compass, BookOpen, Download, ListTree, History, LayoutTemplate, Link2,
 } from 'lucide-react'
 import ReactMarkdown from 'react-markdown'
 import MarkdownOutlinePanel from '../components/editor/MarkdownOutlinePanel'
 import { extractMarkdownOutline, type MarkdownHeadingItem } from '../utils/markdownOutline'
 import NoteSnapshotDrawer from '../components/editor/NoteSnapshotDrawer'
 import NoteTemplateModal from '../components/editor/NoteTemplateModal'
+import WikilinkAuditDrawer from '../components/editor/WikilinkAuditDrawer'
 import {
   clearNoteSnapshots,
   loadNoteSnapshots,
@@ -271,6 +272,7 @@ export default function Editor() {
   const outlineItems = useMemo(() => extractMarkdownOutline(content), [content])
   const [outlineOpen, setOutlineOpen] = useState(false)
   const [snapshotOpen, setSnapshotOpen] = useState(false)
+  const [wikilinkAuditOpen, setWikilinkAuditOpen] = useState(false)
   const [templateModalOpen, setTemplateModalOpen] = useState(false)
   const [snapshots, setSnapshots] = useState<NoteSnapshot[]>([])
 
@@ -524,6 +526,20 @@ export default function Editor() {
   const paperDocumentRef = useRef<HTMLDivElement>(null)
   const [vaultStats, setVaultStats] = useState<{ totalNotes: number; vaultPath: string } | null>(null)
   const { tree, reload: reloadTree } = useVaultTree()
+  const knownNoteNames = useMemo(() => {
+    const out: string[] = []
+    const walk = (nodes: any[]) => {
+      for (const n of nodes || []) {
+        if (!n) continue
+        if (n.type === 'file' || (!n.children && n.name)) {
+          if (n.name) out.push(String(n.name))
+        }
+        if (Array.isArray(n.children)) walk(n.children)
+      }
+    }
+    walk(tree || [])
+    return out
+  }, [tree])
   const availableFolders = useMemo(() => collectFolders(tree), [tree])
 
   const applyRichHtmlSilently = useCallback((markdown: string) => {
@@ -2059,6 +2075,15 @@ export default function Editor() {
                       </button>
                       <button
                         type="button"
+                        onClick={() => setWikilinkAuditOpen(true)}
+                        title="检查当前笔记中的双向链接是否有效或存在死链"
+                        className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer"
+                      >
+                        <Link2 className="w-3 h-3" />
+                        <span>双链</span>
+                      </button>
+                      <button
+                        type="button"
                         onClick={() => setTemplateModalOpen(true)}
                         title="插入考研结构化模板或生成 Markdown 表格"
                         className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer"
@@ -3266,6 +3291,14 @@ export default function Editor() {
         open={templateModalOpen}
         onClose={() => setTemplateModalOpen(false)}
         onInsertMarkdown={handleInsertTemplateMarkdown}
+      />
+      <WikilinkAuditDrawer
+        open={wikilinkAuditOpen}
+        noteTitle={currentFile?.title || currentFile?.path || '当前笔记'}
+        content={content}
+        knownNoteNames={knownNoteNames}
+        onClose={() => setWikilinkAuditOpen(false)}
+        onInsertMissingChecklist={(md) => handleInsertTemplateMarkdown(md, 'append')}
       />
     </div>
   )
