@@ -10,12 +10,13 @@ import {
   Link, Table, Hash, Sparkles, Wand2,
   Undo2, Copy, Check, Quote, Strikethrough, Minus, ListOrdered,
   Sigma, Target, Image as ImageIcon, PenTool, MoreHorizontal, FileText,
-  Compass, BookOpen, Download, ListTree, History,
+  Compass, BookOpen, Download, ListTree, History, LayoutTemplate,
 } from 'lucide-react'
 import ReactMarkdown from 'react-markdown'
 import MarkdownOutlinePanel from '../components/editor/MarkdownOutlinePanel'
 import { extractMarkdownOutline, type MarkdownHeadingItem } from '../utils/markdownOutline'
 import NoteSnapshotDrawer from '../components/editor/NoteSnapshotDrawer'
+import NoteTemplateModal from '../components/editor/NoteTemplateModal'
 import {
   clearNoteSnapshots,
   loadNoteSnapshots,
@@ -270,6 +271,7 @@ export default function Editor() {
   const outlineItems = useMemo(() => extractMarkdownOutline(content), [content])
   const [outlineOpen, setOutlineOpen] = useState(false)
   const [snapshotOpen, setSnapshotOpen] = useState(false)
+  const [templateModalOpen, setTemplateModalOpen] = useState(false)
   const [snapshots, setSnapshots] = useState<NoteSnapshot[]>([])
 
   useEffect(() => {
@@ -365,6 +367,30 @@ export default function Editor() {
     return false
   })
   const [editorMode, setEditorMode] = useState<'write' | 'markdown'>('write')
+
+  const handleInsertTemplateMarkdown = useCallback((markdown: string, mode: 'cursor' | 'append') => {
+    const snippet = `\n\n${markdown}\n\n`
+    if (mode === 'append') {
+      const next = content ? `${content.replace(/\s+$/, '')}${snippet}` : `${markdown}\n`
+      richSyncSourceRef.current = 'external'
+      setContent(next)
+      applyRichHtmlSilently(next)
+      setSaveMsg('已追加模板内容到笔记末尾')
+      window.setTimeout(() => setSaveMsg(''), 2000)
+      return
+    }
+    const el = ta()
+    if (editorMode === 'markdown' && el) {
+      const start = el.selectionStart
+      const next = content.substring(0, start) + snippet + content.substring(el.selectionEnd)
+      setContent(next)
+      window.setTimeout(() => { el.selectionStart = el.selectionEnd = start + snippet.length }, 0)
+    } else {
+      execRich('insertText', snippet)
+    }
+    setSaveMsg('已插入到当前光标处')
+    window.setTimeout(() => setSaveMsg(''), 2000)
+  }, [content, editorMode])
 
   const handleJumpToHeading = useCallback((item: MarkdownHeadingItem) => {
     setOutlineOpen(false)
@@ -2031,6 +2057,15 @@ export default function Editor() {
                         <History className="w-3 h-3" />
                         <span>快照 ({snapshots.length})</span>
                       </button>
+                      <button
+                        type="button"
+                        onClick={() => setTemplateModalOpen(true)}
+                        title="插入考研结构化模板或生成 Markdown 表格"
+                        className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer"
+                      >
+                        <LayoutTemplate className="w-3 h-3" />
+                        <span>模板/表格</span>
+                      </button>
                     </>
                   ) : (
                     <div className="flex flex-wrap items-center gap-1.5 min-w-0">
@@ -3226,6 +3261,11 @@ export default function Editor() {
         onCreateSnapshot={handleCreateManualSnapshot}
         onRestoreSnapshot={handleRestoreSnapshot}
         onClearSnapshots={handleClearCurrentSnapshots}
+      />
+      <NoteTemplateModal
+        open={templateModalOpen}
+        onClose={() => setTemplateModalOpen(false)}
+        onInsertMarkdown={handleInsertTemplateMarkdown}
       />
     </div>
   )
