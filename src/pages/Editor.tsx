@@ -1251,6 +1251,25 @@ export default function Editor() {
           setTimeout(() => { el.selectionStart = el.selectionEnd = start + stamp.length }, 0)
         }
       }
+    } else if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'c') {
+      e.preventDefault()
+      const fence = '```\n\n```'
+      if (editorMode === 'write') {
+        execRich('insertText', fence)
+      } else {
+        const el = ta()
+        if (el) {
+          const start = el.selectionStart
+          const selected = content.substring(start, el.selectionEnd)
+          const insertText = selected ? `\`\`\`\n${selected}\n\`\`\`` : fence
+          const newContent = content.substring(0, start) + insertText + content.substring(el.selectionEnd)
+          setContent(newContent)
+          setTimeout(() => {
+            const cursor = selected ? start + insertText.length : start + 4
+            el.selectionStart = el.selectionEnd = cursor
+          }, 0)
+        }
+      }
     } else if (e.key === 'Tab') {
       e.preventDefault()
       if (editorMode === 'write') {
