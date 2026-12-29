@@ -41,6 +41,8 @@ import ScoreGapCard from '../components/score/ScoreGapCard'
 import QuestPipelineBar from '../components/dashboard/QuestPipelineBar'
 import { getQuestionCounts } from '../data/questionCounts'
 import { getDailyPomodoroStats, onDailyPomodoroStatsUpdate } from '../utils/pomodoroSync'
+import ReadinessIndexCard from '../components/study/ReadinessIndexCard'
+import { computeReadinessIndex } from '../features/study/readinessIndex'
 
 // 模块级 SWR 快照缓存，确保跨路由切回首页 0ms 秒显不闪烁
 let cachedProgressOverview: StudyProgressOverview | null = null
@@ -1502,6 +1504,17 @@ export default function Dashboard() {
           loading={healthLoading || !report}
         />
       </section>
+      <ReadinessIndexCard
+        result={computeReadinessIndex({
+          dailyFocusMinutes: dailyFocus.minutes,
+          targetFocusMinutes: 120,
+          tasksDone: dailyFocus.count > 0 ? Math.min(3, dailyFocus.count) : 0,
+          tasksTotal: 3,
+          recentAccuracyPct: healthScore > 0 ? healthScore : null,
+          pendingMistakes: 0,
+          dueFlashcards: 0,
+        })}
+      />
       </div>
     </div>
   )
