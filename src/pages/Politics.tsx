@@ -35,6 +35,7 @@ import {
   type PoliticsQuestionMeta,
   type PoliticsSessionRecord,
 } from '../components/politics/politicsQuizTypes'
+import TimelineDrillDrawer from '../components/politics/TimelineDrillDrawer'
 import {
   Landmark,
   MapPin,
@@ -1390,6 +1391,14 @@ export default function Politics() {
               : 'bento-card bg-white border-amber-200/80 shadow-xs text-slate-800'
           }`}
         >
+          <TimelineDrillDrawer
+            items={ENHANCED_HISTORY_TIMELINE_ITEMS}
+            isCinema={isCinemaTimeline}
+            onJumpToYear={(yr) => {
+              setActiveYear(yr)
+              setActiveYearEventIdx(0)
+            }}
+          />
           {/* ── 顶部大屏标题与分类导航条 ── */}
           <div
             className={`flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b ${
