@@ -13,6 +13,8 @@ import {
   ChevronRight,
   Sparkles,
   Star,
+  Copy,
+  Check,
   ArrowLeft,
   ArrowRight,
   Lightbulb,
@@ -245,6 +247,38 @@ export default function Quiz({ lockedDomain }: QuizProps = {}) {
   const [resultExpandedPassages, setResultExpandedPassages] = useState<Set<string>>(new Set())
   const [blankInput, setBlankInput] = useState('')
   const [showFeedback, setShowFeedback] = useState(false)
+  const [questionCopiedId, setQuestionCopiedId] = useState<string | null>(null)
+
+  const handleCopyCurrentQuestion = useCallback(async (q: ActiveQuizQuestion) => {
+    const parts: string[] = [q.question]
+    if (q.options) {
+      const optLines = Object.entries(q.options)
+        .filter(([, v]) => Boolean(v))
+        .map(([k, v]) => `${k}. ${v}`)
+      if (optLines.length > 0) parts.push(optLines.join('\n'))
+    }
+    const text = parts.join('\n\n')
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text)
+      } else {
+        const ta = document.createElement('textarea')
+        ta.value = text
+        ta.style.position = 'fixed'
+        ta.style.opacity = '0'
+        document.body.appendChild(ta)
+        ta.select()
+        document.execCommand('copy')
+        document.body.removeChild(ta)
+      }
+      setQuestionCopiedId(q.id)
+      window.setTimeout(() => {
+        setQuestionCopiedId(prev => (prev === q.id ? null : prev))
+      }, 1800)
+    } catch {
+      setQuestionCopiedId(null)
+    }
+  }, [])
   const [showSteps, setShowSteps] = useState(false)
   const [expandedResultIds, setExpandedResultIds] = useState<Set<string>>(new Set())
   const [timeElapsed, setTimeElapsed] = useState(0)
@@ -3836,8 +3870,22 @@ export default function Quiz({ lockedDomain }: QuizProps = {}) {
                   </button>
 
                   <button
+                    type="button"
+                    onClick={() => handleCopyCurrentQuestion(currentQ)}
+                    title={questionCopiedId === currentQ.id ? '已复制题干与选项' : '复制题干与选项（方便粘贴至 Obsidian 或微信提问）'}
+                    aria-label="复制题干与选项"
+                    className={`p-1.5 rounded-xl transition-colors cursor-pointer shrink-0 ${
+                      questionCopiedId === currentQ.id
+                        ? 'text-emerald-600 bg-emerald-50'
+                        : 'text-slate-400 hover:text-slate-600 hover:bg-slate-100'
+                    }`}
+                  >
+                    {questionCopiedId === currentQ.id ? <Check size={16} /> : <Copy size={16} />}
+                  </button>
+
+                  <button
                     onClick={() => toggleBookmark(currentQ.id)}
-                    title={isBookmarked ? '已收入「好题收藏夹」，点击取消收藏' : '收藏到「好题收藏夹」（跨场次永久留存，可在首页查看专刷）'}
+                    title={isBookmarked ? '已收入「好题收藏夹」，点击取消收藏（快捷键 M）' : '收藏到「好题收藏夹」（跨场次永久留存，快捷键 M）'}
                     className={`p-1.5 rounded-xl transition-colors cursor-pointer shrink-0 ${
                       isBookmarked ? 'text-amber-500 bg-amber-50' : 'text-slate-400 hover:text-slate-600 hover:bg-slate-100'
                     }`}
