@@ -36,6 +36,7 @@ import {
   type PoliticsSessionRecord,
 } from '../components/politics/politicsQuizTypes'
 import TimelineDrillDrawer from '../components/politics/TimelineDrillDrawer'
+import SubjectiveRubricGraderCard from '../components/politics/SubjectiveRubricGraderCard'
 import {
   Landmark,
   MapPin,
@@ -3024,6 +3025,7 @@ export default function Politics() {
          ========================================================================= */}
       {activeTab === 'matrices' && (
         <div className="space-y-4">
+          <SubjectiveRubricGraderCard />
           <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
             {COMPARISON_MATRICES.map((m) => (
               <button
