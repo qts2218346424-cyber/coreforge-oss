@@ -8,6 +8,8 @@ import {
   Check,
   AlertTriangle,
   ArrowRightLeft,
+  Eye,
+  EyeOff,
 } from 'lucide-react'
 import { formatTime } from '../utils'
 
@@ -44,8 +46,10 @@ export default function QuizTimerControl({
   onResetTimer,
 }: QuizTimerControlProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [hideDigits, setHideDigits] = useState(false)
   const [customInput, setCustomInput] = useState(String(timeLimitMinutes || 180))
   const menuRef = useRef<HTMLDivElement>(null)
+  const baseTitleRef = useRef<string>('')
 
   const totalLimitSec = Math.max(1, (timeLimitMinutes || 180) * 60)
   const remainingSec = Math.max(0, totalLimitSec - timeElapsed)
@@ -59,7 +63,7 @@ export default function QuizTimerControl({
     remainingSec > 5 * 60 &&
     remainingSec <= 15 * 60
 
-  // 点击外部收起弹出菜单
+  // 点击外部或按 Escape 收起弹出菜单
   useEffect(() => {
     if (!isMenuOpen) return
     const handleClickOutside = (e: MouseEvent) => {
@@ -67,9 +71,38 @@ export default function QuizTimerControl({
         setIsMenuOpen(false)
       }
     }
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsMenuOpen(false)
+    }
     document.addEventListener('mousedown', handleClickOutside)
-    return () => document.removeEventListener('mousedown', handleClickOutside)
+    document.addEventListener('keydown', handleEsc)
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside)
+      document.removeEventListener('keydown', handleEsc)
+    }
   }, [isMenuOpen])
+
+  // 模考倒计时实时同步至浏览器标签页标题，暂停/退出时精确还原
+  useEffect(() => {
+    if (!baseTitleRef.current) {
+      baseTitleRef.current = document.title
+    }
+    if (isExamMode && !isPaused && timerMode === 'countdown') {
+      document.title = isOvertime
+        ? `⚠ 超时 +${formatTime(overtimeSec)} · 模考中 · CoreForge 研核`
+        : `⏳ ${formatTime(remainingSec)} · 模考中 · CoreForge 研核`
+    } else if (baseTitleRef.current) {
+      document.title = baseTitleRef.current
+    }
+  }, [isExamMode, isPaused, timerMode, isOvertime, overtimeSec, remainingSec])
+
+  useEffect(() => {
+    return () => {
+      if (baseTitleRef.current) {
+        document.title = baseTitleRef.current
+      }
+    }
+  }, [])
 
   const handleApplyCustomMinutes = (e: React.FormEvent) => {
     e.preventDefault()
@@ -126,12 +159,29 @@ export default function QuizTimerControl({
           </span>
 
           <span className={`font-mono text-xs tabular-nums ${textStyle}`}>
-            {isOvertime
+            {hideDigits && !isUrgent && !isOvertime
+              ? '专注中'
+              : isOvertime
               ? `+${formatTime(overtimeSec)}`
               : timerMode === 'countdown'
               ? formatTime(remainingSec)
               : formatTime(timeElapsed)}
           </span>
+        </button>
+
+        {/* 防焦虑：一键隐藏/显示倒计时数字（临近结束 5 分钟或超时自动显露） */}
+        <button
+          type="button"
+          onClick={() => setHideDigits(v => !v)}
+          className="p-1 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-black/5 active:scale-90 transition-all cursor-pointer"
+          title={hideDigits ? '显示时间数字' : '防焦虑：隐藏时间数字（最后 5 分钟自动显现）'}
+          aria-label={hideDigits ? '显示时间数字' : '隐藏时间数字'}
+        >
+          {hideDigits ? (
+            <Eye className="w-3 h-3 text-indigo-600" />
+          ) : (
+            <EyeOff className="w-3 h-3 text-slate-500" />
+          )}
         </button>
 
         {/* 暂停 / 恢复 快速控制微按钮 */}
