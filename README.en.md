@@ -8,9 +8,9 @@
 
 # CoreForge · Open Source (coreforge-oss)
 
-**Open-Source Local-First AI Study OS & Obsidian-Native Cognitive Brain**
+**Practice past papers, review mistakes, and connect your notes in one local workspace.**
 
-<sub>Zero login · Free forever (MIT) · Native Obsidian <code>.md</code> · Works offline without API keys</sub>
+<sub>MIT licensed · No login · Reads and writes Obsidian Markdown · Practice offline without API keys</sub>
 
 <br />
 <br />
@@ -47,37 +47,58 @@
   <img src="docs/media/cover_flagship_16x9.png" width="100%" alt="CoreForge Flagship Demo Cover" />
 </a>
 
-<sub>📺 <a href="docs/media/coreforge_flagship_demo.mp4"><b>Watch / Download Full Demo Video (16:9 · 5:02 · 720p H.264)</b></a> · Interactive labs, past papers, Obsidian WikiLinks, and cognitive AI tutors in one private workspace</sub>
+<sub>📺 <a href="docs/media/coreforge_flagship_demo.mp4"><b>Watch the full demo (5:02)</b></a> · The video also shows features from the hosted edition.</sub>
 
 </div>
 
 <br />
 
 > [!TIP]
-> **Want to try it right now with zero setup?** Open the official hosted edition at [**https://claudexxb.online**](https://claudexxb.online) and click the one-second guest preview on desktop, tablet, or phone (the hosted service is privately maintained separately from this MIT repository).
+> **Which edition should I use?** Choose this repository for local Obsidian notes and offline practice. For structured courses, account-based workspaces, or multi-step Jarvis tasks, try the separately maintained [web edition](https://claudexxb.online).
 
 > [!NOTE]
-> **Version guide:** `main` is now at **`v2.1.0`** (with L1–L5 bi-temporal memory, 6-role team consultation, rollback-safe Bayesian evolution, Study Center, and 4 rebuilt exam-trap math labs). The existing `v1.8.1` Windows installer predates these upgrades — run from source or Docker below to try the latest release code, or preview online first.
+> **Windows installer available:** [Download CoreForge-Setup-2.1.0.exe](https://github.com/qts2218346424-cyber/coreforge-oss/releases/download/v2.1.0/CoreForge-Setup-2.1.0.exe) · [Release notes](https://github.com/qts2218346424-cyber/coreforge-oss/releases/tag/v2.1.0). The installer matches the release tag. For later changes, run `main` from source or build the Docker image from that checkout.
+
+## Recent updates · 2026-12-29
+
+- **`v2.1.0`**: Find weak topics in the dashboard and knowledge graph. Check your reasoning in four labs covering Taylor expansions, polar coordinates, eigenvalues, and solids of revolution. Review and memory summaries now preserve formula boundaries when shortening text.
+- **On `main` since the release**: Simplified local model settings and reorganized the [documentation](docs/README.md) and [content tools](scripts/README.md). The repository is now [coreforge-oss](https://github.com/qts2218346424-cyber/coreforge-oss). Check your remote URL if you have an older clone.
+
+### New controls at a glance
+
+These features landed **after** the Windows `v2.1.0` release. To try them now, follow the [quick start](#-30-second-quick-start) to run or build from `main`.
+
+| Page | How to use it |
+| --- | --- |
+| [Study plan](src/pages/StudyPlan.tsx) | Copy the daily checklist as Markdown and paste it into an Obsidian daily note. |
+| [Practice and mock exams](src/pages/Quiz.tsx) | `M` toggles a bookmark, `G` opens the scratchpad, and `H` opens the question navigator. Copy a question with its options, or hide the timer digits until the final five minutes. |
+| [Bookmarks](src/features/quiz/components/BookmarkedQuestionsHubView.tsx) | Filter the list, then shuffle it for practice or export the results as Markdown. |
+| [Notes](src/pages/Editor.tsx) | Check text length and estimated reading time, copy the full note, or export a `.md` file. Expand or collapse the entire file tree. Use `Esc` to clear search or close the AI edit result. |
+| [Focus timer](src/pages/Pomodoro.tsx) | `Space` starts or pauses, `R` resets, `1 / 2 / 3` selects focus, short break, or long break, and `M` toggles sound. The tab title shows the time. |
+| [Study music](src/pages/Music.tsx) | `Space` plays or pauses, `← / P` goes back, `→ / N` skips ahead, and `M` toggles mute. The tab title shows the current track. |
+| [Interview practice](src/pages/Retest.tsx) | Draw a random question from the filtered list, prioritizing other questions you have yet to master. Copy your generated English self-introduction in one click. |
+
+**Editor shortcuts:** Hold `Ctrl + Shift` (`⌘ + Shift` on Mac) and press `T` for a checkbox, `D` for a timestamp, or `C` for a code block. In Markdown source mode, the code block wraps the selected text. Some browsers reserve these shortcuts.
 
 ---
 
 ## 🎯 Why CoreForge?
 
-**Question banks only sell problems, note apps only store text, and AI chats forget everything next session.** CoreForge weaves systematic lessons, interactive exam-trap labs, past papers, cognitive memory, and Obsidian WikiLinks into one **local-first** learning flywheel.
+Finish a paper, record why you missed a question in a local note, link it to a study guide, and revisit it in the review queue. Start in the Study Center with a guide or a missed question.
 
 <table>
   <tr>
     <td align="center" width="25%">
-      <h3>192 Lessons</h3>
-      <sub>7 Subjects · 242 Syllabus Checkpoints</sub>
+      <h3>37 English papers</h3>
+      <sub>20 English I · 17 English II</sub>
     </td>
     <td align="center" width="25%">
       <h3>29 Labs</h3>
-      <sub>Optical Bench + 4 Math Trap Sandboxes</sub>
+      <sub>Includes four interactive math labs</sub>
     </td>
     <td align="center" width="25%">
       <h3>84 Papers / 2,328 Qs</h3>
-      <sub>1987–2026 Exams + 37 English + 237 Events</sub>
+      <sub>Math &amp; CS408 · 78 past papers + 6 mocks</sub>
     </td>
     <td align="center" width="25%">
       <h3>L1–L5 + 6 Roles</h3>
@@ -90,7 +111,7 @@
 | :--- | :---: | :---: | :---: | :--- |
 | **Data Ownership & Login** | ❌ Cloud silos, login wall | ⚠️ Closed SQLite DB | ✅ Local `.md` | ✅ **100% local `.md` + SQLite, zero login** |
 | **AI Memory & Cost** | ❌ Paywalls, stateless chat | ❌ No native AI loop | ⚠️ Fragile plugin setup | ✅ **L1–L5 + CLI / LM Studio / BYO API / Zero-AI core** |
-| **CS408 / Math Intuition** | ❌ Static text / videos | ❌ Text cards only | ❌ External sites needed | ✅ **29 Optical Bench + 4 exam-trap math labs** |
+| **CS408 / Math Intuition** | ❌ Static text / videos | ❌ Needs plugins | ❌ External sites needed | ✅ **29 labs, including four math labs** |
 | **Practice & Review Loop** | ⚠️ Disconnected silos | ⚠️ High card friction | ❌ No native scheduler | ✅ **Vector scratchpad + 5 alerts + SM-2 + flow graph** |
 | **Customization Depth** | ❌ Fixed UI | ⚠️ Card templates only | ⚠️ Plugin conflicts | ✅ **12 module toggles · `AGENTS.md` · live SM-2 & CSS** |
 
@@ -98,7 +119,7 @@
 
 ## 📸 Visual Tour
 
-### 1. 🔬 29 Optical Bench & 4 Exam-Trap Math Labs
+### 1. 🔬 29 interactive labs, including four math labs
 
 - **Learn by manipulating systems**: Covers AVL four-rotation, KMP automata, Cache mapping, two-level paging, PV semaphores, TCP congestion control, and IEEE 754 with 4 optical themes and 3 viewport presets.
 - **4 rebuilt math exam-trap sandboxes**: Taylor cancellation warnings, polar bound sweeping with missing-`r` error comparison, draggable eigenvalue magnetic snapping, and disc-vs-shell selection quizzes.
@@ -127,9 +148,9 @@
   </tr>
 </table>
 
-### 3. 🎯 84 Past Exam Papers × Flow Mastery Graph
+### 3. 🎯 Past papers, mock exams, scratchpad, and knowledge graph
 
-- **Full exam archive & drills**: 1987–2026 Math I/II & CS408 papers, `288` tiered CS408 drills, `18` C/C++ coding sandbox tasks, `1,022` Math problems, and `570` MCQ + `50` essay Politics analyses.
+- **[Math and CS408 papers](src/data/examPapers/index.ts)**: 40 Math I, 20 Math II, and 18 CS408 past papers, plus 6 Math I mock exams. These 84 papers contain 2,328 questions. English papers are counted separately.
 - **Unbounded vector scratchpad**: Annotate straight over stems with palm/scroll locks, permanent favorites, and `1/3/7/15`-day SM-2 re-tests.
 - **Flow mastery graph & first-aid cabin**: 240° readiness gauge, Bezier arcs, outer mastery rings, and Red / Yellow / Green concept triage linked straight to drills and labs.
 
@@ -140,8 +161,8 @@
       <p align="center"><sub><b>Mastery Heatmap Graph</b> · Weak-spot triage & first-aid jump</sub></p>
     </td>
     <td width="50%">
-      <img src="docs/screenshots/oss_04_quiz_center.png" width="100%" alt="CoreForge 84 Past Exam Papers Center" />
-      <p align="center"><sub><b>Past Exam Center</b> · 84 papers · year & track filtering</sub></p>
+      <img src="docs/screenshots/oss_04_quiz_center.png" width="100%" alt="Math and CS408 exam center" />
+      <p align="center"><sub><b>Exam center</b> · Filter Math and CS408 papers by year and type</sub></p>
     </td>
   </tr>
 </table>
@@ -235,7 +256,7 @@ flowchart TB
 
 Open [**https://claudexxb.online**](https://claudexxb.online) for a one-second guest preview with zero local setup (hosted platform source is privately maintained).
 
-#### Option 2 · 💻 Run from Source (`Node.js >= 24` · latest `v2.1.0`)
+#### Option 2 · 💻 Run from Source (`Node.js >= 24` · `main` branch)
 
 ```bash
 git clone https://github.com/qts2218346424-cyber/coreforge-oss.git && cd coreforge-oss
@@ -257,7 +278,7 @@ Open [http://localhost:3001](http://localhost:3001). `./data` maps to `/data` an
 
 #### Option 4 · 🪟 Windows Desktop Installer
 
-Download from [**GitHub Releases**](https://github.com/qts2218346424-cyber/coreforge-oss/releases/latest) (helpers in [`scripts/windows/`](scripts/windows/)). Because builds are unsigned, click **"More info" → "Run anyway"** on SmartScreen prompts. Back up `data/coreforge.sqlite`, your Vault, and config before upgrading.
+Under **Assets** on the [v2.1.0 release page](https://github.com/qts2218346424-cyber/coreforge-oss/releases/tag/v2.1.0), choose `CoreForge-Setup-2.1.0.exe`. You do not need the `.blockmap` file. Before upgrading, close the app and back up your vault, database, and configuration. [Windows helper scripts](scripts/windows/)
 
 <details>
 <summary>🔧 <strong>Expand developer commands & 7 live Developer Hub toggles</strong></summary>
@@ -292,8 +313,8 @@ Inside **Settings → Developer & Customization**, all 7 dimensions apply live w
 
 - [x] **v1.8.x** — 29 Optical Bench labs, unbounded vector scratchpad, essay OCR grading, Developer Hub & lossless Markdown round-trip
 - [x] **v2.0.0** — L1–L5 cognitive memory, 6-role collaboration, rollback-safe Bayesian loop, Agent Runtime & Study Center
-- [x] **v2.1.0** — Five pioneering paradigms, upgraded visualizations, 4 rebuilt math trap labs, math-safe truncation & streamlined engines
-- [ ] **v2.1.x Desktop** — Ship updated Windows installer synced with `v2.1.0+` and expand macOS / Linux build guides
+- [x] **v2.1.0** — Dashboard updates, four interactive math labs, formula rendering fixes, and a [Windows installer](https://github.com/qts2218346424-cyber/coreforge-oss/releases/tag/v2.1.0)
+- [ ] **Desktop** — Expand the macOS and Linux build guides
 - [ ] **Community Bank** — Grow university-specific past papers, errata reviews, and new CS408 / Math trap labs
 - [ ] **Modular Packages** — Gradually extract `learning-memory-core` and `hitl-bayesian-coach` into standalone packages
 
@@ -303,12 +324,12 @@ Inside **Settings → Developer & Customization**, all 7 dimensions apply live w
 
 <details>
 <summary><strong>1. Is CoreForge really free forever with no login wall?</strong></summary>
-Yes. Under the MIT license, all local features — lessons, 29 labs, past exams, L1–L5 memory, 5 Study Center reminders, SM-2 flashcards, and Obsidian sync — are free forever with no accounts or paywalls.
+The open-source edition uses the MIT license. Local guides, labs, practice, reminders, flashcards, and notes require no account. Third-party model providers may charge for usage.
 </details>
 
 <details>
 <summary><strong>2. Can I use it without any cloud API keys?</strong></summary>
-Yes. Zero-AI offline mode supports lessons, labs, quizzes, review queues, reminders, and notes 100% locally. For AI tutoring, bridge local CLIs (Claude Code / Codex / Antigravity) or a local LM Studio server.
+Yes. Guides, labs, practice, review queues, reminders, and notes work locally. For AI tutoring, connect a local CLI, LM Studio, or your own API provider.
 </details>
 
 <details>

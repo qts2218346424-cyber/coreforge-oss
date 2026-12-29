@@ -8,9 +8,9 @@
 
 # CoreForge 研核 · 开源版（coreforge-oss）
 
-**开源免费的本地优先 AI 考研工作台 & Obsidian 双链认知大脑**
+**把真题、错题、闪卡和双链笔记放在同一个本地工作台。**
 
-<sub>免登录 · 零收费 · 原生兼容 Obsidian <code>.md</code> · 无 API Key 也能离线运行</sub>
+<sub>MIT 开源 · 无需登录 · 直接读写 Obsidian Markdown · 无 API Key 也能练习</sub>
 
 <br />
 <br />
@@ -47,29 +47,50 @@
   <img src="docs/media/cover_flagship_16x9.png" width="100%" alt="CoreForge 研核完整旗舰发布会大片封面" />
 </a>
 
-<sub>📺 <a href="docs/media/coreforge_flagship_demo.mp4"><b>点击观看 / 下载完整演示大片（16:9 · 5 分 02 秒 · 720p H.264）</b></a> · 系统课堂、光学实验台、真题演练、双链笔记与 AI 伴学一站贯通</sub>
+<sub>📺 <a href="docs/media/coreforge_flagship_demo.mp4"><b>观看完整演示（5 分 02 秒）</b></a> · 视频包含网页版场景，开源版功能以本仓库为准。</sub>
 
 </div>
 
 <br />
 
 > [!TIP]
-> **想立刻试用？无需安装任何环境！** 直接打开官方托管在线体验版 [**https://claudexxb.online**](https://claudexxb.online)，点击 **「⚡ 1 秒免注册体验」**，电脑 / 平板 / 手机打开即用（在线托管服务代码私有维护，与本 MIT 开源单机版独立运行）。
+> **选哪个版本？** 在本机管理 Obsidian 笔记、离线练习，请使用开源版。系统课堂、账号空间和小维斯多步任务请看独立维护的 [网页版](https://claudexxb.online)。
 
 > [!NOTE]
-> **版本指引**：本仓库 `main` 分支已进化至 **`v2.1.0`**（含 L1–L5 双时序认知记忆、六师星轨会诊、可回滚贝叶斯进化闭环、主动陪学中心与四大高数真题排雷台）；Releases 中已有的 `v1.8.1` Windows 安装包早于上述更新，体验最新开源版请使用下方 **源码 / Docker 一键启动**，或先点上方在线试用。
+> **Windows 安装包已发布**：[下载 CoreForge-Setup-2.1.0.exe](https://github.com/qts2218346424-cyber/coreforge-oss/releases/download/v2.1.0/CoreForge-Setup-2.1.0.exe) · [查看 v2.1.0 发布页](https://github.com/qts2218346424-cyber/coreforge-oss/releases/tag/v2.1.0)。安装包对应发布标签；体验发布后的改动请使用 `main` 源码或从源码构建 Docker 镜像。
+
+## 最近更新 · 2026-12-29
+
+- **`v2.1.0`**：在学情看板和知识图谱中定位薄弱点；用泰勒展开、极坐标、特征值和旋转体四个实验核对解题步骤。修复错题与记忆摘要中公式被截断的显示问题。
+- **发布后的 `main`**：精简本地模型设置，整理 [架构与部署文档](docs/README.md) 和 [题库维护脚本](scripts/README.md)。仓库统一命名为 [coreforge-oss](https://github.com/qts2218346424-cyber/coreforge-oss)，已有克隆请核对远端地址。
+
+### 新操作速查
+
+以下功能在 Windows `v2.1.0` 发布后合入。想立即体验，请按[快速上手](#-30-秒快速上手)从 `main` 运行或构建。
+
+| 页面 | 怎么用 |
+| --- | --- |
+| [学习计划](src/pages/StudyPlan.tsx) | 一键复制当天的 Markdown 清单，粘贴到 Obsidian 日记里。 |
+| [刷题与模考](src/pages/Quiz.tsx) | `M` 收藏或取消收藏，`G` 打开演草纸，`H` 打开答题卡。可复制题干与选项，也可隐藏计时数字；倒计时最后 5 分钟自动显示。 |
+| [好题收藏夹](src/features/quiz/components/BookmarkedQuestionsHubView.tsx) | 筛选后乱序专练，或把当前结果导出为 Markdown 清册。 |
+| [笔记编辑器](src/pages/Editor.tsx) | 查看字数与预计阅读时长，复制全文或导出 `.md`。文件树可全部展开或折叠，`Esc` 清空搜索或关闭 AI 编辑结果。 |
+| [番茄钟](src/pages/Pomodoro.tsx) | `空格` 开始或暂停，`R` 重置，`1 / 2 / 3` 切换专注、短休、长休，`M` 切换声音。标签页同步显示时间。 |
+| [自习声场](src/pages/Music.tsx) | `空格` 播放或暂停，`← / P` 上一首，`→ / N` 下一首，`M` 静音。播放时标签页显示曲名。 |
+| [复试模拟](src/pages/Retest.tsx) | 「抽签」优先抽取当前筛选范围内未掌握的其他题目；生成英语自我介绍后可一键复制演讲稿。 |
+
+**编辑器快捷键**：按住 `Ctrl + Shift`（Mac 用 `⌘ + Shift`），再按 `T` 插入复选框、`D` 插入时间戳、`C` 插入代码块。Markdown 源码模式支持将选中的文字包进代码块。部分浏览器会优先处理这些组合键。
 
 ---
 
 ## 🎯 为什么考研人与开发者都在用 CoreForge？
 
-**刷题软件只卖题目，笔记软件只存文本，大模型聊完就忘。** CoreForge 把「系统学透 → 交互排雷 → 真题演练 → 认知记忆自进化 → 双链复利」拧成同一条**本地优先**的学习飞轮。
+做完一套试卷，把错因写进本地笔记，关联讲义，再按复习队列重测。首次使用可以先打开**研学中心**，选一份讲义或一道错题试试。
 
 <table>
   <tr>
     <td align="center" width="25%">
-      <h3>192 节</h3>
-      <sub>7 科图文交互课 · 242 条官方考纲</sub>
+      <h3>37 套英语真题</h3>
+      <sub>英语一 20 套 · 英语二 17 套</sub>
     </td>
     <td align="center" width="25%">
       <h3>29 个</h3>
@@ -77,7 +98,7 @@
     </td>
     <td align="center" width="25%">
       <h3>84 套 / 2,328 题</h3>
-      <sub>1987–2026 真题 + 37 套英语 + 237 史纲</sub>
+      <sub>数学与 408 · 78 套真题 + 6 套模拟</sub>
     </td>
     <td align="center" width="25%">
       <h3>L1–L5 + 6 师</h3>
@@ -90,7 +111,7 @@
 | :--- | :---: | :---: | :---: | :--- |
 | **数据主权与登录门槛** | ❌ 锁在云端、需登录 | ⚠️ 封闭数据库 | ✅ 本地 `.md` | ✅ **100% 本地 `.md` + SQLite，免登录零收费** |
 | **AI 记忆与成本** | ❌ 按月限额、聊完即忘 | ❌ 无原生 AI 闭环 | ⚠️ 需多插件拼 API | ✅ **L1–L5 记忆 + 本机 CLI / LM Studio / 自备 API / 零 AI 核心** |
-| **408 / 高数原理可视化** | ❌ 静态文字或录播 | ❌ 仅文本卡片 | ❌ 需外跳网页 | ✅ **29 个光学实验台 + 4 大高数真题排雷台** |
+| **408 / 数学原理可视化** | ❌ 静态文字或录播 | ❌ 需插件拼装 | ❌ 需外跳网页 | ✅ **29 个实验台，含 4 个数学实战台** |
 | **刷题与抗遗忘闭环** | ⚠️ 笔记题库割裂 | ⚠️ 制卡成本极高 | ❌ 无标准化排期 | ✅ **无界演草纸 + 5 类陪学提醒 + SM-2 + 光流图谱** |
 | **可定制深度** | ❌ 固定 UI | ⚠️ 仅改卡片模板 | ⚠️ 插件易冲突 | ✅ **12 模块显隐 · 规则文件注入 · SM-2 参数热生效** |
 
@@ -98,7 +119,7 @@
 
 ## 📸 核心能力与实机展墙
 
-### 1. 🔬 29 个光学实验台 × 四大高数真题排雷台
+### 1. 🔬 29 个交互实验台，含 4 个数学实战台
 
 - **告别死记硬背**：覆盖 AVL 四旋、KMP 状态机、Cache 映射、两级页表、PV 信号量、TCP 拥塞控制与 IEEE 754，支持四套光学主题与「小窗 / 标准 / 全屏」三档视窗单步回放。
 - **4 大考研数学真题排雷实战台**：泰勒首项抵消红灯预警、极坐标穿线定限与漏乘 `r` 量化对比、特征值拖拽磁吸、旋转体圆盘/柱壳选法台，均内置即场自测。
@@ -127,9 +148,9 @@
   </tr>
 </table>
 
-### 3. 🎯 84 套真题演草纸 × 光流知识星图与急救舱
+### 3. 🎯 真题与模拟卷、演草纸和知识图谱
 
-- **84 套真题整卷 + 分层专项**：涵盖 1987–2026 数一 / 数二 / 408 整卷、408 章节分层精练 `288` 题 & 第 42 题 C/C++ 沙盒 `18` 题、数学 `1,022` 题、政治 `570` 选择 + `50` 主观真题精解。
+- **[数学与 408 整卷](src/data/examPapers/index.ts)**：数一真题 40 套、数二真题 20 套、408 真题 18 套，另有数一模拟卷 6 套。合计 84 套、2,328 题，英语真题单独统计。
 - **无界矢量演草纸与好题收藏**：原题区直接手写批注、防掌压/防滚轮穿透，联动 `1/3/7/15` 天重测与好题永久收藏夹。
 - **光流知识星图与考纲热力阵**：240° 综合就绪仪表盘 + 贝塞尔弧线与外圈掌握度进度环，按红 / 黄 / 绿定位薄弱点，一键直达 3 步急救舱或对应实验台。
 
@@ -140,8 +161,8 @@
       <p align="center"><sub><b>掌握度热力图谱</b> · 红黄绿定位薄弱点 · 一键急救舱</sub></p>
     </td>
     <td width="50%">
-      <img src="docs/screenshots/oss_04_quiz_center.png" width="100%" alt="CoreForge 84 套真题整卷与模考大厅" />
-      <p align="center"><sub><b>真题整卷大厅</b> · 84 套真题模拟 · 年份卷种多维筛选</sub></p>
+      <img src="docs/screenshots/oss_04_quiz_center.png" width="100%" alt="数学与 408 整卷和模考大厅" />
+      <p align="center"><sub><b>整卷大厅</b> · 按年份和卷种筛选数学与 408 试卷</sub></p>
     </td>
   </tr>
 </table>
@@ -211,7 +232,7 @@
 flowchart TB
     subgraph CORE["CoreForge 本地优先内核（Obsidian Vault + 独立 SQLite Worker）"]
         direction LR
-        V["Obsidian .md<br/>chokidar 双向同步"] <--> W["无损工作台<br/>KaTeX / 29 实验台 / 84 真题"]
+        V["Obsidian .md<br/>chokidar 双向同步"] <--> W["无损工作台<br/>KaTeX / 29 实验台 / 84 套整卷"]
         W --> M["L1–L5 认知记忆<br/>& 六师星轨会诊"]
         M --> E["贝叶斯进化提案<br/>时长守恒 · 无损回滚"]
     end
@@ -235,7 +256,7 @@ flowchart TB
 
 直接打开 [**https://claudexxb.online**](https://claudexxb.online) 点击 **「⚡ 1 秒免注册体验」**，零配置抢先感受全站交互与最新可视化（云端在线平台代码私有托管）。
 
-#### 方案 2 · 💻 本地源码运行（Node.js >= 24 · 体验最新 `v2.1.0`）
+#### 方案 2 · 💻 本地源码运行（Node.js >= 24 · `main` 分支）
 
 ```bash
 git clone https://github.com/qts2218346424-cyber/coreforge-oss.git && cd coreforge-oss
@@ -257,7 +278,7 @@ docker compose up -d --build
 
 #### 方案 4 · 🪟 Windows 桌面安装包
 
-前往 [**GitHub Releases**](https://github.com/qts2218346424-cyber/coreforge-oss/releases/latest) 下载安装（辅助脚本见 [`scripts/windows/`](scripts/windows/)）。首次运行若遇 SmartScreen 提示「已保护你的电脑」，确认来源为官方 Releases 后点击 **「更多信息」→「仍要运行」**。升级前请退出服务并备份 `data/coreforge.sqlite`、Vault 与配置文件。
+在 [v2.1.0 发布页](https://github.com/qts2218346424-cyber/coreforge-oss/releases/tag/v2.1.0) 的 **Assets** 中选择 `CoreForge-Setup-2.1.0.exe`，无需下载 `.blockmap`。升级前退出应用，备份本地知识库、数据库和配置。[Windows 辅助脚本](scripts/windows/)
 
 <details>
 <summary>🔧 <strong>展开开发者命令与「开发者自定义中心」7 项热生效能力</strong></summary>
@@ -292,8 +313,8 @@ npm run pack            # 打包 Windows 桌面安装包 (release/*.exe)
 
 - [x] **v1.8.x** — 29 套光学实验台、无界矢量演草纸、英语作文 OCR 阅卷、开发者自定义中心与无损 Markdown 往返
 - [x] **v2.0.0** — 五层认知记忆（L1–L5）、六角色协作会诊、可回滚贝叶斯进化闭环、Agent Runtime 与主动陪学中心
-- [x] **v2.1.0** — 五大开创性开源范式、行动化可视化重构、四大高数真题排雷台、公式边界安全截断与冗余引擎瘦身
-- [ ] **v2.1.x 桌面版** — 发布同步 `v2.1.0+` 新内核的 Windows 桌面安装包，完善 macOS / Linux 构建指南
+- [x] **v2.1.0** — 学情可视化、四个数学交互实验、公式截断修复与 [Windows 安装包](https://github.com/qts2218346424-cyber/coreforge-oss/releases/tag/v2.1.0)
+- [ ] **桌面端** — 完善 macOS / Linux 构建指南
 - [ ] **社区题库共建** — 持续推进百校自命题与历年真题勘误闭环，扩充更多高数与 408 交互排雷实验台
 - [ ] **内核独立拆包** — 逐步将 `learning-memory-core` 与 `hitl-bayesian-coach` 拆分为可独立复用的开源包
 
@@ -303,12 +324,12 @@ npm run pack            # 打包 Windows 桌面安装包 (release/*.exe)
 
 <details>
 <summary><strong>1. 真的一直免费吗？有没有付费墙或次数限制？</strong></summary>
-本仓库采用 MIT 协议开源，全部本地功能（系统课堂、29 个实验台、真题库、L1–L5 记忆、5 类陪学提醒、SM-2 闪卡与 Obsidian 同步）永久免费、免登录、无功能阉割。
+开源版采用 MIT 许可。本地讲义、实验台、题库、提醒、闪卡和笔记无需登录即可使用。选择第三方模型时，费用与额度由相应提供商决定。
 </details>
 
 <details>
 <summary><strong>2. 没有 OpenAI / DeepSeek API Key 能用吗？</strong></summary>
-完全可以。纯离线零 AI 模式下课堂、实验台、刷题、错题排期、陪学提醒与笔记读写 100% 可用；如需 AI 伴学，也可桥接本机 CLI（Claude Code / Codex / Antigravity）或本地 LM Studio 推理服务。
+可以。讲义阅读、实验台、刷题、错题复习、提醒与笔记读写都可在本地完成。需要 AI 讲解时，可接入本机 CLI、LM Studio 或自备 API。
 </details>
 
 <details>
