@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { ChevronRight, ChevronDown, FileText, Folder, FolderOpen, Search, X, BookOpen, FileCode, FolderPlus, FilePlus, Trash2 } from 'lucide-react'
+import { ChevronRight, ChevronDown, ChevronsDownUp, ChevronsUpDown, FileText, Folder, FolderOpen, Search, X, BookOpen, FileCode, FolderPlus, FilePlus, Trash2 } from 'lucide-react'
 import { api, type TreeNode } from '../services/api'
 
 interface FileExplorerProps {
@@ -27,6 +27,14 @@ export default function FileExplorer({
 }: FileExplorerProps) {
   const [query, setQuery] = useState('')
   const [remoteMatchedPaths, setRemoteMatchedPaths] = useState<Set<string> | null>(null)
+  const [foldSignal, setFoldSignal] = useState<{ open: boolean; seq: number } | null>(null)
+  const [allExpanded, setAllExpanded] = useState(false)
+
+  const handleToggleAllFolders = () => {
+    const nextOpen = !allExpanded
+    setAllExpanded(nextOpen)
+    setFoldSignal(prev => ({ open: nextOpen, seq: (prev?.seq || 0) + 1 }))
+  }
 
   useEffect(() => {
     const trimmed = query.trim()
@@ -100,8 +108,18 @@ export default function FileExplorer({
             <FolderOpen className="w-3.5 h-3.5 text-accent-orange shrink-0" />
             <span className="truncate">考研笔记目录</span>
           </button>
+          <div className="flex items-center gap-1 shrink-0">
+            <button
+              type="button"
+              onClick={handleToggleAllFolders}
+              title={allExpanded ? '一键折叠全部目录' : '一键展开全部目录'}
+              aria-label={allExpanded ? '全部折叠' : '全部展开'}
+              className="p-1 rounded-md text-warm-500 hover:text-warm-900 hover:bg-cream-200 transition-colors cursor-pointer"
+            >
+              {allExpanded ? <ChevronsDownUp className="w-3.5 h-3.5" /> : <ChevronsUpDown className="w-3.5 h-3.5" />}
+            </button>
           {(onCreateFolder || onCreateNoteInFolder) && (
-            <div className="flex items-center gap-1 shrink-0">
+            <>
               {onCreateNoteInFolder && (
                 <button
                   type="button"
@@ -124,8 +142,9 @@ export default function FileExplorer({
                   <FolderPlus className="w-3.5 h-3.5" />
                 </button>
               )}
-            </div>
+            </>
           )}
+          </div>
         </div>
         {onSelectFolder && selectedFolder && (
           <div className="px-2.5 pb-1.5 flex items-center justify-between gap-1 text-[10px] text-warm-500">
@@ -161,6 +180,12 @@ export default function FileExplorer({
             <input
               value={query}
               onChange={event => setQuery(event.target.value)}
+              onKeyDown={event => {
+                if (event.key === 'Escape' && query) {
+                  event.preventDefault()
+                  setQuery('')
+                }
+              }}
               placeholder="搜索笔记"
               aria-label="搜索笔记"
               className="min-w-0 flex-1 bg-transparent text-xs text-warm-700 outline-none placeholder:text-warm-400"
@@ -188,6 +213,7 @@ export default function FileExplorer({
             onDeleteFolder={onDeleteFolder}
             onDeleteFile={onDeleteFile}
             isSearching={Boolean(query.trim())}
+            foldSignal={foldSignal}
           />
         )) : (
           <p className="px-3 py-6 text-center text-xs leading-5 text-warm-400">没有找到匹配的笔记</p>
@@ -234,6 +260,7 @@ function TreeNodeItem({
   onDeleteFolder,
   onDeleteFile,
   isSearching,
+  foldSignal,
 }: {
   node: TreeNode
   depth: number
@@ -246,8 +273,15 @@ function TreeNodeItem({
   onDeleteFolder?: (folderPath: string) => void
   onDeleteFile?: (filePath: string) => void
   isSearching?: boolean
+  foldSignal?: { open: boolean; seq: number } | null
 }) {
   const [expanded, setExpanded] = useState(false)
+
+  useEffect(() => {
+    if (foldSignal && node.type === 'folder') {
+      setExpanded(foldSignal.open)
+    }
+  }, [foldSignal?.seq, foldSignal?.open, node.type])
 
   useEffect(() => {
     if (isSearching) {
@@ -426,6 +460,7 @@ function TreeNodeItem({
               onDeleteFolder={onDeleteFolder}
               onDeleteFile={onDeleteFile}
               isSearching={isSearching}
+              foldSignal={foldSignal}
             />
           ))}
         </div>
