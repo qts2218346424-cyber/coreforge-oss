@@ -1,7 +1,9 @@
 import { useState, useMemo } from 'react'
 import { useSearchParams, useNavigate } from 'react-router-dom'
-import { ArrowLeft, Download, FileText, Sparkles, Smartphone, Home } from 'lucide-react'
+import { ArrowLeft, Bookmark, Download, FileText, Home } from 'lucide-react'
 import PdfCanvasViewer from '../components/PdfCanvasViewer'
+import PdfBookmarkDrawer from '../components/pdf/PdfBookmarkDrawer'
+import { loadPdfDocState } from '../utils/pdfBookmarkStore'
 import { api, type BookScope } from '../services/api'
 
 export default function PdfReaderPage() {
@@ -11,6 +13,9 @@ export default function PdfReaderPage() {
   const rawPath = searchParams.get('path') || ''
   const name = searchParams.get('name') || rawPath.split('/').pop() || '考研讲义与教材'
   const scope = (searchParams.get('scope') as BookScope) || 'shared'
+  const docKey = `${scope}:${rawPath}`
+  const [bookmarkOpen, setBookmarkOpen] = useState(false)
+  const [bookmarkCount, setBookmarkCount] = useState(() => loadPdfDocState(docKey).bookmarks.length)
 
   const downloadUrl = useMemo(() => {
     if (!rawPath) return ''
@@ -78,6 +83,21 @@ export default function PdfReaderPage() {
 
         {/* 右侧操作按钮 */}
         <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => setBookmarkOpen((prev) => !prev)}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-cyan-500/15 hover:bg-indigo-100 dark:hover:bg-cyan-500/25 text-indigo-700 dark:text-cyan-300 border border-indigo-200 dark:border-cyan-500/30 text-xs font-semibold transition-all cursor-pointer"
+            title="打开页码书签与阅读进度"
+          >
+            <Bookmark className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">书签</span>
+            {bookmarkCount > 0 && (
+              <span className="px-1.5 py-0 rounded-full bg-indigo-600 dark:bg-cyan-500 text-white text-[10px] font-mono">
+                {bookmarkCount}
+              </span>
+            )}
+          </button>
+
           {downloadUrl && (
             <a
               href={downloadUrl}
@@ -107,6 +127,13 @@ export default function PdfReaderPage() {
       <main className="flex-1 w-full h-full overflow-hidden relative">
         <PdfCanvasViewer url={downloadUrl} title={name} />
       </main>
+      <PdfBookmarkDrawer
+        docKey={docKey}
+        docTitle={name}
+        open={bookmarkOpen}
+        onClose={() => setBookmarkOpen(false)}
+        onCountChange={setBookmarkCount}
+      />
     </div>
   )
 }
