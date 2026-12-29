@@ -12,6 +12,8 @@ import {
   ChevronDown,
   ChevronUp,
   RotateCcw,
+  Shuffle,
+  Download,
 } from 'lucide-react'
 import MarkdownRenderer from '../../../components/MarkdownRenderer'
 import type { ResourceDomain } from '../../../services/api'
@@ -121,6 +123,47 @@ export default function BookmarkedQuestionsHubView({
     onStartPractice(list, `⭐ 好题收藏专练 · ${domainName} (${list.length}题)`)
   }
 
+  const handleStartShuffledPractice = () => {
+    if (filteredRecords.length === 0) return
+    const shuffled = [...filteredRecords].sort(() => Math.random() - 0.5).map((r) => r.question)
+    const domainName = DOMAIN_LABELS.find((d) => d.key === domainFilter)?.label || '好题收藏'
+    onStartPractice(shuffled, `🔀 随机乱序专练 · ${domainName} (${shuffled.length}题)`)
+  }
+
+  const handleExportBookmarksMarkdown = () => {
+    if (filteredRecords.length === 0) return
+    const lines: string[] = [
+      `# CoreForge 好题收藏夹导出`,
+      `> 导出时间：${new Date().toLocaleString('zh-CN')} · 共 ${filteredRecords.length} 题`,
+      '',
+    ]
+    filteredRecords.forEach((rec, idx) => {
+      const q = rec.question
+      lines.push(`## ${idx + 1}. [${q.subject || q.domain}] ${q.chapter ? `${q.chapter} · ` : ''}${q.difficulty || ''}`)
+      lines.push('')
+      lines.push(q.question)
+      if (q.options) {
+        lines.push('')
+        Object.entries(q.options).forEach(([k, v]) => {
+          if (v) lines.push(`- **${k}.** ${v}`)
+        })
+      }
+      if (q.answer) lines.push('', `**参考答案**：\`${q.answer}\``)
+      if (q.explanation) lines.push('', `**解析**：\n${q.explanation}`)
+      if (rec.note) lines.push('', `> **我的备注**：${rec.note}`)
+      lines.push('', '---', '')
+    })
+    const blob = new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8' })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = `coreforge-bookmarks-${new Date().toISOString().slice(0, 10)}.md`
+    document.body.appendChild(a)
+    a.click()
+    document.body.removeChild(a)
+    URL.revokeObjectURL(url)
+  }
+
   const handleConfirmClearAll = () => {
     if (records.length === 0) return
     if (window.confirm(`确定要清空全部 ${records.length} 道好题收藏吗？此操作不可撤销。`)) {
@@ -159,6 +202,28 @@ export default function BookmarkedQuestionsHubView({
             >
               <Play className="w-3.5 h-3.5 fill-white" />
               <span>专刷收藏题 ({filteredRecords.length})</span>
+            </button>
+
+            <button
+              type="button"
+              disabled={filteredRecords.length === 0}
+              onClick={handleStartShuffledPractice}
+              title="随机打乱当前筛选收藏题顺序开始专练"
+              className="inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-amber-200 dark:border-amber-500/40 bg-amber-50/70 dark:bg-amber-500/15 text-amber-800 dark:text-amber-200 hover:bg-amber-100 dark:hover:bg-amber-500/25 text-xs font-semibold disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+            >
+              <Shuffle className="w-3.5 h-3.5" />
+              <span>乱序</span>
+            </button>
+
+            <button
+              type="button"
+              disabled={filteredRecords.length === 0}
+              onClick={handleExportBookmarksMarkdown}
+              title="导出当前筛选收藏题为 Obsidian 兼容 Markdown 清册"
+              className="inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>导出 MD</span>
             </button>
 
             {records.length > 0 && (
