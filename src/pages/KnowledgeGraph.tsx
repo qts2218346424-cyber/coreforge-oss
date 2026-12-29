@@ -8,12 +8,13 @@ import {
   RefreshCw, Loader2, Search, X, FileText, Maximize2, RotateCcw,
   ZoomIn, ZoomOut, Eye, Flame, Play, ShieldAlert, Sparkles, CheckCircle2, Activity,
   HelpCircle, BookOpen, Compass, ExternalLink, ArrowRight, Lightbulb, Network,
-  Crosshair, ChevronRight, Layers, BarChart3
+  Crosshair, ChevronRight, Layers, BarChart3, Route
 } from 'lucide-react'
 import CoursewareViewerModal from '../components/CoursewareViewerModal'
 import MasteryRescueModal from '../components/MasteryRescueModal'
 import { OfficialSyllabusModal } from '../components/study/OfficialSyllabusModal'
 import GraphAnalyticsModal from '../components/study/GraphAnalyticsModal'
+import GraphPathPlannerDrawer from '../components/graph/GraphPathPlannerDrawer'
 import { analyzeKnowledgeGraph } from '../features/study/graphAnalytics'
 import { INTERACTIVE_COURSEWARES, type InteractiveCoursewareItem } from '../data/interactiveCourseware'
 import {
@@ -211,6 +212,7 @@ export default function KnowledgeGraph({
   const [isRescueModalOpen, setIsRescueModalOpen] = useState(false)
   const [syllabusModalOpen, setSyllabusModalOpen] = useState(false)
   const [analyticsOpen, setAnalyticsOpen] = useState(false)
+  const [pathPlannerOpen, setPathPlannerOpen] = useState(false)
 
   // 🔬 仿真课件查看器弹窗 & 全学科课件快速选择器状态
   const [activeCourseware, setActiveCourseware] = useState<InteractiveCoursewareItem | null>(null)
@@ -1244,6 +1246,15 @@ export default function KnowledgeGraph({
             诊断
           </button>
           <button
+            onClick={() => setPathPlannerOpen(true)}
+            className="px-2 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-2xs font-bold active:scale-95 inline-flex items-center gap-1 cursor-pointer"
+            aria-label="学习路径规划"
+            title="规划两考点间最短学习路径"
+          >
+            <Route className="h-3 w-3" />
+            路径
+          </button>
+          <button
             onClick={() => setShowGuideModal(true)}
             className="p-1.5 rounded-lg bg-indigo-50 text-indigo-700 active:scale-95"
             aria-label="色谱图与图谱说明"
@@ -2261,6 +2272,13 @@ export default function KnowledgeGraph({
         open={analyticsOpen}
         report={graphReport}
         onClose={() => setAnalyticsOpen(false)}
+        onFocusNode={(label) => setSearchQuery(label)}
+      />
+      <GraphPathPlannerDrawer
+        open={pathPlannerOpen}
+        nodes={(data?.nodes || mockNodes) as any}
+        links={(data?.links || mockLinks) as any}
+        onClose={() => setPathPlannerOpen(false)}
         onFocusNode={(label) => setSearchQuery(label)}
       />
     </div>
