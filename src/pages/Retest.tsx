@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import {
+  Check,
   CheckCircle2,
+  Copy,
   Eye,
   EyeOff,
   GraduationCap,
@@ -10,6 +12,7 @@ import {
   Play,
   RotateCcw,
   Send,
+  Shuffle,
   Sparkles,
   Volume2,
 } from 'lucide-react'
@@ -125,6 +128,46 @@ export default function Retest() {
   const [maskMode, setMaskMode] = useState(false)
   const [introSeconds, setIntroSeconds] = useState(120)
   const [introRunning, setIntroRunning] = useState(false)
+  const [introCopied, setIntroCopied] = useState(false)
+
+  const handleRandomQuestion = () => {
+    if (filteredQuestions.length === 0) return
+    const unmasteredPool = filteredQuestions.filter(
+      (q) => !masteredIds.includes(q.id) && q.id !== activeQuestion.id
+    )
+    const fallbackPool = filteredQuestions.filter((q) => q.id !== activeQuestion.id)
+    const pool =
+      unmasteredPool.length > 0
+        ? unmasteredPool
+        : fallbackPool.length > 0
+          ? fallbackPool
+          : filteredQuestions
+    const picked = pool[Math.floor(Math.random() * pool.length)]
+    if (picked) {
+      handleSelectQuestion(picked)
+    }
+  }
+
+  const copyIntro = async () => {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(generatedIntro)
+      } else {
+        const ta = document.createElement('textarea')
+        ta.value = generatedIntro
+        ta.style.position = 'fixed'
+        ta.style.opacity = '0'
+        document.body.appendChild(ta)
+        ta.select()
+        document.execCommand('copy')
+        document.body.removeChild(ta)
+      }
+      setIntroCopied(true)
+      window.setTimeout(() => setIntroCopied(false), 2000)
+    } catch {
+      setIntroCopied(false)
+    }
+  }
 
   useEffect(() => {
     if (!introRunning) return
@@ -215,21 +258,32 @@ export default function Retest() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
           {/* 左侧题单 */}
           <div className="lg:col-span-5 space-y-3">
-            <div className="flex gap-1.5 overflow-x-auto pb-1">
-              {subjects.map((sub) => (
-                <button
-                  key={sub}
-                  type="button"
-                  onClick={() => setSubjectFilter(sub)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap border ${
-                    subjectFilter === sub
-                      ? 'bg-indigo-600 text-white border-indigo-600'
-                      : 'bg-white dark:bg-[#12141a] border-slate-200 dark:border-white/10 text-slate-600 dark:text-zinc-300'
-                  }`}
-                >
-                  {sub}
-                </button>
-              ))}
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex gap-1.5 overflow-x-auto pb-1 min-w-0">
+                {subjects.map((sub) => (
+                  <button
+                    key={sub}
+                    type="button"
+                    onClick={() => setSubjectFilter(sub)}
+                    className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap border ${
+                      subjectFilter === sub
+                        ? 'bg-indigo-600 text-white border-indigo-600'
+                        : 'bg-white dark:bg-[#12141a] border-slate-200 dark:border-white/10 text-slate-600 dark:text-zinc-300'
+                    }`}
+                  >
+                    {sub}
+                  </button>
+                ))}
+              </div>
+              <button
+                type="button"
+                onClick={handleRandomQuestion}
+                title="随机抽签（优先未掌握）"
+                className="shrink-0 mb-1 px-2.5 py-1.5 rounded-xl text-xs font-bold border border-indigo-200 dark:border-indigo-500/40 bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-500/25 inline-flex items-center gap-1 cursor-pointer transition-colors"
+              >
+                <Shuffle className="w-3.5 h-3.5" />
+                <span>抽签</span>
+              </button>
             </div>
 
             <div className="space-y-2 max-h-[540px] overflow-y-auto pr-1">
@@ -489,6 +543,18 @@ export default function Retest() {
               >
                 {maskMode ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
                 <span>{maskMode ? '显示全文' : '脱稿遮罩背诵'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={copyIntro}
+                className={`min-h-[38px] px-3.5 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
+                  introCopied
+                    ? 'border-emerald-300 bg-emerald-50 text-emerald-700 dark:border-emerald-500/40 dark:bg-emerald-500/15 dark:text-emerald-300'
+                    : 'border-slate-200 dark:border-white/15 hover:bg-slate-50 dark:hover:bg-white/5'
+                }`}
+              >
+                {introCopied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+                <span>{introCopied ? '已复制演讲稿' : '一键复制演讲稿'}</span>
               </button>
             </div>
 
