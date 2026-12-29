@@ -17,6 +17,8 @@ import {
 } from 'lucide-react'
 import { useThemeStyle } from '../hooks/useThemeStyle'
 import { useExamCountdown } from '../utils/examDate'
+import PlanLoadSummaryCard from '../components/study/PlanLoadSummaryCard'
+import { analyzePlanLoad } from '../features/study/planLoadBalancer'
 import {
   api,
   cognitiveApi,
@@ -578,6 +580,19 @@ export default function StudyPlan() {
           </button>
         </div>
       </section>
+
+      <PlanLoadSummaryCard
+        report={analyzePlanLoad(
+          draft.dailyTasks.map(t => ({
+            id: t.id,
+            title: t.title,
+            domain: t.domain,
+            completed: Boolean(t.done),
+            estimatedMinutes: t.estimatedMinutes,
+          })),
+          draft.dailyHours
+        )}
+      />
 
       {/* 2. AI 诊断与优化 Diff 面板 */}
       {evoProposal && aiStatus === 'idle' && (
