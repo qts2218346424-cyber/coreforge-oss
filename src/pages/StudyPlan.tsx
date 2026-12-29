@@ -6,6 +6,7 @@ import {
   ArrowUp,
   CalendarCheck2,
   Check,
+  Copy,
   Loader2,
   Plus,
   Repeat,
@@ -452,6 +453,41 @@ export default function StudyPlan() {
     }
   }
 
+  const handleCopyPlanMarkdown = async () => {
+    if (!draft) return
+    const lines = [
+      `# 每日学习计划（距初试 ${countdown.days} 天）`,
+      `- **目标院校**：${draft.targetSchool || '暂未设定'}`,
+      `- **每日总时长**：${draft.dailyHours} 小时`,
+      `- **各科配比**：408 ${draft.subjectMinutes.cs_408}m / 数学 ${draft.subjectMinutes.math}m / 英语 ${draft.subjectMinutes.english}m / 政治 ${draft.subjectMinutes.politics}m`,
+      '',
+      '## 今日任务清单',
+      ...draft.dailyTasks.map((t) => {
+        const domainName = t.domain === 'general' ? '通用' : DOMAIN_META[t.domain].name
+        const durationText = t.estimatedMinutes ? `（${t.estimatedMinutes} 分钟）` : ''
+        return `- [${t.done ? 'x' : ' '}] **${domainName}**｜${t.title}${durationText}`
+      }),
+    ]
+    const md = lines.join('\n')
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(md)
+      } else {
+        const ta = document.createElement('textarea')
+        ta.value = md
+        ta.style.position = 'fixed'
+        ta.style.opacity = '0'
+        document.body.appendChild(ta)
+        ta.select()
+        document.execCommand('copy')
+        document.body.removeChild(ta)
+      }
+      showNotice('已复制 Markdown 计划清单，可直接粘贴至 Obsidian 或打卡文档')
+    } catch {
+      showNotice('复制失败，请检查浏览器剪贴板权限')
+    }
+  }
+
   if (loading || !draft) {
     return (
       <div className="mx-auto max-w-[1360px] space-y-4">
@@ -508,6 +544,15 @@ export default function StudyPlan() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={handleCopyPlanMarkdown}
+            className={`px-3.5 py-2 rounded-xl border text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer active:scale-95 transition-all ${palette.btnSecondary}`}
+            title="复制为 Obsidian 兼容的 Markdown 清单"
+          >
+            <Copy className="w-3.5 h-3.5" />
+            <span>复制清单</span>
+          </button>
           {data?.hasUndoSnapshot && (
             <button
               type="button"
