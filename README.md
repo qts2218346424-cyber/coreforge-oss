@@ -18,7 +18,7 @@
 <p>
   <a href="https://claudexxb.online"><img src="https://img.shields.io/badge/⚡_1秒免注册在线试用-claudexxb.online-0071E3?style=for-the-badge" alt="1秒免注册在线试用" /></a>
   <a href="https://github.com/qts2218346424-cyber/coreforge-oss/releases/latest"><img src="https://img.shields.io/badge/⬇_下载桌面版-Releases-10B981?style=for-the-badge" alt="下载桌面版" /></a>
-  <a href="#-30-秒快速上手"><img src="https://img.shields.io/badge/🚀_30秒本地启动-v2.1.0-1D1D1F?style=for-the-badge" alt="30秒本地启动 v2.1.0" /></a>
+  <a href="#-30-秒快速上手"><img src="https://img.shields.io/badge/🚀_30秒本地启动-v2.3.0-1D1D1F?style=for-the-badge" alt="30秒本地启动 v2.3.0" /></a>
 </p>
 
 <p>
@@ -57,10 +57,11 @@
 > **选哪个版本？** 在本机管理 Obsidian 笔记、离线练习，请使用开源版。系统课堂、账号空间和小维斯多步任务请看独立维护的 [网页版](https://claudexxb.online)。
 
 > [!NOTE]
-> **Windows 安装包已发布**：[下载 CoreForge-Setup-2.1.0.exe](https://github.com/qts2218346424-cyber/coreforge-oss/releases/download/v2.1.0/CoreForge-Setup-2.1.0.exe) · [查看 v2.1.0 发布页](https://github.com/qts2218346424-cyber/coreforge-oss/releases/tag/v2.1.0)。安装包对应发布标签；体验发布后的改动请使用 `main` 源码或从源码构建 Docker 镜像。
+> **Windows 安装包已发布**：[下载 CoreForge-Setup-2.3.0.exe](https://github.com/qts2218346424-cyber/coreforge-oss/releases/download/v2.3.0/CoreForge-Setup-2.3.0.exe) · [查看 v2.3.0 发布页](https://github.com/qts2218346424-cyber/coreforge-oss/releases/tag/v2.3.0)。安装包对应发布标签；体验发布后的改动请使用 `main` 源码或从源码构建 Docker 镜像。
 
 ## 最近更新 · 2026-12-29
 
+- **`v2.3.0`**：同步 22 项核心备考与工程能力升级——驾驶舱考前倒计时阶段策略卡、复试英语自我介绍评分卡、备考阶段里程碑倒排、AI 导师 Prompt 模板库、图谱 BFS 最短学习路径、文件树后缀聚合筛选、编辑器双链死链审计与 LaTeX 公式闭合校验、闪卡 7 天记忆预测、六维错因归因矩阵、英语作文教练与词根词缀库、政治史纲速测与主观题采分打分、原卷页码书签、番茄专注里程碑、学习中心摘要、工作流健康审计、设置页脱敏诊断、运行指标与服务端轻量无敏感 API 响应遥测 `apiMetrics`。
 - **`v2.1.0`**：在学情看板和知识图谱中定位薄弱点；用泰勒展开、极坐标、特征值和旋转体四个实验核对解题步骤。修复错题与记忆摘要中公式被截断的显示问题。
 - **发布后的 `main`**：精简本地模型设置，整理 [架构与部署文档](docs/README.md) 和 [题库维护脚本](scripts/README.md)。仓库统一命名为 [coreforge-oss](https://github.com/qts2218346424-cyber/coreforge-oss)，已有克隆请核对远端地址。
 
