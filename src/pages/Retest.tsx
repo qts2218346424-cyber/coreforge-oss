@@ -24,6 +24,7 @@ import {
 } from '../data/retestData'
 import { api } from '../services/api'
 import RetestReadinessModal from '../components/study/RetestReadinessModal'
+import EnglishIntroSpeechCard from '../components/study/EnglishIntroSpeechCard'
 import { computeRetestReadiness } from '../features/study/retestReadiness'
 
 export default function Retest() {
@@ -578,6 +579,9 @@ export default function Retest() {
               }`}
             >
               {generatedIntro}
+            </div>
+            <div className="pt-3">
+              <EnglishIntroSpeechCard scriptText={generatedIntro} />
             </div>
           </div>
         </div>
