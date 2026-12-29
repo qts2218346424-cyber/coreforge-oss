@@ -34,6 +34,7 @@ import WarmCard from '../components/ui/WarmCard'
 import WarmButton from '../components/ui/WarmButton'
 import FolderPickerModal from '../components/FolderPickerModal'
 import { useAudioContext } from '../contexts/AudioContext'
+import FocusAudioTimerBar from '../components/study/FocusAudioTimerBar'
 import { api, type MusicFile } from '../services/api'
 import {
   RADIO_CATEGORIES, ALL_RADIO_STATIONS, AMBIENT_EMOJIS,
@@ -1104,6 +1105,10 @@ export default function Music() {
           onClose={() => setShowPicker(false)}
         />
       )}
+      <FocusAudioTimerBar
+        onApplyVolume={setVolume}
+        onTimerEnd={stop}
+      />
     </div>
   )
 }
