@@ -33,6 +33,7 @@ import {
   summarizePomodoroLogs,
   type PomodoroSessionLog,
 } from '../features/study/pomodoroAnalytics'
+import PomodoroMilestoneCard from '../components/pomodoro/PomodoroMilestoneCard'
 
 // ── Types ───────────────────────────────────────────────────────────────────
 
@@ -716,6 +717,7 @@ export default function Pomodoro() {
           setSessionLogs([])
         }}
       />
+      <PomodoroMilestoneCard logs={sessionLogs} />
     </div>
   )
 }
