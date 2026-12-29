@@ -5,7 +5,7 @@ import {
   getDailyPomodoroStats,
   saveDailyPomodoroStats,
 } from '../utils/pomodoroSync'
-import { useState, useEffect, useRef, useCallback } from 'react'
+import { useState, useEffect, useRef, useCallback, useMemo } from 'react'
 import {
   Timer,
   Play,
@@ -24,6 +24,15 @@ import {
   ArrowRight,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import PomodoroAnalyticsCard from '../components/study/PomodoroAnalyticsCard'
+import {
+  appendPomodoroLog,
+  clearPomodoroLogs,
+  formatDateKey,
+  loadPomodoroLogs,
+  summarizePomodoroLogs,
+  type PomodoroSessionLog,
+} from '../features/study/pomodoroAnalytics'
 
 // ── Types ───────────────────────────────────────────────────────────────────
 
@@ -94,6 +103,11 @@ export default function Pomodoro() {
   const [elapsed, setElapsed] = useState(0)
   const [soundEnabled, setSoundEnabled] = useState(true)
   const [subjectFocus, setSubjectFocus] = useState<'408' | 'math' | 'politics' | 'english'>('408')
+  const [sessionLogs, setSessionLogs] = useState<PomodoroSessionLog[]>(() => loadPomodoroLogs())
+  const analyticsSummary = useMemo(
+    () => summarizePomodoroLogs(sessionLogs, formatDateKey()),
+    [sessionLogs]
+  )
   const intervalRef = useRef<number | null>(null)
   const baseTitleRef = useRef<string>('')
   const shortcutHandlersRef = useRef<{
@@ -155,6 +169,12 @@ export default function Pomodoro() {
         setPomodoroCount(newCount)
         setTotalFocusMinutes(newMinutes)
         saveDailyPomodoroStats(newCount, newMinutes)
+        setSessionLogs(appendPomodoroLog({
+          subject: subjectFocus,
+          minutes: focusDuration,
+          completedAt: Date.now(),
+          dateKey: formatDateKey(),
+        }))
       }
       return
     }
@@ -166,6 +186,12 @@ export default function Pomodoro() {
         setPomodoroCount(newCount)
         setTotalFocusMinutes(newMinutes)
         saveDailyPomodoroStats(newCount, newMinutes)
+        setSessionLogs(appendPomodoroLog({
+          subject: subjectFocus,
+          minutes: focusDuration,
+          completedAt: Date.now(),
+          dateKey: formatDateKey(),
+        }))
         if (newCount % 4 === 0) {
           switchMode('longBreak')
         } else {
@@ -681,6 +707,15 @@ export default function Pomodoro() {
           </div>
         </div>
       </div>
+
+      <PomodoroAnalyticsCard
+        summary={analyticsSummary}
+        logs={sessionLogs}
+        onClear={() => {
+          clearPomodoroLogs()
+          setSessionLogs([])
+        }}
+      />
     </div>
   )
 }
