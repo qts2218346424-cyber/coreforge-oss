@@ -30,6 +30,7 @@ import { authRouter } from './routes/auth.js'
 import { authenticate, readOnlyGuard } from './middleware/auth.js'
 import { adaptiveCompression } from './middleware/compression.js'
 import { createMemoryRateLimiter } from './utils/security.js'
+import { recordApiRequest } from './services/apiMetricsTracker.js'
 
 const app = express()
 app.disable('x-powered-by')
@@ -141,6 +142,18 @@ app.use('/api/auth/register', authRateLimiter)
 app.use('/api/auth/reset-password', authRateLimiter)
 app.use('/api/auth/security-question', authRateLimiter)
 
+app.use('/api', (req, res, next) => {
+  const startedAt = Date.now()
+  res.on('finish', () => {
+    recordApiRequest({
+      method: req.method,
+      path: req.originalUrl || req.url || req.path || '/api',
+      statusCode: res.statusCode,
+      durationMs: Date.now() - startedAt,
+    })
+  })
+  next()
+})
 app.use('/api', authenticate)
 app.use('/api', authRouter)
 
