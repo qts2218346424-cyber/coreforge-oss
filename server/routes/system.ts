@@ -23,6 +23,7 @@ import { isCloudMultiTenant, isEffectiveAdmin } from '../services/user-sandbox.j
 import { assertSafeExternalUrl, maskSecret } from '../utils/security.js'
 import { runAutoDiscovery, applyAutoDiscoveredConfig } from '../services/auto-detector.js'
 import { database } from '../db/database.js'
+import { collectRuntimeDiagnostics } from '../services/runtimeDiagnostics.js'
 
 export const systemRouter = Router()
 
@@ -34,6 +35,7 @@ systemRouter.get('/health', (_req, res) => {
     vaultAvailable: Boolean(config.vaultPath && fs.existsSync(config.vaultPath)),
     aiConfigured: Boolean(anthropic),
     aiProvider: getAiProvider(config.ai),
+    runtimeMetrics: collectRuntimeDiagnostics(),
   })
 })
 
