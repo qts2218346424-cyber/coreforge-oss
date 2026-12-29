@@ -10,9 +10,11 @@ import {
   Link, Table, Hash, Sparkles, Wand2,
   Undo2, Copy, Check, Quote, Strikethrough, Minus, ListOrdered,
   Sigma, Target, Image as ImageIcon, PenTool, MoreHorizontal, FileText,
-  Compass, BookOpen, Download,
+  Compass, BookOpen, Download, ListTree,
 } from 'lucide-react'
 import ReactMarkdown from 'react-markdown'
+import MarkdownOutlinePanel from '../components/editor/MarkdownOutlinePanel'
+import { extractMarkdownOutline, type MarkdownHeadingItem } from '../utils/markdownOutline'
 import remarkGfm from 'remark-gfm'
 import remarkMath from 'remark-math'
 import rehypeHighlight from 'rehype-highlight'
@@ -258,6 +260,8 @@ export default function Editor() {
 
   const liveWordCount = useMemo(() => content.replace(/\s+/g, '').length, [content])
   const liveReadingMinutes = useMemo(() => Math.max(1, Math.ceil(liveWordCount / 320)), [liveWordCount])
+  const outlineItems = useMemo(() => extractMarkdownOutline(content), [content])
+  const [outlineOpen, setOutlineOpen] = useState(false)
 
   const handleCopyFullNote = useCallback(async () => {
     if (!content) return
@@ -322,6 +326,27 @@ export default function Editor() {
     return false
   })
   const [editorMode, setEditorMode] = useState<'write' | 'markdown'>('write')
+
+  const handleJumpToHeading = useCallback((item: MarkdownHeadingItem) => {
+    setOutlineOpen(false)
+    if (editorMode === 'markdown') {
+      const el = ta()
+      if (el) {
+        el.focus()
+        el.setSelectionRange(item.charOffset, item.charOffset)
+        const ratio = Math.max(0, Math.min(1, item.line / Math.max(1, content.split('\n').length)))
+        el.scrollTop = Math.max(0, el.scrollHeight * ratio - 60)
+      }
+      return
+    }
+    if (richEditorRef.current) {
+      const headings = Array.from(richEditorRef.current.querySelectorAll('h1, h2, h3, h4'))
+      const target = headings.find(h => (h.textContent || '').trim().includes(item.text))
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      }
+    }
+  }, [editorMode, content])
 
   // Folder selection & creation states
   const [selectedFolder, setSelectedFolder] = useState('')
@@ -1946,6 +1971,15 @@ export default function Editor() {
                         <Download className="w-3 h-3" />
                         <span>导出 .md</span>
                       </button>
+                      <button
+                        type="button"
+                        onClick={() => setOutlineOpen(true)}
+                        title="打开章节大纲目录与字数统计"
+                        className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer"
+                      >
+                        <ListTree className="w-3 h-3" />
+                        <span>大纲 ({outlineItems.length})</span>
+                      </button>
                     </>
                   ) : (
                     <div className="flex flex-wrap items-center gap-1.5 min-w-0">
@@ -3125,6 +3159,12 @@ export default function Editor() {
         onOpenMathMenu={() => { setShowMathMenu(true); setShowAiMenu(false) }}
         isCurrentPreview={showPreview}
         currentEditorMode={editorMode}
+      />
+      <MarkdownOutlinePanel
+        open={outlineOpen}
+        items={outlineItems}
+        onClose={() => setOutlineOpen(false)}
+        onJumpToHeading={handleJumpToHeading}
       />
     </div>
   )
