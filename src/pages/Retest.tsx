@@ -14,6 +14,7 @@ import {
   Send,
   Shuffle,
   Sparkles,
+  Target,
   Volume2,
 } from 'lucide-react'
 import {
@@ -22,9 +23,12 @@ import {
   type RetestInterviewQuestion,
 } from '../data/retestData'
 import { api } from '../services/api'
+import RetestReadinessModal from '../components/study/RetestReadinessModal'
+import { computeRetestReadiness } from '../features/study/retestReadiness'
 
 export default function Retest() {
   const [tab, setTab] = useState<'interview' | 'english'>('interview')
+  const [readinessOpen, setReadinessOpen] = useState(false)
 
   // ===== Tab 1: 专业课高频面试题 + 3轮 AI/离线模拟导师追问 =====
   const subjects = ['全部', '数据结构', '操作系统', '计算机组成', '计算机网络', '数据库与工程', '英语口语'] as const
@@ -199,6 +203,10 @@ export default function Retest() {
     () => generatedIntro.trim().split(/\s+/).filter(Boolean).length,
     [generatedIntro]
   )
+  const readinessReport = useMemo(
+    () => computeRetestReadiness(RETEST_QUESTIONS, masteredIds),
+    [masteredIds]
+  )
 
   const speakIntro = () => {
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) return
@@ -212,17 +220,14 @@ export default function Retest() {
   return (
     <div className="mx-auto max-w-[1280px] w-full min-w-0 space-y-5 pb-24 lg:pb-8">
       {/* 顶栏 */}
-      <div className="rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#12141a] p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
+      <div className="rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#12141a] p-3.5 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 shadow-xs">
         <div className="space-y-1">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-500/12 text-indigo-700 dark:text-indigo-300">
-            <GraduationCap className="w-3.5 h-3.5" />
-            <span>复试冲刺包 · 把备考延续到 4 月上岸</span>
-          </div>
-          <h1 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-zinc-100">
-            考研复试面试模拟舱
+          <h1 className="text-lg sm:text-xl font-black text-slate-900 dark:text-zinc-100 flex items-center gap-2">
+            <GraduationCap className="w-5 h-5 text-indigo-600 dark:text-indigo-400 shrink-0" />
+            <span>考研复试模拟舱</span>
           </h1>
-          <p className="text-xs text-slate-500 dark:text-zinc-400">
-            初试结束不用卸载：专业课高频问答 + AI/离线模拟导师 3 轮连环追问 + 英语 2 分钟自我介绍跟读。
+          <p className="hidden sm:block text-xs text-slate-500 dark:text-zinc-400">
+            专业课高频问答 · 模拟导师连环追问 · 英语自我介绍跟读
           </p>
         </div>
 
@@ -250,6 +255,15 @@ export default function Retest() {
           >
             <Mic className="w-4 h-4" />
             <span>英语自我介绍</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setReadinessOpen(true)}
+            title="打开复试准备度诊断与手册导出"
+            className="min-h-[42px] px-3.5 rounded-xl text-xs sm:text-sm font-extrabold inline-flex items-center gap-1.5 bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-200 hover:bg-indigo-100 dark:hover:bg-indigo-500/25 transition-all cursor-pointer"
+          >
+            <Target className="w-4 h-4" />
+            <span>诊断 {readinessReport.overallPct}%</span>
           </button>
         </div>
       </div>
@@ -568,6 +582,22 @@ export default function Retest() {
           </div>
         </div>
       )}
+      <RetestReadinessModal
+        open={readinessOpen}
+        report={readinessReport}
+        interviewHistory={history}
+        onClose={() => setReadinessOpen(false)}
+        onPickSubject={(subj) => {
+          setTab('interview')
+          setSubjectFilter(subj)
+        }}
+        onPickQuestion={(qId, subj) => {
+          setTab('interview')
+          setSubjectFilter(subj)
+          setActiveQId(qId)
+          setShowAnswerPoints(false)
+        }}
+      />
     </div>
   )
 }
