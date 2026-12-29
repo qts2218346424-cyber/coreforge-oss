@@ -1222,6 +1222,35 @@ export default function Editor() {
       e.preventDefault(); fmt.h2()
     } else if ((e.ctrlKey || e.metaKey) && e.key === '3') {
       e.preventDefault(); fmt.h3()
+    } else if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 't') {
+      e.preventDefault()
+      if (editorMode === 'write') {
+        execRich('insertText', '- [ ] ')
+      } else {
+        const el = ta()
+        if (el) {
+          const start = el.selectionStart
+          const insertText = '- [ ] '
+          const newContent = content.substring(0, start) + insertText + content.substring(el.selectionEnd)
+          setContent(newContent)
+          setTimeout(() => { el.selectionStart = el.selectionEnd = start + insertText.length }, 0)
+        }
+      }
+    } else if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'd') {
+      e.preventDefault()
+      const now = new Date()
+      const stamp = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`
+      if (editorMode === 'write') {
+        execRich('insertText', stamp)
+      } else {
+        const el = ta()
+        if (el) {
+          const start = el.selectionStart
+          const newContent = content.substring(0, start) + stamp + content.substring(el.selectionEnd)
+          setContent(newContent)
+          setTimeout(() => { el.selectionStart = el.selectionEnd = start + stamp.length }, 0)
+        }
+      }
     } else if (e.key === 'Tab') {
       e.preventDefault()
       if (editorMode === 'write') {
