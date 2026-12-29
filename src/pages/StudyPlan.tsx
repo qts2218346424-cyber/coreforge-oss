@@ -18,6 +18,7 @@ import {
 import { useThemeStyle } from '../hooks/useThemeStyle'
 import { useExamCountdown } from '../utils/examDate'
 import PlanLoadSummaryCard from '../components/study/PlanLoadSummaryCard'
+import StudyMilestoneCard from '../components/study/StudyMilestoneCard'
 import { analyzePlanLoad } from '../features/study/planLoadBalancer'
 import {
   api,
@@ -593,6 +594,7 @@ export default function StudyPlan() {
           draft.dailyHours
         )}
       />
+      <StudyMilestoneCard />
 
       {/* 2. AI 诊断与优化 Diff 面板 */}
       {evoProposal && aiStatus === 'idle' && (
