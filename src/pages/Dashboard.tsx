@@ -42,6 +42,8 @@ import QuestPipelineBar from '../components/dashboard/QuestPipelineBar'
 import { getQuestionCounts } from '../data/questionCounts'
 import { getDailyPomodoroStats, onDailyPomodoroStatsUpdate } from '../utils/pomodoroSync'
 import ReadinessIndexCard from '../components/study/ReadinessIndexCard'
+import ExamCountdownStrategyCard from '../components/dashboard/ExamCountdownStrategyCard'
+import { useExamCountdown } from '../utils/examDate'
 import { computeReadinessIndex } from '../features/study/readinessIndex'
 
 // 模块级 SWR 快照缓存，确保跨路由切回首页 0ms 秒显不闪烁
@@ -204,6 +206,7 @@ export default function Dashboard() {
   const [customCount, setCustomCount] = useState(0)
   const [qCounts] = useState(() => getQuestionCounts())
   const [dailyFocus, setDailyFocus] = useState(() => getDailyPomodoroStats())
+  const countdown = useExamCountdown()
   const [progressOverview, setProgressOverview] = useState<StudyProgressOverview | null>(() => cachedProgressOverview)
   const [studyPlan, setStudyPlan] = useState<StudyPlanResponse | null>(() => cachedStudyPlan)
   const [studyPlanLoading, setStudyPlanLoading] = useState(!cachedStudyPlan)
@@ -1514,6 +1517,11 @@ export default function Dashboard() {
           pendingMistakes: 0,
           dueFlashcards: 0,
         })}
+      />
+      <ExamCountdownStrategyCard
+        daysRemaining={countdown.days}
+        targetLabel={countdown.targetLabel}
+        dailyFocusMinutes={dailyFocus.minutes}
       />
       </div>
     </div>
