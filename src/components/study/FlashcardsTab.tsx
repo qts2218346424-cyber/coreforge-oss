@@ -27,6 +27,7 @@ import {
 } from 'lucide-react'
 import MarkdownRenderer from '../MarkdownRenderer'
 import FlashcardGameModal from './FlashcardGameModal'
+import FlashcardForecastBar from './FlashcardForecastBar'
 import { getAuthHeaders } from '../../services/auth'
 
 export interface FlashcardItem {
@@ -422,6 +423,7 @@ export default function FlashcardsTab() {
 
   return (
     <div className="space-y-5">
+      <FlashcardForecastBar cards={cards} />
       {loadError && (
         <div className="bg-rose-50 border border-rose-200 text-rose-700 rounded-2xl px-4 py-3 flex items-center justify-between gap-3 text-xs">
           <div className="flex items-center gap-2">
