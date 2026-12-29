@@ -10,11 +10,18 @@ import {
   Link, Table, Hash, Sparkles, Wand2,
   Undo2, Copy, Check, Quote, Strikethrough, Minus, ListOrdered,
   Sigma, Target, Image as ImageIcon, PenTool, MoreHorizontal, FileText,
-  Compass, BookOpen, Download, ListTree,
+  Compass, BookOpen, Download, ListTree, History,
 } from 'lucide-react'
 import ReactMarkdown from 'react-markdown'
 import MarkdownOutlinePanel from '../components/editor/MarkdownOutlinePanel'
 import { extractMarkdownOutline, type MarkdownHeadingItem } from '../utils/markdownOutline'
+import NoteSnapshotDrawer from '../components/editor/NoteSnapshotDrawer'
+import {
+  clearNoteSnapshots,
+  loadNoteSnapshots,
+  saveNoteSnapshot,
+  type NoteSnapshot,
+} from '../utils/noteSnapshotStore'
 import remarkGfm from 'remark-gfm'
 import remarkMath from 'remark-math'
 import rehypeHighlight from 'rehype-highlight'
@@ -262,6 +269,38 @@ export default function Editor() {
   const liveReadingMinutes = useMemo(() => Math.max(1, Math.ceil(liveWordCount / 320)), [liveWordCount])
   const outlineItems = useMemo(() => extractMarkdownOutline(content), [content])
   const [outlineOpen, setOutlineOpen] = useState(false)
+  const [snapshotOpen, setSnapshotOpen] = useState(false)
+  const [snapshots, setSnapshots] = useState<NoteSnapshot[]>([])
+
+  useEffect(() => {
+    setSnapshots(currentFile?.path ? loadNoteSnapshots(currentFile.path) : [])
+  }, [currentFile?.path])
+
+  const handleCreateManualSnapshot = useCallback(() => {
+    if (!currentFile?.path) return
+    const next = saveNoteSnapshot(currentFile.path, title, content, 'manual')
+    setSnapshots(next)
+    setSaveMsg('已记录当前版本快照')
+    window.setTimeout(() => setSaveMsg(''), 2000)
+  }, [currentFile?.path, title, content])
+
+  const handleRestoreSnapshot = useCallback((snap: NoteSnapshot) => {
+    if (!currentFile?.path) return
+    const backedUp = saveNoteSnapshot(currentFile.path, title, content, 'pre-restore')
+    setSnapshots(backedUp)
+    richSyncSourceRef.current = 'external'
+    setContent(snap.content)
+    applyRichHtmlSilently(snap.content)
+    setSnapshotOpen(false)
+    setSaveMsg('已恢复历史快照（已自动备份当前版本）')
+    window.setTimeout(() => setSaveMsg(''), 3000)
+  }, [currentFile?.path, title, content])
+
+  const handleClearCurrentSnapshots = useCallback(() => {
+    if (!currentFile?.path) return
+    clearNoteSnapshots(currentFile.path)
+    setSnapshots([])
+  }, [currentFile?.path])
 
   const handleCopyFullNote = useCallback(async () => {
     if (!content) return
@@ -724,6 +763,9 @@ export default function Editor() {
       const note: any = await api.updateFile(currentFile.path, content, fm)
       setCurrentFile(note)
       setOriginalContent(content)
+      if (note?.path) {
+        setSnapshots(saveNoteSnapshot(note.path, title, content, 'save'))
+      }
       const syncedCnt = note?.inlineCardSync?.syncedCount || 0
       const baseMsg = `✅ 已同步保存至本地 Obsidian：${note.path}`
       setSaveMsg(syncedCnt > 0 ? `${baseMsg} · 已自动同步 ${syncedCnt} 张行内卡片至 SM-2 复习队列` : baseMsg)
@@ -1980,6 +2022,15 @@ export default function Editor() {
                         <ListTree className="w-3 h-3" />
                         <span>大纲 ({outlineItems.length})</span>
                       </button>
+                      <button
+                        type="button"
+                        onClick={() => setSnapshotOpen(true)}
+                        title="查看本地历史快照与行级差异对比"
+                        className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer"
+                      >
+                        <History className="w-3 h-3" />
+                        <span>快照 ({snapshots.length})</span>
+                      </button>
                     </>
                   ) : (
                     <div className="flex flex-wrap items-center gap-1.5 min-w-0">
@@ -3165,6 +3216,16 @@ export default function Editor() {
         items={outlineItems}
         onClose={() => setOutlineOpen(false)}
         onJumpToHeading={handleJumpToHeading}
+      />
+      <NoteSnapshotDrawer
+        open={snapshotOpen}
+        notePath={currentFile?.path || ''}
+        currentContent={content}
+        snapshots={snapshots}
+        onClose={() => setSnapshotOpen(false)}
+        onCreateSnapshot={handleCreateManualSnapshot}
+        onRestoreSnapshot={handleRestoreSnapshot}
+        onClearSnapshots={handleClearCurrentSnapshots}
       />
     </div>
   )
