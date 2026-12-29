@@ -101,6 +101,81 @@ export default function Music() {
   const fileInputRef = useRef<HTMLInputElement>(null)
   const folderInputRef = useRef<HTMLInputElement>(null)
   const deviceFileInputRef = useRef<HTMLInputElement>(null)
+  const baseTitleRef = useRef<string>('')
+  const lastVolumeRef = useRef<number>(0.7)
+  const shortcutRef = useRef<{
+    togglePlay: () => void
+    next: () => void
+    prev: () => void
+    toggleMute: () => void
+  } | null>(null)
+
+  shortcutRef.current = {
+    togglePlay,
+    next,
+    prev,
+    toggleMute: () => {
+      if (state.volume > 0) {
+        lastVolumeRef.current = state.volume
+        setVolume(0)
+      } else {
+        setVolume(lastVolumeRef.current > 0 ? lastVolumeRef.current : 0.7)
+      }
+    },
+  }
+
+  // 浏览器标签页实时同步正在播放的曲目/电台名称，暂停或退出时精确还原
+  useEffect(() => {
+    if (!baseTitleRef.current) {
+      baseTitleRef.current = document.title
+    }
+    const trackTitle = state.currentTrack?.title
+    if (state.isPlaying && trackTitle) {
+      document.title = `♪ ${trackTitle} · CoreForge 研核`
+    } else if (baseTitleRef.current) {
+      document.title = baseTitleRef.current
+    }
+  }, [state.isPlaying, state.currentTrack?.title])
+
+  useEffect(() => {
+    return () => {
+      if (baseTitleRef.current) {
+        document.title = baseTitleRef.current
+      }
+    }
+  }, [])
+
+  // 全键盘媒体快捷键（严格保护 IME 输入法组合态与表单输入焦点）
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return
+      const target = e.target as HTMLElement | null
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return
+      }
+      const handlers = shortcutRef.current
+      if (!handlers) return
+
+      if (e.code === 'Space') {
+        e.preventDefault()
+        handlers.togglePlay()
+      } else if (e.key === 'ArrowRight' || e.key === 'n' || e.key === 'N') {
+        handlers.next()
+      } else if (e.key === 'ArrowLeft' || e.key === 'p' || e.key === 'P') {
+        handlers.prev()
+      } else if (e.key === 'm' || e.key === 'M') {
+        handlers.toggleMute()
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [])
 
   // 加载云端曲库
   const fetchCloudMusic = async (silent = false) => {
