@@ -42,6 +42,7 @@ const KnowledgeGraph = lazyWithRetry(loadKnowledgeGraph, 'knowledgeGraph')
 import PdfShelfTab from '../features/study/components/PdfShelfTab'
 import CoursewaresTab from '../features/study/components/CoursewaresTab'
 import HandoutsTab from '../features/study/components/HandoutsTab'
+import StudyHubSummaryBar from '../components/study/StudyHubSummaryBar'
 
 // 内存级缓存，避免切页时出现空白等待
 
@@ -1288,6 +1289,17 @@ export default function Study() {
           {tab === 'flashcards' && <FlashcardsTab />}
 
         </Suspense>
+
+        {(tab === 'handouts' || tab === 'materials') && (
+          <StudyHubSummaryBar
+            handouts={filteredHandouts}
+            coursewares={filteredCoursewares}
+            pdfs={filteredPdfs}
+            activeSubject={subjectFilter}
+            searchQuery={searchQuery}
+            onJumpTab={(target) => handleTabChange(target)}
+          />
+        )}
 
         {/* TAB: 核心讲义精读 */}
         {tab === 'handouts' && (
