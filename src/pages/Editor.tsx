@@ -341,6 +341,42 @@ export default function Editor() {
   const [aiResult, setAiResult] = useState('')
   const [aiAction, setAiAction] = useState('')
   const [showAiResult, setShowAiResult] = useState(false)
+  const [aiResultCopied, setAiResultCopied] = useState(false)
+
+  useEffect(() => {
+    if (!showAiResult) return
+    const onEscAi = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setShowAiResult(false)
+        setAiResult('')
+        setAiAction('')
+      }
+    }
+    window.addEventListener('keydown', onEscAi)
+    return () => window.removeEventListener('keydown', onEscAi)
+  }, [showAiResult])
+
+  const handleCopyAiResult = useCallback(async () => {
+    if (!aiResult) return
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(aiResult)
+      } else {
+        const taEl = document.createElement('textarea')
+        taEl.value = aiResult
+        taEl.style.position = 'fixed'
+        taEl.style.opacity = '0'
+        document.body.appendChild(taEl)
+        taEl.select()
+        document.execCommand('copy')
+        document.body.removeChild(taEl)
+      }
+      setAiResultCopied(true)
+      window.setTimeout(() => setAiResultCopied(false), 1800)
+    } catch {
+      setAiResultCopied(false)
+    }
+  }, [aiResult])
   const [showMathMenu, setShowMathMenu] = useState(false)
   const [showMoreFormatTools, setShowMoreFormatTools] = useState(false)
   const [practiceModalOpen, setPracticeModalOpen] = useState(false)
@@ -2845,10 +2881,15 @@ export default function Editor() {
               <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-6 py-3 border-t border-cream-200 bg-cream-100/50 shrink-0">
                 <div className="flex items-center gap-2">
                   <button
-                    onClick={() => { navigator.clipboard.writeText(aiResult) }}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs bg-cream-200 text-warm-600 hover:bg-cream-300 transition-colors"
+                    onClick={() => void handleCopyAiResult()}
+                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs transition-colors cursor-pointer ${
+                      aiResultCopied
+                        ? 'bg-emerald-50 text-emerald-700 font-semibold border border-emerald-200'
+                        : 'bg-cream-200 text-warm-600 hover:bg-cream-300'
+                    }`}
                   >
-                    <Copy className="w-3.5 h-3.5" /> 复制
+                    {aiResultCopied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                    <span>{aiResultCopied ? '已复制' : '复制'}</span>
                   </button>
                 </div>
                 <div className="flex items-center gap-2">
