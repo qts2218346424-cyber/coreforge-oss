@@ -12,6 +12,7 @@ import {
   CheckCircle2,
   Compass,
   Brain,
+  ListTree,
 } from 'lucide-react'
 import {
   api,
@@ -36,6 +37,7 @@ import { type StudySkill } from '../data/studySkills'
 import { extractFollowUpPrompts, getRandomPromptsForAgent } from '../data/studyPrompts'
 import ChatMessageItem from '../components/chat/ChatMessageItem'
 import { NoteCompanionPanel } from '../components/chat/NoteCompanionPanel'
+import ChatOutlineDrawer from '../components/chat/ChatOutlineDrawer'
 import ChatStudioHeader, {
   PROVIDER_PRESET_MODELS,
   type ProviderType,
@@ -700,6 +702,7 @@ export default function Chat() {
     () => conversations.find(c => c.id === activeConvId),
     [conversations, activeConvId]
   )
+  const [outlineOpen, setOutlineOpen] = useState(false)
   const messages = activeConv?.messages || []
   const isCurrentRunning = Boolean(runningConvs[activeConvId]?.streaming)
   const isAnyStreaming = useMemo(() => Object.keys(runningConvs).length > 0, [runningConvs])
@@ -2938,6 +2941,16 @@ export default function Chat() {
       )}
 
       {/* 1. 一体化高颜值灵动工作台顶栏 (Unified Studio Header) */}
+      <button
+        type="button"
+        onClick={() => setOutlineOpen(true)}
+        title="查看当前会话大纲与导出 Markdown 研学纪要"
+        aria-label="打开会话大纲与导出"
+        className="fixed bottom-24 right-4 sm:bottom-6 sm:right-6 z-40 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/95 dark:bg-slate-900/95 border border-slate-200/90 dark:border-slate-700 shadow-md text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-sky-400 hover:text-sky-600 transition-colors cursor-pointer"
+      >
+        <ListTree className="w-3.5 h-3.5 text-sky-500" />
+        <span>大纲导出</span>
+      </button>
       <ChatStudioHeader
         activeAgent={activeAgent}
         onSelectAgent={handleSelectAgent}
@@ -3622,6 +3635,12 @@ export default function Chat() {
           </div>
         </div>
       )}
+      <ChatOutlineDrawer
+        open={outlineOpen}
+        messages={(activeConv?.messages || []).map(m => ({ id: m.id, role: m.role, content: m.content }))}
+        sessionTitle={activeConv?.title}
+        onClose={() => setOutlineOpen(false)}
+      />
     </div>
   )
 }
