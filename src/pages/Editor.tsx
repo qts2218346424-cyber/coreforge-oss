@@ -18,6 +18,7 @@ import { extractMarkdownOutline, type MarkdownHeadingItem } from '../utils/markd
 import NoteSnapshotDrawer from '../components/editor/NoteSnapshotDrawer'
 import NoteTemplateModal from '../components/editor/NoteTemplateModal'
 import WikilinkAuditDrawer from '../components/editor/WikilinkAuditDrawer'
+import MathFormulaDrawer from '../components/editor/MathFormulaDrawer'
 import {
   clearNoteSnapshots,
   loadNoteSnapshots,
@@ -273,6 +274,7 @@ export default function Editor() {
   const [outlineOpen, setOutlineOpen] = useState(false)
   const [snapshotOpen, setSnapshotOpen] = useState(false)
   const [wikilinkAuditOpen, setWikilinkAuditOpen] = useState(false)
+  const [formulaDrawerOpen, setFormulaDrawerOpen] = useState(false)
   const [templateModalOpen, setTemplateModalOpen] = useState(false)
   const [snapshots, setSnapshots] = useState<NoteSnapshot[]>([])
 
@@ -2084,6 +2086,15 @@ export default function Editor() {
                       </button>
                       <button
                         type="button"
+                        onClick={() => setFormulaDrawerOpen(true)}
+                        title="检查 LaTeX 数学公式闭合与插入高频公式模板"
+                        className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer"
+                      >
+                        <Sigma className="w-3 h-3" />
+                        <span>公式</span>
+                      </button>
+                      <button
+                        type="button"
                         onClick={() => setTemplateModalOpen(true)}
                         title="插入考研结构化模板或生成 Markdown 表格"
                         className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer"
@@ -3299,6 +3310,12 @@ export default function Editor() {
         knownNoteNames={knownNoteNames}
         onClose={() => setWikilinkAuditOpen(false)}
         onInsertMissingChecklist={(md) => handleInsertTemplateMarkdown(md, 'append')}
+      />
+      <MathFormulaDrawer
+        open={formulaDrawerOpen}
+        content={content}
+        onClose={() => setFormulaDrawerOpen(false)}
+        onInsertLatex={(snippet) => handleInsertTemplateMarkdown(snippet, 'cursor')}
       />
     </div>
   )
