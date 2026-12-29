@@ -2530,7 +2530,7 @@ export default function Quiz({ lockedDomain }: QuizProps = {}) {
             </span>
           </div>
           <a
-            href="https://github.com/qts2218346424-cyber/coreforge-kaoyan/issues/new?template=question_errata.md"
+            href="https://github.com/qts2218346424-cyber/coreforge-oss/issues/new?template=question_errata.md"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-indigo-200 dark:border-indigo-500/35 text-indigo-700 dark:text-indigo-300 font-semibold hover:bg-indigo-600 hover:text-white transition-colors shrink-0"

@@ -18,7 +18,7 @@
 - **自我进化闭环**：基于 Beta 平滑评估教学策略效果，按学习结果自动切换策略并生成四科总时长守恒的待确认计划调整提案，支持一键采纳与随时无损回滚。
 - **单机版 Agent Runtime 与主动陪学中心**：将伴学对话、知识库助手和笔记问答纳入统一运行时（并发限制、超时、停止、工具调用预算与最近 24 条任务记录），顶栏提供五类北京时间学习提醒。
 - **独立 SQLite Worker 与前端中枢**：升级前请备份数据目录；部署时需同时保留 `server.mjs` 与 `center-worker.mjs`。新增一体化 `CognitiveHubModal` 面板、顶栏「认知进化」Tab 及学习计划进化提案卡片。
-- **文档与测试**：新增 [认知架构文档](docs/cognitive-architecture.md)、[运行时与 API 文档](docs/agent-runtime.md)，补充 `npm run test:cognitive` 与 `npm run test:runtime` 并接入 `npm run test:server`。
+- **文档与测试**：新增 [认知架构文档](docs/architecture/cognitive-architecture.md)、[运行时与 API 文档](docs/architecture/agent-runtime.md)，补充 `npm run test:cognitive` 与 `npm run test:runtime` 并接入 `npm run test:server`。
 
 ## v1.8.1 — 2026-12-24
 
@@ -84,7 +84,7 @@
   - 升级 AVL 平衡二叉树失衡最小子树琥珀高亮与单步回放、考研英语全题型与外刊精读交互闭环。
 - **📦 工程化自托管与全新大厂排版文档**：
   - 新增多阶段 `Dockerfile`、`docker-compose.yml`、GitHub Actions CI 质量门禁（`ci.yml`）与真题勘误共建模板；
-  - 全面重构中英文 `README.md` / `README.en.md`，附带 8 张 1440×900 本地实机高清截图、4 格 Bento 首屏封面与 `1280×720` 实机演示视频（`docs/demo.mp4` / `docs/demo.gif`）。
+  - 全面重构中英文 `README.md` / `README.en.md`，附带 8 张 1440×900 本地实机高清截图、4 格 Bento 首屏封面与 `1280×720` 实机演示视频（`docs/media/demo.mp4` / `docs/media/demo.gif`）。
 
 ## v1.6.1 — 2026-12-04
 
@@ -158,7 +158,7 @@
 - **System Doctor 全链路环境体检舱**：新增 `GET /api/system/doctor` 诊断接口、跨平台命令行工具 `npm run doctor` / `npm run setup`，并在【设置 → 系统底座】上线可视化体检卡片，一键探测本机 Node.js、Obsidian 知识库、云端 API 及 Claude Code / Antigravity / Codex / LM Studio 状态，附带一键复制修复命令。
 - **四级弹性 AI 驱动与零配置开箱即用**：新增 `.env.example` 与环境变量配置支持（`COREFORGE_PORT` / `COREFORGE_VAULT_PATH` / `COREFORGE_AI_*`），首次克隆在未配置自定义路径时自动回退至内置体验知识库，且完全兼容已有生产部署配置。
 - **跨平台隐私路径全面脱敏**：清理源码中残留的个人硬编码路径，全面适配 Windows / macOS / Linux 多用户复刻。
-- **开源工程治理与自动发包流水线**：引入 `.github/workflows/release.yml`（推送 `v*` 标签云端自动构建并发布桌面端安装包）、标准 Issue 模板、[`CONTRIBUTING.md`](CONTRIBUTING.md) 与 [`docs/OPEN_SOURCE_ARCHITECTURE.md`](docs/OPEN_SOURCE_ARCHITECTURE.md)。
+- **开源工程治理与自动发包流水线**：引入 `.github/workflows/release.yml`（推送 `v*` 标签云端自动构建并发布桌面端安装包）、标准 Issue 模板、[`CONTRIBUTING.md`](CONTRIBUTING.md) 与 [`docs/architecture/OPEN_SOURCE_ARCHITECTURE.md`](docs/architecture/OPEN_SOURCE_ARCHITECTURE.md)。
 
 ---
 

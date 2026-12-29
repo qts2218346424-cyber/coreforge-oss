@@ -39,8 +39,8 @@ flowchart TD
 
 ### 第一步：克隆与一键初始化
 ```bash
-git clone https://github.com/qts2218346424-cyber/coreforge-kaoyan.git
-cd coreforge-kaoyan
+git clone https://github.com/qts2218346424-cyber/coreforge-oss.git
+cd coreforge-oss
 npm install
 npm run setup
 ```

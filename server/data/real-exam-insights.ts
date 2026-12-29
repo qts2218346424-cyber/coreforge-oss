@@ -1,5 +1,5 @@
 /**
- * 由 scripts/extract_real_exam_knowledge.py 从近 20 年统考真题离线提取生成。
+ * 由 scripts/content/extract_real_exam_knowledge.py 从近 20 年统考真题离线提取生成。
  * 将历年真题考频、出题年份、高频命题角度与代表真题索引内化进考纲知识库节点。
  */
 

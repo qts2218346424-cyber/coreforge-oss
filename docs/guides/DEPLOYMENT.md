@@ -1,6 +1,6 @@
 # CoreForge 研核 · 本地部署与跨端互联指南
 
-本文档涵盖本地开发环境搭建、四级弹性 AI 模型配置、常用工程脚本以及手机/平板局域网与异地穿透使用方式。如需原生 Android APK 编译说明，请参阅 [docs/ANDROID_GUIDE.md](ANDROID_GUIDE.md)。
+本文档涵盖本地开发环境搭建、四级弹性 AI 模型配置、常用工程脚本以及手机/平板局域网与异地穿透使用方式。如需原生 Android APK 编译说明，请参阅 [docs/guides/ANDROID_GUIDE.md](ANDROID_GUIDE.md)。
 
 ---
 
@@ -10,8 +10,8 @@
 - **操作系统**：Windows 10/11、macOS 或 Linux
 
 ```bash
-git clone https://github.com/qts2218346424-cyber/coreforge-kaoyan.git
-cd coreforge-kaoyan
+git clone https://github.com/qts2218346424-cyber/coreforge-oss.git
+cd coreforge-oss
 npm install
 npm run autoconfig
 npm run dev:all

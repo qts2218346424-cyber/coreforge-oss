@@ -19,8 +19,8 @@
 
 1. **克隆代码库**
    ```bash
-   git clone https://github.com/qts2218346424-cyber/coreforge-kaoyan.git
-   cd coreforge-kaoyan
+   git clone https://github.com/qts2218346424-cyber/coreforge-oss.git
+   cd coreforge-oss
    ```
 
 2. **安装依赖**
@@ -50,7 +50,7 @@
 ## 📐 核心架构规范
 
 ```
-obsidian-viz/
+coreforge-oss/
 ├── electron/          # Electron 桌面窗口管理与 IPC 原生桥接
 ├── server/            # 本地优先核心网关 (Express 5 + TypeScript)
 │   ├── routes/        # 模块化业务路由 (vault, study, quiz, ai, local-agents)

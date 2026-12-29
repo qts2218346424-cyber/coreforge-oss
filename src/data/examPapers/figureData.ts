@@ -1,4 +1,4 @@
-// 由 scripts/build-figure-data.py 生成，请勿手改。
+// 由 scripts/content/build-figure-data.py 生成，请勿手改。
 import type { ExamFigure } from './figures'
 
 export const EXAM_FIGURE_DATA: Record<string, ExamFigure[]> = {

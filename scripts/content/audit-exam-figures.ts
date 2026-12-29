@@ -1,5 +1,5 @@
 /**
- * 真题缺图审计：npx tsx scripts/audit-exam-figures.ts
+ * 真题缺图审计：npx tsx scripts/content/audit-exam-figures.ts
  * 列出 ① 题干/选项提到图（如图、【图】、题X图…）但没有任何图片的题；
  *      ② 仍引用外链图片（国内可能打不开）或相对路径图片的题；
  *      ③ 引用的本地图片文件不存在的题。
@@ -7,7 +7,7 @@
  */
 import { existsSync } from 'fs'
 import { join } from 'path'
-import { ALL_EXAM_PAPERS, ALL_ENGLISH_REAL_PAPERS } from '../src/data/examPapers/index'
+import { ALL_EXAM_PAPERS, ALL_ENGLISH_REAL_PAPERS } from '../../src/data/examPapers/index'
 import { NO_FIGURE_NEEDED } from './exam-figures-no-need'
 
 const FIG_RE = /如图|见图|下图|图示|图中|【图】|【表】|附图|图形如|阴影部分|题\s*\d+(\s*[～~-]\s*\d+)?\s*图/

@@ -6,7 +6,7 @@
   <img src="public/icon-192.png" width="84" height="84" alt="CoreForge Logo" />
 </a>
 
-# CoreForge
+# CoreForge · Open Source (coreforge-oss)
 
 **Open-Source Local-First AI Study OS & Obsidian-Native Cognitive Brain**
 
@@ -17,15 +17,15 @@
 
 <p>
   <a href="https://claudexxb.online"><img src="https://img.shields.io/badge/⚡_Try_Online-claudexxb.online-0071E3?style=for-the-badge" alt="Try Online" /></a>
-  <a href="https://github.com/qts2218346424-cyber/coreforge-kaoyan/releases/latest"><img src="https://img.shields.io/badge/⬇_Download_Desktop-Releases-10B981?style=for-the-badge" alt="Download Desktop" /></a>
+  <a href="https://github.com/qts2218346424-cyber/coreforge-oss/releases/latest"><img src="https://img.shields.io/badge/⬇_Download_Desktop-Releases-10B981?style=for-the-badge" alt="Download Desktop" /></a>
   <a href="#-30-second-quick-start"><img src="https://img.shields.io/badge/🚀_Quick_Start-v2.1.0-1D1D1F?style=for-the-badge" alt="Quick Start v2.1.0" /></a>
 </p>
 
 <p>
-  <a href="https://github.com/qts2218346424-cyber/coreforge-kaoyan/stargazers"><img src="https://img.shields.io/github/stars/qts2218346424-cyber/coreforge-kaoyan?style=flat-square&color=F59E0B&label=Stars" alt="GitHub Stars" /></a>
-  <a href="https://github.com/qts2218346424-cyber/coreforge-kaoyan/releases/latest"><img src="https://img.shields.io/github/v/release/qts2218346424-cyber/coreforge-kaoyan?style=flat-square&color=1D1D1F&label=Release" alt="Latest Release" /></a>
+  <a href="https://github.com/qts2218346424-cyber/coreforge-oss/stargazers"><img src="https://img.shields.io/github/stars/qts2218346424-cyber/coreforge-oss?style=flat-square&color=F59E0B&label=Stars" alt="GitHub Stars" /></a>
+  <a href="https://github.com/qts2218346424-cyber/coreforge-oss/releases/latest"><img src="https://img.shields.io/github/v/release/qts2218346424-cyber/coreforge-oss?style=flat-square&color=1D1D1F&label=Release" alt="Latest Release" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-6366F1?style=flat-square" alt="MIT License" /></a>
-  <a href="https://github.com/qts2218346424-cyber/coreforge-kaoyan/actions/workflows/ci.yml"><img src="https://github.com/qts2218346424-cyber/coreforge-kaoyan/actions/workflows/ci.yml/badge.svg?style=flat-square" alt="CI Check" /></a>
+  <a href="https://github.com/qts2218346424-cyber/coreforge-oss/actions/workflows/ci.yml"><img src="https://github.com/qts2218346424-cyber/coreforge-oss/actions/workflows/ci.yml/badge.svg?style=flat-square" alt="CI Check" /></a>
   <a href="#-30-second-quick-start"><img src="https://img.shields.io/badge/Node.js-%3E%3D24-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js >= 24" /></a>
   <a href="#-30-second-quick-start"><img src="https://img.shields.io/badge/Docker-Self--Hosted-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker Self-Hosted" /></a>
 </p>
@@ -38,7 +38,7 @@
   <a href="#-five-pioneering-architecture-paradigms">Paradigms</a> ·
   <a href="#-30-second-quick-start">Quick Start</a> ·
   <a href="#-roadmap">Roadmap</a> ·
-  <a href="#-faq">FAQ</a>
+  <a href="#-faq">FAQ</a> · <a href="docs/README.md">Repository map</a>
 </p>
 
 <br />
@@ -170,8 +170,8 @@
 <br />
 
 <div align="center">
-  <img src="docs/demo.gif" width="92%" alt="CoreForge Local-First 8-Scene Walkthrough GIF" />
-  <p><sub>📺 <a href="docs/demo.mp4"><b>Watch / Download 1280×720 Local Walkthrough Video (docs/demo.mp4)</b></a></sub></p>
+  <img src="docs/media/demo.gif" width="92%" alt="CoreForge Local-First 8-Scene Walkthrough GIF" />
+  <p><sub>📺 <a href="docs/media/demo.mp4"><b>Watch / Download 1280×720 Local Walkthrough Video (docs/media/demo.mp4)</b></a></sub></p>
 </div>
 
 <br />
@@ -238,7 +238,7 @@ Open [**https://claudexxb.online**](https://claudexxb.online) for a one-second g
 #### Option 2 · 💻 Run from Source (`Node.js >= 24` · latest `v2.1.0`)
 
 ```bash
-git clone https://github.com/qts2218346424-cyber/coreforge-kaoyan.git && cd coreforge-kaoyan
+git clone https://github.com/qts2218346424-cyber/coreforge-oss.git && cd coreforge-oss
 npm ci
 node -e "const fs=require('node:fs'); if(!fs.existsSync('server/config.json')) fs.copyFileSync('server/config.example.json','server/config.json')"
 npm run dev:all
@@ -249,7 +249,7 @@ Open [http://localhost:5173](http://localhost:5173) (API on `:3001`, health prob
 #### Option 3 · 🐳 Docker Self-Hosted
 
 ```bash
-git clone https://github.com/qts2218346424-cyber/coreforge-kaoyan.git && cd coreforge-kaoyan
+git clone https://github.com/qts2218346424-cyber/coreforge-oss.git && cd coreforge-oss
 docker compose up -d --build
 ```
 
@@ -257,7 +257,7 @@ Open [http://localhost:3001](http://localhost:3001). `./data` maps to `/data` an
 
 #### Option 4 · 🪟 Windows Desktop Installer
 
-Download from [**GitHub Releases**](https://github.com/qts2218346424-cyber/coreforge-kaoyan/releases/latest) (helpers in [`scripts/windows/`](scripts/windows/)). Because builds are unsigned, click **"More info" → "Run anyway"** on SmartScreen prompts. Back up `data/coreforge.sqlite`, your Vault, and config before upgrading.
+Download from [**GitHub Releases**](https://github.com/qts2218346424-cyber/coreforge-oss/releases/latest) (helpers in [`scripts/windows/`](scripts/windows/)). Because builds are unsigned, click **"More info" → "Run anyway"** on SmartScreen prompts. Back up `data/coreforge.sqlite`, your Vault, and config before upgrading.
 
 <details>
 <summary>🔧 <strong>Expand developer commands & 7 live Developer Hub toggles</strong></summary>
@@ -332,37 +332,37 @@ Notes, mistakes, flashcards, and cognitive memory stay strictly on your local di
 
 | Document | Summary |
 | :--- | :--- |
-| [cognitive-architecture.md](docs/cognitive-architecture.md) | L1–L5 cognitive memory, 6-role team, and rollback-safe Bayesian evolution |
-| [agent-runtime.md](docs/agent-runtime.md) | Agent Runtime lifecycle, tool budgets, reminder rules & SQLite worker |
-| [FEATURES.md](docs/FEATURES.md) | Full feature map and 29 interactive labs *(Chinese)* |
-| [DEPLOYMENT.md](docs/DEPLOYMENT.md) | LM Studio / local CLI bridge setup, LAN QR & PWA *(Chinese)* |
-| [ANDROID_GUIDE.md](docs/ANDROID_GUIDE.md) | Mobile adaptation & Capacitor APK build guide *(Chinese)* |
-| [OPEN_SOURCE_ARCHITECTURE.md](docs/OPEN_SOURCE_ARCHITECTURE.md) | Architecture guide · plus [CHANGELOG.md](CHANGELOG.md) & [CONTRIBUTING.md](CONTRIBUTING.md) |
+| [cognitive-architecture.md](docs/architecture/cognitive-architecture.md) | L1–L5 cognitive memory, 6-role team, and rollback-safe Bayesian evolution |
+| [agent-runtime.md](docs/architecture/agent-runtime.md) | Agent Runtime lifecycle, tool budgets, reminder rules & SQLite worker |
+| [FEATURES.md](docs/guides/FEATURES.md) | Full feature map and 29 interactive labs *(Chinese)* |
+| [DEPLOYMENT.md](docs/guides/DEPLOYMENT.md) | LM Studio / local CLI bridge setup, LAN QR & PWA *(Chinese)* |
+| [ANDROID_GUIDE.md](docs/guides/ANDROID_GUIDE.md) | Mobile adaptation & Capacitor APK build guide *(Chinese)* |
+| [OPEN_SOURCE_ARCHITECTURE.md](docs/architecture/OPEN_SOURCE_ARCHITECTURE.md) | Architecture guide · plus [CHANGELOG.md](CHANGELOG.md) & [CONTRIBUTING.md](CONTRIBUTING.md) |
 
 ---
 
 ## 🤝 Contributing & Community
 
-- ✍️ **Question Errata & Exam Packs:** [Open an errata issue](https://github.com/qts2218346424-cyber/coreforge-kaoyan/issues/new?template=question_errata.md)
-- 💬 **Discussions & Feedback:** [GitHub Discussions](https://github.com/qts2218346424-cyber/coreforge-kaoyan/discussions) · [Bug Reports & Ideas](https://github.com/qts2218346424-cyber/coreforge-kaoyan/issues)
+- ✍️ **Question Errata & Exam Packs:** [Open an errata issue](https://github.com/qts2218346424-cyber/coreforge-oss/issues/new?template=question_errata.md)
+- 💬 **Discussions & Feedback:** [GitHub Discussions](https://github.com/qts2218346424-cyber/coreforge-oss/discussions) · [Bug Reports & Ideas](https://github.com/qts2218346424-cyber/coreforge-oss/issues)
 - 🛠️ **Pull Requests:** Check [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines and local checks
 
 <div align="center">
 
 <br />
 
-<a href="https://github.com/qts2218346424-cyber/coreforge-kaoyan/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=qts2218346424-cyber/coreforge-kaoyan" alt="Contributors" />
+<a href="https://github.com/qts2218346424-cyber/coreforge-oss/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=qts2218346424-cyber/coreforge-oss" alt="Contributors" />
 </a>
 
 <br />
 <br />
 
-<a href="https://star-history.com/#qts2218346424-cyber/coreforge-kaoyan&Date">
+<a href="https://star-history.com/#qts2218346424-cyber/coreforge-oss&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=qts2218346424-cyber/coreforge-kaoyan&type=Date&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=qts2218346424-cyber/coreforge-kaoyan&type=Date" />
-    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=qts2218346424-cyber/coreforge-kaoyan&type=Date" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=qts2218346424-cyber/coreforge-oss&type=Date&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=qts2218346424-cyber/coreforge-oss&type=Date" />
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=qts2218346424-cyber/coreforge-oss&type=Date" width="100%" />
   </picture>
 </a>
 
@@ -373,8 +373,8 @@ Notes, mistakes, flashcards, and cognitive memory stay strictly on your local di
 
 <p>
   <a href="https://claudexxb.online">Try claudexxb.online</a> ·
-  <a href="https://github.com/qts2218346424-cyber/coreforge-kaoyan/releases/latest">Releases</a> ·
-  <a href="https://github.com/qts2218346424-cyber/coreforge-kaoyan/issues">Issues</a> ·
+  <a href="https://github.com/qts2218346424-cyber/coreforge-oss/releases/latest">Releases</a> ·
+  <a href="https://github.com/qts2218346424-cyber/coreforge-oss/issues">Issues</a> ·
   <a href="#readme-top">⬆ Back to top</a>
 </p>
 

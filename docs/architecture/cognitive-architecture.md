@@ -1,6 +1,6 @@
 # 五层记忆、六角色多智能体协作与自我进化闭环架构
 
-[返回 README](../README.md) · [Agent Runtime 文档](agent-runtime.md) · [整体架构](OPEN_SOURCE_ARCHITECTURE.md)
+[返回 README](../../README.md) · [Agent Runtime 文档](agent-runtime.md) · [整体架构](OPEN_SOURCE_ARCHITECTURE.md)
 
 CoreForge 研核本地单机版在原有 Agent Runtime 与陪学中心基础上，新增三套协同闭环子系统：**五层认知记忆系统**、**六角色多智能体协作系统**与**自我进化系统**。全部核心调度与持久化逻辑均采用原生 TypeScript 与本地 SQLite 实现，**零新增第三方依赖**，在无模型离线状态下仍可完整运行规则诊断、记忆查阅与计划进化闭环。
 

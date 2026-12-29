@@ -6,7 +6,7 @@
   <img src="public/icon-192.png" width="84" height="84" alt="CoreForge 研核 Logo" />
 </a>
 
-# CoreForge 研核
+# CoreForge 研核 · 开源版（coreforge-oss）
 
 **开源免费的本地优先 AI 考研工作台 & Obsidian 双链认知大脑**
 
@@ -17,15 +17,15 @@
 
 <p>
   <a href="https://claudexxb.online"><img src="https://img.shields.io/badge/⚡_1秒免注册在线试用-claudexxb.online-0071E3?style=for-the-badge" alt="1秒免注册在线试用" /></a>
-  <a href="https://github.com/qts2218346424-cyber/coreforge-kaoyan/releases/latest"><img src="https://img.shields.io/badge/⬇_下载桌面版-Releases-10B981?style=for-the-badge" alt="下载桌面版" /></a>
+  <a href="https://github.com/qts2218346424-cyber/coreforge-oss/releases/latest"><img src="https://img.shields.io/badge/⬇_下载桌面版-Releases-10B981?style=for-the-badge" alt="下载桌面版" /></a>
   <a href="#-30-秒快速上手"><img src="https://img.shields.io/badge/🚀_30秒本地启动-v2.1.0-1D1D1F?style=for-the-badge" alt="30秒本地启动 v2.1.0" /></a>
 </p>
 
 <p>
-  <a href="https://github.com/qts2218346424-cyber/coreforge-kaoyan/stargazers"><img src="https://img.shields.io/github/stars/qts2218346424-cyber/coreforge-kaoyan?style=flat-square&color=F59E0B&label=Stars" alt="GitHub Stars" /></a>
-  <a href="https://github.com/qts2218346424-cyber/coreforge-kaoyan/releases/latest"><img src="https://img.shields.io/github/v/release/qts2218346424-cyber/coreforge-kaoyan?style=flat-square&color=1D1D1F&label=Release" alt="Latest Release" /></a>
+  <a href="https://github.com/qts2218346424-cyber/coreforge-oss/stargazers"><img src="https://img.shields.io/github/stars/qts2218346424-cyber/coreforge-oss?style=flat-square&color=F59E0B&label=Stars" alt="GitHub Stars" /></a>
+  <a href="https://github.com/qts2218346424-cyber/coreforge-oss/releases/latest"><img src="https://img.shields.io/github/v/release/qts2218346424-cyber/coreforge-oss?style=flat-square&color=1D1D1F&label=Release" alt="Latest Release" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-6366F1?style=flat-square" alt="MIT License" /></a>
-  <a href="https://github.com/qts2218346424-cyber/coreforge-kaoyan/actions/workflows/ci.yml"><img src="https://github.com/qts2218346424-cyber/coreforge-kaoyan/actions/workflows/ci.yml/badge.svg?style=flat-square" alt="CI Check" /></a>
+  <a href="https://github.com/qts2218346424-cyber/coreforge-oss/actions/workflows/ci.yml"><img src="https://github.com/qts2218346424-cyber/coreforge-oss/actions/workflows/ci.yml/badge.svg?style=flat-square" alt="CI Check" /></a>
   <a href="#-30-秒快速上手"><img src="https://img.shields.io/badge/Node.js-%3E%3D24-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js >= 24" /></a>
   <a href="#-30-秒快速上手"><img src="https://img.shields.io/badge/Docker-Self--Hosted-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker Self-Hosted" /></a>
 </p>
@@ -38,7 +38,7 @@
   <a href="#-开源开创性五大可审计架构范式">开创范式</a> ·
   <a href="#-30-秒快速上手">快速上手</a> ·
   <a href="#-路线图-roadmap">路线图</a> ·
-  <a href="#-常见问题-faq">FAQ</a>
+  <a href="#-常见问题-faq">FAQ</a> · <a href="docs/README.md">仓库导航</a>
 </p>
 
 <br />
@@ -170,8 +170,8 @@
 <br />
 
 <div align="center">
-  <img src="docs/demo.gif" width="92%" alt="CoreForge 研核本地开源版八大核心实机场景演示动图" />
-  <p><sub>📺 <a href="docs/demo.mp4"><b>点击播放 / 下载 1280×720 本地开源版实机演示视频 (docs/demo.mp4)</b></a></sub></p>
+  <img src="docs/media/demo.gif" width="92%" alt="CoreForge 研核本地开源版八大核心实机场景演示动图" />
+  <p><sub>📺 <a href="docs/media/demo.mp4"><b>点击播放 / 下载 1280×720 本地开源版实机演示视频 (docs/media/demo.mp4)</b></a></sub></p>
 </div>
 
 <br />
@@ -238,7 +238,7 @@ flowchart TB
 #### 方案 2 · 💻 本地源码运行（Node.js >= 24 · 体验最新 `v2.1.0`）
 
 ```bash
-git clone https://github.com/qts2218346424-cyber/coreforge-kaoyan.git && cd coreforge-kaoyan
+git clone https://github.com/qts2218346424-cyber/coreforge-oss.git && cd coreforge-oss
 npm ci
 node -e "const fs=require('node:fs'); if(!fs.existsSync('server/config.json')) fs.copyFileSync('server/config.example.json','server/config.json')"
 npm run dev:all
@@ -249,7 +249,7 @@ npm run dev:all
 #### 方案 3 · 🐳 Docker 一键自托管
 
 ```bash
-git clone https://github.com/qts2218346424-cyber/coreforge-kaoyan.git && cd coreforge-kaoyan
+git clone https://github.com/qts2218346424-cyber/coreforge-oss.git && cd coreforge-oss
 docker compose up -d --build
 ```
 
@@ -257,7 +257,7 @@ docker compose up -d --build
 
 #### 方案 4 · 🪟 Windows 桌面安装包
 
-前往 [**GitHub Releases**](https://github.com/qts2218346424-cyber/coreforge-kaoyan/releases/latest) 下载安装（辅助脚本见 [`scripts/windows/`](scripts/windows/)）。首次运行若遇 SmartScreen 提示「已保护你的电脑」，确认来源为官方 Releases 后点击 **「更多信息」→「仍要运行」**。升级前请退出服务并备份 `data/coreforge.sqlite`、Vault 与配置文件。
+前往 [**GitHub Releases**](https://github.com/qts2218346424-cyber/coreforge-oss/releases/latest) 下载安装（辅助脚本见 [`scripts/windows/`](scripts/windows/)）。首次运行若遇 SmartScreen 提示「已保护你的电脑」，确认来源为官方 Releases 后点击 **「更多信息」→「仍要运行」**。升级前请退出服务并备份 `data/coreforge.sqlite`、Vault 与配置文件。
 
 <details>
 <summary>🔧 <strong>展开开发者命令与「开发者自定义中心」7 项热生效能力</strong></summary>
@@ -332,37 +332,37 @@ macOS 与 Linux 用户可通过 Docker 或 Node.js 24 源码直接运行；手�
 
 | 文档 | 内容摘要 |
 | :--- | :--- |
-| [cognitive-architecture.md](docs/cognitive-architecture.md) | 五层认知记忆、六角色协作会诊与可回滚贝叶斯进化闭环 |
-| [agent-runtime.md](docs/agent-runtime.md) | Agent Runtime 生命周期、工具预算、提醒规则与 SQLite Worker |
-| [FEATURES.md](docs/FEATURES.md) | 功能全景与 29 个交互仿真实验室详解 |
-| [DEPLOYMENT.md](docs/DEPLOYMENT.md) | LM Studio / 本地 CLI 桥接配置、局域网扫码与 PWA |
-| [ANDROID_GUIDE.md](docs/ANDROID_GUIDE.md) | 移动端适配与 Capacitor APK 编译指南 |
-| [OPEN_SOURCE_ARCHITECTURE.md](docs/OPEN_SOURCE_ARCHITECTURE.md) | 开源通用架构 · 配合 [CHANGELOG.md](CHANGELOG.md) 与 [CONTRIBUTING.md](CONTRIBUTING.md) |
+| [cognitive-architecture.md](docs/architecture/cognitive-architecture.md) | 五层认知记忆、六角色协作会诊与可回滚贝叶斯进化闭环 |
+| [agent-runtime.md](docs/architecture/agent-runtime.md) | Agent Runtime 生命周期、工具预算、提醒规则与 SQLite Worker |
+| [FEATURES.md](docs/guides/FEATURES.md) | 功能全景与 29 个交互仿真实验室详解 |
+| [DEPLOYMENT.md](docs/guides/DEPLOYMENT.md) | LM Studio / 本地 CLI 桥接配置、局域网扫码与 PWA |
+| [ANDROID_GUIDE.md](docs/guides/ANDROID_GUIDE.md) | 移动端适配与 Capacitor APK 编译指南 |
+| [OPEN_SOURCE_ARCHITECTURE.md](docs/architecture/OPEN_SOURCE_ARCHITECTURE.md) | 开源通用架构 · 配合 [CHANGELOG.md](CHANGELOG.md) 与 [CONTRIBUTING.md](CONTRIBUTING.md) |
 
 ---
 
 ## 🤝 参与共建与开源社区
 
-- ✍️ **真题勘误 / 自命题共建**：[提交勘误 Issue 模板](https://github.com/qts2218346424-cyber/coreforge-kaoyan/issues/new?template=question_errata.md)
-- 💬 **学习流分享 / 功能讨论**：[GitHub Discussions](https://github.com/qts2218346424-cyber/coreforge-kaoyan/discussions) · [提交 Bug / 建议](https://github.com/qts2218346424-cyber/coreforge-kaoyan/issues)
+- ✍️ **真题勘误 / 自命题共建**：[提交勘误 Issue 模板](https://github.com/qts2218346424-cyber/coreforge-oss/issues/new?template=question_errata.md)
+- 💬 **学习流分享 / 功能讨论**：[GitHub Discussions](https://github.com/qts2218346424-cyber/coreforge-oss/discussions) · [提交 Bug / 建议](https://github.com/qts2218346424-cyber/coreforge-oss/issues)
 - 🛠️ **代码与实验台 PR**：阅读 [CONTRIBUTING.md](CONTRIBUTING.md) 了解规范与本地自检流程
 
 <div align="center">
 
 <br />
 
-<a href="https://github.com/qts2218346424-cyber/coreforge-kaoyan/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=qts2218346424-cyber/coreforge-kaoyan" alt="Contributors" />
+<a href="https://github.com/qts2218346424-cyber/coreforge-oss/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=qts2218346424-cyber/coreforge-oss" alt="Contributors" />
 </a>
 
 <br />
 <br />
 
-<a href="https://star-history.com/#qts2218346424-cyber/coreforge-kaoyan&Date">
+<a href="https://star-history.com/#qts2218346424-cyber/coreforge-oss&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=qts2218346424-cyber/coreforge-kaoyan&type=Date&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=qts2218346424-cyber/coreforge-kaoyan&type=Date" />
-    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=qts2218346424-cyber/coreforge-kaoyan&type=Date" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=qts2218346424-cyber/coreforge-oss&type=Date&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=qts2218346424-cyber/coreforge-oss&type=Date" />
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=qts2218346424-cyber/coreforge-oss&type=Date" width="100%" />
   </picture>
 </a>
 
@@ -373,8 +373,8 @@ macOS 与 Linux 用户可通过 Docker 或 Node.js 24 源码直接运行；手�
 
 <p>
   <a href="https://claudexxb.online">在线体验 claudexxb.online</a> ·
-  <a href="https://github.com/qts2218346424-cyber/coreforge-kaoyan/releases/latest">下载 Releases</a> ·
-  <a href="https://github.com/qts2218346424-cyber/coreforge-kaoyan/issues">问题反馈</a> ·
+  <a href="https://github.com/qts2218346424-cyber/coreforge-oss/releases/latest">下载 Releases</a> ·
+  <a href="https://github.com/qts2218346424-cyber/coreforge-oss/issues">问题反馈</a> ·
   <a href="#readme-top">⬆ 回到顶部</a>
 </p>
 
