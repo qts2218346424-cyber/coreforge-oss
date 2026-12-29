@@ -1,6 +1,15 @@
 import { useEffect, useMemo, useState } from 'react'
-import { ChevronRight, ChevronDown, ChevronsDownUp, ChevronsUpDown, FileText, Folder, FolderOpen, Search, X, BookOpen, FileCode, FolderPlus, FilePlus, Trash2 } from 'lucide-react'
+import { ArrowUpDown, ChevronRight, ChevronDown, ChevronsDownUp, ChevronsUpDown, Clock, FileText, Folder, FolderOpen, Search, Star, X, BookOpen, FileCode, FolderPlus, FilePlus, Trash2 } from 'lucide-react'
 import { api, type TreeNode } from '../services/api'
+import {
+  countTreeStats,
+  loadFileTreePrefs,
+  recordRecentPath,
+  saveFileTreePrefs,
+  sortTreeNodes,
+  togglePinnedPath,
+  type FileTreePrefs,
+} from '../utils/fileTreePrefs'
 
 interface FileExplorerProps {
   tree: TreeNode[]
@@ -29,6 +38,32 @@ export default function FileExplorer({
   const [remoteMatchedPaths, setRemoteMatchedPaths] = useState<Set<string> | null>(null)
   const [foldSignal, setFoldSignal] = useState<{ open: boolean; seq: number } | null>(null)
   const [allExpanded, setAllExpanded] = useState(false)
+  const [prefs, setPrefs] = useState<FileTreePrefs>(() => loadFileTreePrefs())
+
+  useEffect(() => {
+    if (!selectedPath) return
+    setPrefs(prev => {
+      const next = recordRecentPath(prev, selectedPath, 8)
+      saveFileTreePrefs(next)
+      return next
+    })
+  }, [selectedPath])
+
+  const handleTogglePin = (path: string) => {
+    setPrefs(prev => {
+      const next = togglePinnedPath(prev, path, 12)
+      saveFileTreePrefs(next)
+      return next
+    })
+  }
+
+  const handleToggleSort = () => {
+    setPrefs(prev => {
+      const next: FileTreePrefs = { ...prev, sortOrder: prev.sortOrder === 'asc' ? 'desc' : 'asc' }
+      saveFileTreePrefs(next)
+      return next
+    })
+  }
 
   const handleToggleAllFolders = () => {
     const nextOpen = !allExpanded
@@ -59,7 +94,11 @@ export default function FileExplorer({
     }
   }, [query])
 
-  const filteredTree = useMemo(() => filterTree(tree, query, remoteMatchedPaths), [tree, query, remoteMatchedPaths])
+  const filteredTree = useMemo(
+    () => sortTreeNodes(filterTree(tree, query, remoteMatchedPaths), prefs.sortOrder),
+    [tree, query, remoteMatchedPaths, prefs.sortOrder]
+  )
+  const treeStats = useMemo(() => countTreeStats(tree), [tree])
 
   if (tree.length === 0) {
     return (
@@ -107,8 +146,18 @@ export default function FileExplorer({
           >
             <FolderOpen className="w-3.5 h-3.5 text-accent-orange shrink-0" />
             <span className="truncate">考研笔记目录</span>
+            <span className="text-[10px] font-mono text-warm-400 shrink-0 tabular-nums">{treeStats.files}</span>
           </button>
           <div className="flex items-center gap-1 shrink-0">
+            <button
+              type="button"
+              onClick={handleToggleSort}
+              title={prefs.sortOrder === 'asc' ? '当前升序 (A-Z)，点击切换降序' : '当前降序 (Z-A)，点击切换升序'}
+              aria-label="切换排序方向"
+              className="p-1 rounded-md text-warm-500 hover:text-warm-900 hover:bg-cream-200 transition-colors cursor-pointer"
+            >
+              <ArrowUpDown className="w-3.5 h-3.5" />
+            </button>
             <button
               type="button"
               onClick={handleToggleAllFolders}
@@ -199,6 +248,65 @@ export default function FileExplorer({
         </div>
       </div>
       <div className="flex-1 overflow-auto p-2">
+        {!query.trim() && prefs.pinnedPaths.length > 0 && (
+          <div className="mb-2 pb-1.5 border-b border-cream-200/80 space-y-0.5">
+            <div className="px-2 py-0.5 flex items-center gap-1 text-[10px] font-semibold text-amber-600">
+              <Star className="w-3 h-3 fill-amber-400 text-amber-500" />
+              收藏置顶（{prefs.pinnedPaths.length}）
+            </div>
+            {prefs.pinnedPaths.map(pinPath => {
+              const name = pinPath.split('/').pop()?.replace(/\.md$/i, '') || pinPath
+              return (
+                <div key={pinPath} className="group flex items-center rounded hover:bg-amber-50/70">
+                  <button
+                    type="button"
+                    onClick={() => onFileClick(pinPath, { mode: 'preview' })}
+                    title={pinPath}
+                    className={`flex-1 min-w-0 flex items-center gap-1.5 px-2 py-1 text-left text-xs truncate cursor-pointer ${
+                      selectedPath === pinPath ? 'text-accent-orange font-semibold' : 'text-warm-600'
+                    }`}
+                  >
+                    <FileText className="w-3 h-3 text-amber-500 shrink-0" />
+                    <span className="truncate">{name}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleTogglePin(pinPath)}
+                    aria-label={`取消收藏 ${name}`}
+                    className="p-1 text-amber-500 hover:text-amber-700 cursor-pointer shrink-0"
+                  >
+                    <Star className="w-3 h-3 fill-amber-400" />
+                  </button>
+                </div>
+              )
+            })}
+          </div>
+        )}
+        {!query.trim() && prefs.recentPaths.length > 0 && (
+          <div className="mb-2 pb-1.5 border-b border-cream-200/80 space-y-0.5">
+            <div className="px-2 py-0.5 flex items-center gap-1 text-[10px] font-semibold text-warm-500">
+              <Clock className="w-3 h-3" />
+              最近打开（{Math.min(5, prefs.recentPaths.length)}）
+            </div>
+            {prefs.recentPaths.slice(0, 5).map(recPath => {
+              const name = recPath.split('/').pop()?.replace(/\.md$/i, '') || recPath
+              return (
+                <button
+                  key={recPath}
+                  type="button"
+                  onClick={() => onFileClick(recPath, { mode: 'preview' })}
+                  title={recPath}
+                  className={`w-full flex items-center gap-1.5 px-2 py-1 rounded text-left text-xs truncate hover:bg-cream-200/50 cursor-pointer ${
+                    selectedPath === recPath ? 'text-accent-orange font-semibold' : 'text-warm-500'
+                  }`}
+                >
+                  <FileText className="w-3 h-3 text-warm-400 shrink-0" />
+                  <span className="truncate">{name}</span>
+                </button>
+              )
+            })}
+          </div>
+        )}
         {filteredTree.length > 0 ? filteredTree.map(node => (
           <TreeNodeItem
             key={node.path}
@@ -214,6 +322,8 @@ export default function FileExplorer({
             onDeleteFile={onDeleteFile}
             isSearching={Boolean(query.trim())}
             foldSignal={foldSignal}
+            pinnedPaths={prefs.pinnedPaths}
+            onTogglePin={handleTogglePin}
           />
         )) : (
           <p className="px-3 py-6 text-center text-xs leading-5 text-warm-400">没有找到匹配的笔记</p>
@@ -261,6 +371,8 @@ function TreeNodeItem({
   onDeleteFile,
   isSearching,
   foldSignal,
+  pinnedPaths,
+  onTogglePin,
 }: {
   node: TreeNode
   depth: number
@@ -274,6 +386,8 @@ function TreeNodeItem({
   onDeleteFile?: (filePath: string) => void
   isSearching?: boolean
   foldSignal?: { open: boolean; seq: number } | null
+  pinnedPaths?: string[]
+  onTogglePin?: (filePath: string) => void
 }) {
   const [expanded, setExpanded] = useState(false)
 
@@ -334,24 +448,44 @@ function TreeNodeItem({
             <span className="ml-auto text-2xs px-1 rounded bg-sky-100 text-sky-600 font-mono scale-90 shrink-0">课件</span>
           )}
         </button>
-        {onDeleteFile && (
+        {(onTogglePin || onDeleteFile) && (
           <div
             className={`flex items-center pr-1 shrink-0 transition-opacity ${
-              isFileSelected ? 'opacity-100' : 'opacity-70 sm:opacity-0 sm:group-hover:opacity-100'
+              isFileSelected || pinnedPaths?.includes(node.path) ? 'opacity-100' : 'opacity-70 sm:opacity-0 sm:group-hover:opacity-100'
             }`}
           >
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation()
-                onDeleteFile(node.path)
-              }}
-              title={`删除文件「${node.name}」`}
-              aria-label={`删除文件 ${node.name}`}
-              className="p-1 rounded text-warm-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors cursor-pointer"
-            >
-              <Trash2 className="w-3 h-3" />
-            </button>
+            {onTogglePin && (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation()
+                  onTogglePin(node.path)
+                }}
+                title={pinnedPaths?.includes(node.path) ? '取消收藏置顶' : '收藏置顶'}
+                aria-label={pinnedPaths?.includes(node.path) ? `取消收藏 ${node.name}` : `收藏置顶 ${node.name}`}
+                className={`p-1 rounded transition-colors cursor-pointer ${
+                  pinnedPaths?.includes(node.path)
+                    ? 'text-amber-500 hover:text-amber-600'
+                    : 'text-warm-400 hover:text-amber-500'
+                }`}
+              >
+                <Star className={`w-3 h-3 ${pinnedPaths?.includes(node.path) ? 'fill-amber-400' : ''}`} />
+              </button>
+            )}
+            {onDeleteFile && (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation()
+                  onDeleteFile(node.path)
+                }}
+                title={`删除文件「${node.name}」`}
+                aria-label={`删除文件 ${node.name}`}
+                className="p-1 rounded text-warm-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors cursor-pointer"
+              >
+                <Trash2 className="w-3 h-3" />
+              </button>
+            )}
           </div>
         )}
       </div>
@@ -461,6 +595,8 @@ function TreeNodeItem({
               onDeleteFile={onDeleteFile}
               isSearching={isSearching}
               foldSignal={foldSignal}
+              pinnedPaths={pinnedPaths}
+              onTogglePin={onTogglePin}
             />
           ))}
         </div>
