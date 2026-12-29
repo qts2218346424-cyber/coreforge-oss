@@ -4,6 +4,7 @@ import { useAuth } from '../contexts/AuthContext'
 import DangoAvatar, { DangoColorPicker } from '../components/DangoAvatar'
 import LuluAvatar, { PET_PERSONA_LIST, useActivePetPersona, usePetEnabled, PetChibiHead, usePetReminderConfig } from '../components/Pet/LuluAvatar'
 import SystemDoctorCard from '../components/SystemDoctorCard'
+import SettingsDiagnosticsCard from '../components/settings/SettingsDiagnosticsCard'
 import AutoDiscoveryCard from '../components/AutoDiscoveryCard'
 import MobileStudyGuideCard from '../components/MobileStudyGuideCard'
 import DeveloperCustomizationTab from '../components/settings/DeveloperCustomizationTab'
@@ -1561,6 +1562,15 @@ export default function Settings() {
       {activeTab === 'doctor' && (
         <div className="space-y-5 animate-in fade-in">
           <AutoDiscoveryCard onApplied={() => { loadSettings() }} />
+          <SettingsDiagnosticsCard
+            settings={settings}
+            vaultConfigured={vaultConfigured}
+            aiConfigured={aiConfigured}
+            proxy={proxy}
+            examProfileConfigured={Boolean(examProfile?.configured)}
+            examProfileSummary={formatExamProfileSummary(examProfile)}
+            isStandalone={isStandalone}
+          />
           <SystemDoctorCard />
         </div>
       )}
