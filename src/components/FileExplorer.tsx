@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
+import FileTreeTypeSummaryBar from './FileTreeTypeSummaryBar'
+import { filterNodesByExtension, type FileExtFilter } from '../utils/fileTreeAggregation'
 import { ArrowUpDown, ChevronRight, ChevronDown, ChevronsDownUp, ChevronsUpDown, Clock, FileText, Folder, FolderOpen, Search, Star, X, BookOpen, FileCode, FolderPlus, FilePlus, Trash2 } from 'lucide-react'
 import { api, type TreeNode } from '../services/api'
 import {
@@ -94,9 +96,10 @@ export default function FileExplorer({
     }
   }, [query])
 
+  const [extFilter, setExtFilter] = useState<FileExtFilter>('all')
   const filteredTree = useMemo(
-    () => sortTreeNodes(filterTree(tree, query, remoteMatchedPaths), prefs.sortOrder),
-    [tree, query, remoteMatchedPaths, prefs.sortOrder]
+    () => filterNodesByExtension(sortTreeNodes(filterTree(tree, query, remoteMatchedPaths), prefs.sortOrder), extFilter),
+    [tree, query, remoteMatchedPaths, prefs.sortOrder, extFilter]
   )
   const treeStats = useMemo(() => countTreeStats(tree), [tree])
 
@@ -223,6 +226,7 @@ export default function FileExplorer({
             </div>
           </div>
         )}
+        <FileTreeTypeSummaryBar tree={tree} activeExt={extFilter} onSelectExt={setExtFilter} />
         <div className="px-2 pb-2">
           <div className="flex items-center gap-1.5 rounded-lg border border-cream-200 bg-cream-100 px-2 py-1.5">
             <Search className="h-3.5 w-3.5 shrink-0 text-warm-400" />
