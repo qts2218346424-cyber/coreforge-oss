@@ -10,7 +10,7 @@ import {
   Link, Table, Hash, Sparkles, Wand2,
   Undo2, Copy, Check, Quote, Strikethrough, Minus, ListOrdered,
   Sigma, Target, Image as ImageIcon, PenTool, MoreHorizontal, FileText,
-  Compass, BookOpen,
+  Compass, BookOpen, Download,
 } from 'lucide-react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
@@ -254,6 +254,47 @@ export default function Editor() {
   const [generatingDeepNote, setGeneratingDeepNote] = useState(false)
   const [ingestQuizOpen, setIngestQuizOpen] = useState(false)
   const [ingestQuizAnswers, setIngestQuizAnswers] = useState<Record<number, string>>({})
+  const [noteCopied, setNoteCopied] = useState(false)
+
+  const liveWordCount = useMemo(() => content.replace(/\s+/g, '').length, [content])
+  const liveReadingMinutes = useMemo(() => Math.max(1, Math.ceil(liveWordCount / 320)), [liveWordCount])
+
+  const handleCopyFullNote = useCallback(async () => {
+    if (!content) return
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(content)
+      } else {
+        const taEl = document.createElement('textarea')
+        taEl.value = content
+        taEl.style.position = 'fixed'
+        taEl.style.opacity = '0'
+        document.body.appendChild(taEl)
+        taEl.select()
+        document.execCommand('copy')
+        document.body.removeChild(taEl)
+      }
+      setNoteCopied(true)
+      window.setTimeout(() => setNoteCopied(false), 1800)
+    } catch {
+      setNoteCopied(false)
+    }
+  }, [content])
+
+  const handleExportNoteMarkdown = useCallback(() => {
+    if (!content) return
+    const rawName = (title.trim() || currentFile?.path?.split('/').pop()?.replace(/\.md$/i, '') || '未命名笔记')
+      .replace(/[\\/:*?"<>|]/g, '_')
+    const blob = new Blob([content], { type: 'text/markdown;charset=utf-8' })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = `${rawName}.md`
+    document.body.appendChild(a)
+    a.click()
+    document.body.removeChild(a)
+    URL.revokeObjectURL(url)
+  }, [content, title, currentFile?.path])
 
   // Drag & drop
   const [dragOver, setDragOver] = useState(false)
@@ -1795,9 +1836,32 @@ export default function Editor() {
                     <>
                       <span className="max-w-[140px] sm:max-w-[360px] truncate font-mono">{currentFile.path}</span>
                       <span>·</span>
-                      <span className="shrink-0">{currentFile.wordCount} 字</span>
+                      <span className="shrink-0 tabular-nums">{liveWordCount} 字</span>
+                      <span className="hidden sm:inline">·</span>
+                      <span className="hidden sm:inline shrink-0 tabular-nums">约 {liveReadingMinutes} 分钟</span>
                       <span className="hidden sm:inline">·</span>
                       <span className="hidden sm:inline">{currentFile.links.length} 条双链</span>
+                      <span className="hidden sm:inline">·</span>
+                      <button
+                        type="button"
+                        onClick={() => void handleCopyFullNote()}
+                        title={noteCopied ? '已复制全文 Markdown' : '一键复制当前笔记全文 Markdown'}
+                        className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded hover:bg-slate-100 transition-colors cursor-pointer ${
+                          noteCopied ? 'text-emerald-600 font-semibold' : 'text-slate-500 hover:text-slate-800'
+                        }`}
+                      >
+                        {noteCopied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+                        <span>{noteCopied ? '已复制' : '复制'}</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleExportNoteMarkdown}
+                        title="导出当前笔记为本地 .md 文件"
+                        className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer"
+                      >
+                        <Download className="w-3 h-3" />
+                        <span>导出 .md</span>
+                      </button>
                     </>
                   ) : (
                     <div className="flex flex-wrap items-center gap-1.5 min-w-0">
