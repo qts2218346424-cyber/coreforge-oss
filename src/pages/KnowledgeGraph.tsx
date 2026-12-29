@@ -8,11 +8,13 @@ import {
   RefreshCw, Loader2, Search, X, FileText, Maximize2, RotateCcw,
   ZoomIn, ZoomOut, Eye, Flame, Play, ShieldAlert, Sparkles, CheckCircle2, Activity,
   HelpCircle, BookOpen, Compass, ExternalLink, ArrowRight, Lightbulb, Network,
-  Crosshair, ChevronRight, Layers
+  Crosshair, ChevronRight, Layers, BarChart3
 } from 'lucide-react'
 import CoursewareViewerModal from '../components/CoursewareViewerModal'
 import MasteryRescueModal from '../components/MasteryRescueModal'
 import { OfficialSyllabusModal } from '../components/study/OfficialSyllabusModal'
+import GraphAnalyticsModal from '../components/study/GraphAnalyticsModal'
+import { analyzeKnowledgeGraph } from '../features/study/graphAnalytics'
 import { INTERACTIVE_COURSEWARES, type InteractiveCoursewareItem } from '../data/interactiveCourseware'
 import {
   filterCoursewaresBySubject,
@@ -208,6 +210,7 @@ export default function KnowledgeGraph({
   const [activeMasteryPoint, setActiveMasteryPoint] = useState<MasteryPoint | null>(null)
   const [isRescueModalOpen, setIsRescueModalOpen] = useState(false)
   const [syllabusModalOpen, setSyllabusModalOpen] = useState(false)
+  const [analyticsOpen, setAnalyticsOpen] = useState(false)
 
   // 🔬 仿真课件查看器弹窗 & 全学科课件快速选择器状态
   const [activeCourseware, setActiveCourseware] = useState<InteractiveCoursewareItem | null>(null)
@@ -224,6 +227,10 @@ export default function KnowledgeGraph({
 
   // Data hooks
   const { data, loading, error, reload } = useVaultGraph()
+  const graphReport = useMemo(
+    () => analyzeKnowledgeGraph((data?.nodes || mockNodes) as any, (data?.links || mockLinks) as any),
+    [data?.nodes, data?.links]
+  )
   const { report } = useVaultHealth()
   const { stats } = useVaultStats()
 
@@ -1226,6 +1233,15 @@ export default function KnowledgeGraph({
           >
             <BookOpen className="h-3 w-3" />
             2027考纲
+          </button>
+          <button
+            onClick={() => setAnalyticsOpen(true)}
+            className="px-2 py-1 rounded-lg bg-sky-50 text-sky-700 text-2xs font-bold active:scale-95 inline-flex items-center gap-1 cursor-pointer"
+            aria-label="图谱健康度诊断"
+            title="打开图谱健康度与拓扑诊断"
+          >
+            <BarChart3 className="h-3 w-3" />
+            诊断
           </button>
           <button
             onClick={() => setShowGuideModal(true)}
@@ -2240,6 +2256,12 @@ export default function KnowledgeGraph({
       <OfficialSyllabusModal
         open={syllabusModalOpen}
         onClose={() => setSyllabusModalOpen(false)}
+      />
+      <GraphAnalyticsModal
+        open={analyticsOpen}
+        report={graphReport}
+        onClose={() => setAnalyticsOpen(false)}
+        onFocusNode={(label) => setSearchQuery(label)}
       />
     </div>
   )
