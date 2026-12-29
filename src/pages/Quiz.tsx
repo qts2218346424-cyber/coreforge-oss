@@ -44,6 +44,7 @@ import {
 import WarmButton from '../components/ui/WarmButton'
 import MarkdownRenderer from '../components/MarkdownRenderer'
 import DoodleScratchpadCanvas from '../features/quiz/components/DoodleScratchpadCanvas'
+import QuizPacingReportCard from '../features/quiz/components/QuizPacingReportCard'
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock'
 import { api, type ResourceDomain } from '../services/api'
 import { updateMasteryFromQuizResult } from '../data/masteryData'
@@ -5425,6 +5426,11 @@ export default function Quiz({ lockedDomain }: QuizProps = {}) {
             latestExamAccuracy={percentage}
           />
         </Suspense>
+
+        <QuizPacingReportCard
+          result={result}
+          title={activePaperContext?.title || activeTopicLabel || '刷题节奏复盘'}
+        />
 
         {/* Subject Breakdown Cards */}
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
