@@ -95,6 +95,13 @@ export default function Pomodoro() {
   const [soundEnabled, setSoundEnabled] = useState(true)
   const [subjectFocus, setSubjectFocus] = useState<'408' | 'math' | 'politics' | 'english'>('408')
   const intervalRef = useRef<number | null>(null)
+  const baseTitleRef = useRef<string>('')
+  const shortcutHandlersRef = useRef<{
+    toggle: () => void
+    reset: () => void
+    switchMode: (m: TimerMode) => void
+    toggleSound: () => void
+  } | null>(null)
 
   const totalDuration = mode === 'focus'
     ? focusDuration * 60
@@ -226,6 +233,72 @@ export default function Pomodoro() {
     if (status === 'running') pause()
     else start()
   }
+
+  // 记录最新快捷键回调，避免频繁解绑/重绑全局监听
+  shortcutHandlersRef.current = {
+    toggle: toggleTimer,
+    reset,
+    switchMode,
+    toggleSound: () => setSoundEnabled(v => !v),
+  }
+
+  // 浏览器标签页实时计时同步，退出或暂停时精确还原原始标题
+  useEffect(() => {
+    if (!baseTitleRef.current) {
+      baseTitleRef.current = document.title
+    }
+    if (status === 'running') {
+      const icon = timerType === 'stopwatch' ? '⏲' : '⏱'
+      const displayTime = formatTime(timerType === 'stopwatch' ? elapsed : timeLeft, true)
+      document.title = `${icon} ${displayTime} · ${MODE_LABELS[mode]} · CoreForge 研核`
+    } else if (baseTitleRef.current) {
+      document.title = baseTitleRef.current
+    }
+  }, [status, timerType, elapsed, timeLeft, mode])
+
+  useEffect(() => {
+    return () => {
+      if (baseTitleRef.current) {
+        document.title = baseTitleRef.current
+      }
+    }
+  }, [])
+
+  // 全键盘快捷键操控（严格保护 IME 输入法组合态与表单输入焦点）
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return
+      const target = e.target as HTMLElement | null
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return
+      }
+      const handlers = shortcutHandlersRef.current
+      if (!handlers) return
+
+      if (e.code === 'Space') {
+        e.preventDefault()
+        handlers.toggle()
+      } else if (e.key === 'r' || e.key === 'R') {
+        handlers.reset()
+      } else if (e.key === '1') {
+        handlers.switchMode('focus')
+      } else if (e.key === '2') {
+        handlers.switchMode('shortBreak')
+      } else if (e.key === '3') {
+        handlers.switchMode('longBreak')
+      } else if (e.key === 'm' || e.key === 'M') {
+        handlers.toggleSound()
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [])
 
   // 表盘参数
   const size = 260
@@ -438,6 +511,14 @@ export default function Pomodoro() {
                 >
                   <Settings className="h-3.5 w-3.5" />
                 </button>
+              </div>
+
+              {/* 桌面端极简快捷键提示 */}
+              <div className="hidden sm:flex items-center justify-center flex-wrap gap-x-3 gap-y-1 mt-3 text-[11px] text-slate-400">
+                <span><kbd className="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-500 font-mono text-[10px]">Space</kbd> 开始/暂停</span>
+                <span><kbd className="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-500 font-mono text-[10px]">R</kbd> 重置</span>
+                <span><kbd className="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-500 font-mono text-[10px]">1/2/3</kbd> 切模式</span>
+                <span><kbd className="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-500 font-mono text-[10px]">M</kbd> 静音</span>
               </div>
 
               {/* 展开时长调节配置 */}
