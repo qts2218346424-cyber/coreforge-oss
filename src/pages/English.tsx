@@ -67,6 +67,7 @@ import EnglishFullPaperView from '../components/english/EnglishFullPaperView'
 import LongSentenceLab from '../components/english/LongSentenceLab'
 import WordLookupPopover, { useEnglishWordLookup } from '../components/english/WordLookupPopover'
 import EssayCoachCard from '../components/english/EssayCoachCard'
+import VocabRootsCard from '../components/english/VocabRootsCard'
 
 const ImportResourceModal = lazyWithRetry(
   () => import('../components/ImportResourceModal'),
@@ -2820,6 +2821,7 @@ ${essayInput.trim()}
           ───────────────────────────────────────────────────────────── */}
       {activeTab === 'vocab' && (
         <div className="space-y-4 sm:space-y-5">
+          <VocabRootsCard />
           <div className="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700">
             {[
               { key: 'today' as const, label: '📘 今日背词（学习 / 复习）' },
