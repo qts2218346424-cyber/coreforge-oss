@@ -19,6 +19,7 @@ import WordBrowser from '../components/vocab/WordBrowser'
 import VocabStats from '../components/vocab/VocabStats'
 const WordRelations = lazy(() => import('../components/vocab/WordRelations'))
 import ImportPanel from '../components/vocab/ImportPanel'
+import MobileVocabActionBar from '../components/mobile/MobileVocabActionBar'
 
 // 词汇 5 级掌握度色谱数据 (Subframe Screen 4 Swatches Replica)
 const VOCAB_SWATCH_LEVELS = [
@@ -292,6 +293,8 @@ export default function Vocabulary() {
           {tab === 'import' && <ImportPanel />}
         </TabErrorBoundary>
       </div>
+
+      <MobileVocabActionBar activeTab={tab} onSelectTab={handleSelectTab} />
     </div>
   )
 }
