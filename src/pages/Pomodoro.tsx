@@ -34,6 +34,7 @@ import {
   type PomodoroSessionLog,
 } from '../features/study/pomodoroAnalytics'
 import PomodoroMilestoneCard from '../components/pomodoro/PomodoroMilestoneCard'
+import MobileFocusQuickBar from '../components/mobile/MobileFocusQuickBar'
 
 // ── Types ───────────────────────────────────────────────────────────────────
 
@@ -716,6 +717,14 @@ export default function Pomodoro() {
           clearPomodoroLogs()
           setSessionLogs([])
         }}
+      />
+      <MobileFocusQuickBar
+        mode={mode}
+        timeLeft={timeLeft}
+        totalDuration={totalDuration}
+        isRunning={status === 'running'}
+        onToggle={toggleTimer}
+        onReset={reset}
       />
       <PomodoroMilestoneCard logs={sessionLogs} />
     </div>
