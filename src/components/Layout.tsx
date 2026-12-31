@@ -2,6 +2,7 @@ import MobileCapsuleToastHost from './mobile/MobileCapsuleToastHost'
 import MobileBackToTopFab from './mobile/MobileBackToTopFab'
 import MobileActionSheetHost from './mobile/MobileActionSheetHost'
 import MobileEdgeSwipeBack from './mobile/MobileEdgeSwipeBack'
+import MobileTopProgressBar from './mobile/MobileTopProgressBar'
 import MobileBottomSheet from './mobile/MobileBottomSheet'
 import AgentCenter from './layout/AgentCenter'
 import { useEffect, useState, useRef, useCallback, lazy, Suspense, type ReactNode } from 'react'
@@ -1808,6 +1809,7 @@ export default function Layout({ children }: LayoutProps) {
       <MobileBackToTopFab />
       <MobileActionSheetHost />
       <MobileEdgeSwipeBack />
+      <MobileTopProgressBar />
       {/* Full-Featured Site Navigation & Toolbox Panel (移动端底部手势抽屉 / 桌面端居中全景面板) */}
       <MobileBottomSheet
         open={mobileNavOpen}
