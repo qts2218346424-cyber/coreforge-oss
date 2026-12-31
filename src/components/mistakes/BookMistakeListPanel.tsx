@@ -26,6 +26,8 @@ import {
   saveBookMistakesCache,
 } from '../../utils/offlineStore'
 import QuickBookMistakeModal from './QuickBookMistakeModal'
+import MobileEmptyStateCard from '../mobile/MobileEmptyStateCard'
+import { resolveMistakeEmptyScene } from '../../features/mobile/mobileEmptyStatePresets'
 
 const CoursewareViewerModal = lazy(() => import('../CoursewareViewerModal'))
 
@@ -258,19 +260,25 @@ export default function BookMistakeListPanel({
           ))}
         </div>
       ) : visibleItems.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 dark:border-white/15 bg-slate-50/70 dark:bg-white/[0.02] p-8 text-center space-y-3">
-          <BookOpen className="w-8 h-8 mx-auto text-slate-400" />
-          <div className="text-sm font-bold text-slate-700 dark:text-zinc-200">
-            {statusFilter === 'due' ? '今日到期重做错题已清空！' : '还没有录入习题册错题'}
+        <>
+          <MobileEmptyStateCard
+            scene={resolveMistakeEmptyScene(statusFilter)}
+            onPrimaryAction={statusFilter === 'due' ? () => setStatusFilter('active') : undefined}
+          />
+          <div className="hidden md:block rounded-2xl border border-dashed border-slate-300 dark:border-white/15 bg-slate-50/70 dark:bg-white/[0.02] p-8 text-center space-y-3">
+            <BookOpen className="w-8 h-8 mx-auto text-slate-400" />
+            <div className="text-sm font-bold text-slate-700 dark:text-zinc-200">
+              {statusFilter === 'due' ? '今日到期重做错题已清空！' : '还没有录入习题册错题'}
+            </div>
+            <p className="text-xs text-slate-500 dark:text-zinc-400">
+              {domain === 'cs_408'
+                ? '刷王道数据结构 / 计组 / 操作系统 / 计网 / 天勤 / 408 真题遇到错题？点右上角「3 步秒录错题」，10 秒记下题号和错因。'
+                : domain === 'math'
+                  ? '刷 660 / 880 / 1000 题 / 1800 / 武忠祥严选遇到错题？点右上角「3 步秒录错题」，10 秒记下题号和错因。'
+                  : '做 660 / 880 / 1000 题 / 1800 / 王道四本遇到错题？点右上角「3 步秒录错题」，10 秒记下题号和错因。'}
+            </p>
           </div>
-          <p className="text-xs text-slate-500 dark:text-zinc-400">
-            {domain === 'cs_408'
-              ? '刷王道数据结构 / 计组 / 操作系统 / 计网 / 天勤 / 408 真题遇到错题？点右上角「3 步秒录错题」，10 秒记下题号和错因。'
-              : domain === 'math'
-                ? '刷 660 / 880 / 1000 题 / 1800 / 武忠祥严选遇到错题？点右上角「3 步秒录错题」，10 秒记下题号和错因。'
-                : '做 660 / 880 / 1000 题 / 1800 / 王道四本遇到错题？点右上角「3 步秒录错题」，10 秒记下题号和错因。'}
-          </p>
-        </div>
+        </>
       ) : (
         <div className="space-y-2.5">
           {visibleItems.map((item) => {
