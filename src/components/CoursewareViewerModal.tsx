@@ -15,6 +15,7 @@ import type { InteractiveCoursewareItem } from '../data/interactiveCourseware'
 import { useThemeStyle } from '../hooks/useThemeStyle'
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock'
 import { enhanceCoursewareHtml, type CoursewareThemeVariant } from '../utils/coursewareThemePatch'
+import MobileCoursewareDock from './mobile/MobileCoursewareDock'
 
 interface CoursewareViewerModalProps {
   isOpen: boolean
@@ -316,6 +317,15 @@ export default function CoursewareViewerModal({
             </>
           )}
         </div>
+        <MobileCoursewareDock
+          isFullscreen={windowSize === 'fullscreen'}
+          showGuide={showGuide}
+          isDark={isDark}
+          onReload={() => setReloadKey((k) => k + 1)}
+          onToggleGuide={() => setShowGuide((v) => !v)}
+          onToggleFullscreen={() => setWindowSize((s) => (s === 'fullscreen' ? 'standard' : 'fullscreen'))}
+          onClose={onClose}
+        />
       </div>
     </div>
   )
