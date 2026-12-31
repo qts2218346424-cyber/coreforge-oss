@@ -39,6 +39,8 @@ import ChatMessageItem from '../components/chat/ChatMessageItem'
 import { NoteCompanionPanel } from '../components/chat/NoteCompanionPanel'
 import ChatOutlineDrawer from '../components/chat/ChatOutlineDrawer'
 import ChatPromptLibraryDrawer from '../components/chat/ChatPromptLibraryDrawer'
+import MobileChatQuickPrompts from '../components/mobile/MobileChatQuickPrompts'
+import { mergeMobilePromptDraft } from '../features/mobile/mobileChatPrompts'
 import ChatStudioHeader, {
   PROVIDER_PRESET_MODELS,
   type ProviderType,
@@ -3652,6 +3654,9 @@ export default function Chat() {
         messages={(activeConv?.messages || []).map(m => ({ id: m.id, role: m.role, content: m.content }))}
         sessionTitle={activeConv?.title}
         onClose={() => setOutlineOpen(false)}
+      />
+      <MobileChatQuickPrompts
+        onPickPrompt={(text) => setInput((prev) => mergeMobilePromptDraft(prev, text))}
       />
       <ChatPromptLibraryDrawer
         open={promptLibOpen}
