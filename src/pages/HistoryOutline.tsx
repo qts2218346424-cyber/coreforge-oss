@@ -30,6 +30,7 @@ import {
   type ItemCategory,
   type HistoryItem,
 } from '../data/historyTimelineData'
+import MobileTimelineJumpBar from '../components/mobile/MobileTimelineJumpBar'
 
 type ViewTab = 'timeline' | 'matrix' | 'search'
 type SliderMode = 'snap' | 'continuous'
@@ -404,6 +405,12 @@ export default function HistoryOutline() {
           </div>
         </div>
       </section>
+
+      <MobileTimelineJumpBar
+        availableYears={availableYears}
+        activeYear={activeYear}
+        onJumpYear={(yr) => setActiveYear(yr)}
+      />
 
       {/* =====================================================================
           视图一：核心时间轴进度条拖动视图 (Timeline View)
