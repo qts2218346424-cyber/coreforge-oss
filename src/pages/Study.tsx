@@ -44,6 +44,7 @@ import CoursewaresTab from '../features/study/components/CoursewaresTab'
 import HandoutsTab from '../features/study/components/HandoutsTab'
 import StudyHubSummaryBar from '../components/study/StudyHubSummaryBar'
 import MobileSegmentedTabs from '../components/mobile/MobileSegmentedTabs'
+import MobileAppShortcutDeck from '../components/mobile/MobileAppShortcutDeck'
 
 // 内存级缓存，避免切页时出现空白等待
 
@@ -1291,6 +1292,7 @@ export default function Study() {
 
         </Suspense>
 
+        <MobileAppShortcutDeck />
         <div className="mb-3 md:hidden">
           <MobileSegmentedTabs
             ariaLabel="学习中心模块切换"
