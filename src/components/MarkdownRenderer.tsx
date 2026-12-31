@@ -9,6 +9,7 @@ import rehypeKatex from 'rehype-katex'
 import 'katex/dist/katex.min.css'
 import 'highlight.js/styles/github-dark.css'
 import { Copy, Check, ChevronDown, Sparkles, ZoomIn, X } from 'lucide-react'
+import MobileTableWrapper from './mobile/MobileTableWrapper'
 
 let katexFontsWarmed = false
 function warmKatexFonts(onReady?: () => void) {
@@ -1486,21 +1487,7 @@ export const MarkdownRenderer = memo(function MarkdownRenderer({
       // 表格：紧致微缩横向自适应滚动防撑破容器
 
       table({ children }: any) {
-
-        return (
-
-          <div className="my-1.5 sm:my-2 overflow-x-auto rounded-lg border border-cream-200 dark:border-white/10 shadow-xs">
-
-            <table className="min-w-full text-left text-2xs sm:text-xs border-collapse">
-
-              {children}
-
-            </table>
-
-          </div>
-
-        )
-
+        return <MobileTableWrapper>{children}</MobileTableWrapper>
       },
 
       thead({ children }: any) {
