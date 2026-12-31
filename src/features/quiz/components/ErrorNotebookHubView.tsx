@@ -47,6 +47,7 @@ import { convertErrorToActiveQuestion } from '../utils/errorQuestions'
 import MarkdownRenderer from '../../../components/MarkdownRenderer'
 import BookMistakeListPanel from '../../../components/mistakes/BookMistakeListPanel'
 import ErrorReasonMatrixCard from './ErrorReasonMatrixCard'
+import MobileMistakeFilterBar from '../../../components/mobile/MobileMistakeFilterBar'
 import { findMatchingCoursewares } from '../../../data/coursewareMapping'
 import type { InteractiveCoursewareItem } from '../../../data/interactiveCourseware'
 import { inferMathProblemType, MATH_PROBLEM_TYPES } from '../../../data/workbookCatalog'
@@ -671,6 +672,12 @@ export default function ErrorNotebookHubView({
   return (
     <div className="space-y-5 animate-fade-in-up">
       <ErrorReasonMatrixCard errors={filteredErrors} />
+      <MobileMistakeFilterBar
+        items={errors}
+        options={ERROR_REASON_OPTIONS}
+        activeReason={errorTypeFilter}
+        onSelectReason={setErrorTypeFilter}
+      />
       {/* 顶部模式切换：习题册 3 步秒录 vs 站内真题错题本 */}
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#12141a] p-2 shadow-xs">
         <div className="flex items-center gap-1.5 w-full sm:w-auto">
