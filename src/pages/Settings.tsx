@@ -6,6 +6,7 @@ import LuluAvatar, { PET_PERSONA_LIST, useActivePetPersona, usePetEnabled, PetCh
 import SystemDoctorCard from '../components/SystemDoctorCard'
 import SettingsDiagnosticsCard from '../components/settings/SettingsDiagnosticsCard'
 import MobileDataSaverToggle from '../components/mobile/MobileDataSaverToggle'
+import MobileMotionPrefsCard from '../components/mobile/MobileMotionPrefsCard'
 import MobileReadingPrefsBar from '../components/mobile/MobileReadingPrefsBar'
 import MobileOledToggleCard from '../components/mobile/MobileOledToggleCard'
 import MobileSettingsQuickNav from '../components/mobile/MobileSettingsQuickNav'
@@ -1576,6 +1577,7 @@ export default function Settings() {
           <MobileReadingPrefsBar />
           <MobileOledToggleCard />
           <MobileDataSaverToggle />
+          <MobileMotionPrefsCard />
           <SettingsDiagnosticsCard
             settings={settings}
             vaultConfigured={vaultConfigured}
