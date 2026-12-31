@@ -5,6 +5,7 @@ import { AuthProvider } from './contexts/AuthContext'
 import ErrorBoundary from './components/ErrorBoundary'
 import PageFallback from './app/PageFallback'
 import { routeLoaders, safeLazy } from './app/routes'
+import { useMobileViewportMetrics } from './hooks/useMobileViewportMetrics'
 import { api } from './services/api'
 import {
   applyCustomCssSnippet,
@@ -48,6 +49,7 @@ function WorkspaceCustomizationEffect() {
 }
 
 function App() {
+  useMobileViewportMetrics()
   return (
     <ErrorBoundary>
       <AuthProvider>
