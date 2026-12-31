@@ -5,6 +5,7 @@ import DangoAvatar, { DangoColorPicker } from '../components/DangoAvatar'
 import LuluAvatar, { PET_PERSONA_LIST, useActivePetPersona, usePetEnabled, PetChibiHead, usePetReminderConfig } from '../components/Pet/LuluAvatar'
 import SystemDoctorCard from '../components/SystemDoctorCard'
 import SettingsDiagnosticsCard from '../components/settings/SettingsDiagnosticsCard'
+import MobileDataSaverToggle from '../components/mobile/MobileDataSaverToggle'
 import MobileReadingPrefsBar from '../components/mobile/MobileReadingPrefsBar'
 import MobileOledToggleCard from '../components/mobile/MobileOledToggleCard'
 import MobileSettingsQuickNav from '../components/mobile/MobileSettingsQuickNav'
@@ -1574,6 +1575,7 @@ export default function Settings() {
           <AutoDiscoveryCard onApplied={() => { loadSettings() }} />
           <MobileReadingPrefsBar />
           <MobileOledToggleCard />
+          <MobileDataSaverToggle />
           <SettingsDiagnosticsCard
             settings={settings}
             vaultConfigured={vaultConfigured}
