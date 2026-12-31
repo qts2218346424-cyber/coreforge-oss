@@ -1,11 +1,28 @@
 /* CoreForge 研核 · 原生 App 级移动端基础体验规范 */
 
 @media (max-width: 767px) {
+  html {
+    scroll-behavior: auto;
+  }
+
   html,
   body {
     overscroll-behavior-y: contain;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
+  }
+
+  /* 轻量半透明实底表面：替代移动端重度 backdrop-blur，减少滚动掉帧与 GPU 合成开销 */
+  .cf-mobile-surface {
+    background-color: rgba(255, 255, 255, 0.94);
+    border-color: rgba(226, 232, 240, 0.85);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .dark .cf-mobile-surface {
+    background-color: rgba(24, 24, 27, 0.94);
+    border-color: rgba(255, 255, 255, 0.12);
   }
 
   /* 彻底消除 iOS Safari 聚焦输入框时的强制画面缩放 */
@@ -61,4 +78,31 @@
 
 .cf-kb-aware {
   bottom: calc(var(--cf-kb-inset, 0px) + env(safe-area-inset-bottom, 0px));
+}
+
+/* 视口外跳过布局与绘制，显著缩短长列表与卡片网格首帧时间 */
+.cf-cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 220px;
+}
+
+.cf-cv-card-sm {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 128px;
+}
+
+/* 独立合成层，避免悬浮栏/动画拖拽引发整页重绘 */
+.cf-gpu-layer {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* 轻量微按压触觉反馈（仅动画 transform/opacity） */
+.cf-pressable {
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), opacity 140ms ease;
+  touch-action: manipulation;
+}
+
+.cf-pressable:active {
+  transform: scale(0.97);
 }
