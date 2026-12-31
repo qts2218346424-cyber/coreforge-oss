@@ -20,6 +20,7 @@ import NoteTemplateModal from '../components/editor/NoteTemplateModal'
 import WikilinkAuditDrawer from '../components/editor/WikilinkAuditDrawer'
 import MathFormulaDrawer from '../components/editor/MathFormulaDrawer'
 import MobileMarkdownToolbar from '../components/mobile/MobileMarkdownToolbar'
+import MobileShareTrigger from '../components/mobile/MobileShareTrigger'
 import { applyMobileMarkdownSnippet } from '../features/mobile/mobileMarkdownInsert'
 import {
   clearNoteSnapshots,
@@ -3313,6 +3314,9 @@ export default function Editor() {
         onClose={() => setWikilinkAuditOpen(false)}
         onInsertMissingChecklist={(md) => handleInsertTemplateMarkdown(md, 'append')}
       />
+      <div className="md:hidden fixed right-3 bottom-24 z-30">
+        <MobileShareTrigger title={currentFile?.title || currentFile?.path || '当前笔记'} />
+      </div>
       <MobileMarkdownToolbar
         onInsert={(snippet) => setContent((prev) => applyMobileMarkdownSnippet(prev, snippet))}
       />
