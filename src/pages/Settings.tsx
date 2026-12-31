@@ -5,6 +5,7 @@ import DangoAvatar, { DangoColorPicker } from '../components/DangoAvatar'
 import LuluAvatar, { PET_PERSONA_LIST, useActivePetPersona, usePetEnabled, PetChibiHead, usePetReminderConfig } from '../components/Pet/LuluAvatar'
 import SystemDoctorCard from '../components/SystemDoctorCard'
 import SettingsDiagnosticsCard from '../components/settings/SettingsDiagnosticsCard'
+import MobileReadingPrefsBar from '../components/mobile/MobileReadingPrefsBar'
 import AutoDiscoveryCard from '../components/AutoDiscoveryCard'
 import MobileStudyGuideCard from '../components/MobileStudyGuideCard'
 import DeveloperCustomizationTab from '../components/settings/DeveloperCustomizationTab'
@@ -1562,6 +1563,7 @@ export default function Settings() {
       {activeTab === 'doctor' && (
         <div className="space-y-5 animate-in fade-in">
           <AutoDiscoveryCard onApplied={() => { loadSettings() }} />
+          <MobileReadingPrefsBar />
           <SettingsDiagnosticsCard
             settings={settings}
             vaultConfigured={vaultConfigured}
