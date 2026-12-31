@@ -43,6 +43,7 @@ import PdfShelfTab from '../features/study/components/PdfShelfTab'
 import CoursewaresTab from '../features/study/components/CoursewaresTab'
 import HandoutsTab from '../features/study/components/HandoutsTab'
 import StudyHubSummaryBar from '../components/study/StudyHubSummaryBar'
+import MobileSegmentedTabs from '../components/mobile/MobileSegmentedTabs'
 
 // 内存级缓存，避免切页时出现空白等待
 
@@ -1289,6 +1290,21 @@ export default function Study() {
           {tab === 'flashcards' && <FlashcardsTab />}
 
         </Suspense>
+
+        <div className="mb-3 md:hidden">
+          <MobileSegmentedTabs
+            ariaLabel="学习中心模块切换"
+            activeId={tab}
+            onChange={(id) => handleTabChange(id as LegacyOrTab)}
+            items={[
+              { id: 'handouts', label: '精讲讲义' },
+              { id: 'flashcards', label: '记忆闪卡' },
+              { id: 'materials', label: '课件原卷' },
+              { id: 'graph', label: '知识图谱' },
+              { id: 'progress', label: '掌握进度' },
+            ]}
+          />
+        </div>
 
         {(tab === 'handouts' || tab === 'materials') && (
           <StudyHubSummaryBar
