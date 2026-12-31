@@ -1,3 +1,4 @@
+import MobileBottomSheet from './mobile/MobileBottomSheet'
 import AgentCenter from './layout/AgentCenter'
 import { useEffect, useState, useRef, useCallback, lazy, Suspense, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
@@ -1799,38 +1800,19 @@ export default function Layout({ children }: LayoutProps) {
         )}
       </Suspense>
 
-      {/* Full-Featured Site Navigation & Toolbox Panel (移动端底部抽屉 / 桌面端居中全景面板) */}
-      {mobileNavOpen && (
-        <div
-          className="fixed inset-0 z-50 flex flex-col justify-end md:items-center md:justify-center md:p-6 bg-slate-950/45 backdrop-blur-xs modal-backdrop-contain"
-          onClick={() => setMobileNavOpen(false)}
-        >
-          <div
-            onClick={e => e.stopPropagation()}
-            className="w-full md:max-w-2xl bg-white rounded-t-3xl md:rounded-3xl shadow-xl md:shadow-2xl border-t md:border border-slate-200/80 max-h-[86dvh] flex flex-col animate-sheet-up overflow-hidden"
-          >
-            {/* Drag Handle (仅移动端显示) */}
-            <div className="flex justify-center pt-2.5 pb-1 shrink-0 md:hidden">
-              <div className="w-10 h-1 rounded-full bg-slate-300" />
-            </div>
-
-            {/* Sheet Header */}
-            <div className="px-4 py-2.5 border-b border-slate-100 flex items-center justify-between gap-3 shrink-0">
-              <div className="flex items-center gap-2 min-w-0">
-                <span className="text-sm font-extrabold text-slate-900">全站导航与工具箱</span>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2.5 py-0.5 text-2xs font-medium text-slate-600">
-                  <span className={`h-1.5 w-1.5 rounded-full ${connected ? 'bg-emerald-500' : 'bg-rose-500'}`} />
-                  {noteCount !== null ? `${noteCount} 篇笔记` : '连接中'}
-                </span>
-              </div>
-              <button
-                onClick={() => setMobileNavOpen(false)}
-                className="h-8 w-8 inline-flex items-center justify-center rounded-full bg-slate-100 text-slate-500 hover:text-slate-800 active:scale-95"
-                aria-label="关闭菜单"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
+      {/* Full-Featured Site Navigation & Toolbox Panel (移动端底部手势抽屉 / 桌面端居中全景面板) */}
+      <MobileBottomSheet
+        open={mobileNavOpen}
+        onClose={() => setMobileNavOpen(false)}
+        title="全站导航与工具箱"
+        maxHeightClass="max-h-[86dvh]"
+        headerExtra={
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2.5 py-0.5 text-2xs font-medium text-slate-600">
+            <span className={`h-1.5 w-1.5 rounded-full ${connected ? 'bg-emerald-500' : 'bg-rose-500'}`} />
+            {noteCount !== null ? `${noteCount} 篇笔记` : '连接中'}
+          </span>
+        }
+      >
 
             {/* Scrollable Sheet Content */}
             <div className="p-4 overflow-y-auto modal-scroll-contain space-y-4 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
@@ -2042,9 +2024,7 @@ export default function Layout({ children }: LayoutProps) {
                 <span className="text-emerald-600 font-semibold shrink-0">实时同步中</span>
               </div>
             </div>
-          </div>
-        </div>
-      )}
+      </MobileBottomSheet>
 
       {/* Main Content Area（全高专业工作台延展至 1680px，常规阅读页面收拢至 1440px 保持扫视舒适） */}
       <main className={`mx-auto ${isFullHeightPage ? 'max-w-[1680px]' : 'max-w-[1440px]'} w-full min-w-0 max-w-full overflow-x-clip ${
