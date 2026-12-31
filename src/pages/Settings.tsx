@@ -8,6 +8,7 @@ import SettingsDiagnosticsCard from '../components/settings/SettingsDiagnosticsC
 import MobileDataSaverToggle from '../components/mobile/MobileDataSaverToggle'
 import MobileMotionPrefsCard from '../components/mobile/MobileMotionPrefsCard'
 import MobileQuickFeedbackBar from '../components/mobile/MobileQuickFeedbackBar'
+import MobileDiagnosticsCard from '../components/mobile/MobileDiagnosticsCard'
 import MobileReadingPrefsBar from '../components/mobile/MobileReadingPrefsBar'
 import MobileOledToggleCard from '../components/mobile/MobileOledToggleCard'
 import MobileSettingsQuickNav from '../components/mobile/MobileSettingsQuickNav'
@@ -1580,6 +1581,7 @@ export default function Settings() {
           <MobileDataSaverToggle />
           <MobileMotionPrefsCard />
           <MobileQuickFeedbackBar />
+          <MobileDiagnosticsCard />
           <SettingsDiagnosticsCard
             settings={settings}
             vaultConfigured={vaultConfigured}
