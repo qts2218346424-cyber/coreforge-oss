@@ -6,6 +6,7 @@ import LuluAvatar, { PET_PERSONA_LIST, useActivePetPersona, usePetEnabled, PetCh
 import SystemDoctorCard from '../components/SystemDoctorCard'
 import SettingsDiagnosticsCard from '../components/settings/SettingsDiagnosticsCard'
 import MobileReadingPrefsBar from '../components/mobile/MobileReadingPrefsBar'
+import MobileOledToggleCard from '../components/mobile/MobileOledToggleCard'
 import MobileSettingsQuickNav from '../components/mobile/MobileSettingsQuickNav'
 import { buildSettingsNavItems } from '../features/mobile/mobileSettingsGroups'
 import AutoDiscoveryCard from '../components/AutoDiscoveryCard'
@@ -1572,6 +1573,7 @@ export default function Settings() {
         <div className="space-y-5 animate-in fade-in">
           <AutoDiscoveryCard onApplied={() => { loadSettings() }} />
           <MobileReadingPrefsBar />
+          <MobileOledToggleCard />
           <SettingsDiagnosticsCard
             settings={settings}
             vaultConfigured={vaultConfigured}
