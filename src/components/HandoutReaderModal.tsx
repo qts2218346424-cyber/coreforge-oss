@@ -15,6 +15,13 @@ import {
 } from 'lucide-react'
 import MarkdownRenderer from './MarkdownRenderer'
 import HandoutFloatingAiPanel from './HandoutFloatingAiPanel'
+import MobileHandoutReaderDock from './mobile/MobileHandoutReaderDock'
+import {
+  clampReadProgress,
+  cyclePaperTheme,
+  cycleReaderFontSize,
+} from './mobile/mobileReaderDockLogic'
+import { createRafThrottle } from '../utils/mobilePerf'
 import { applySmartClozeToContainer, clearSmartClozeFromContainer } from '../utils/handoutCloze'
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock'
 import type { HandoutItem } from '../data/handoutsData'
@@ -148,6 +155,29 @@ export default function HandoutReaderModal({
   const scrollContainerRef = useRef<HTMLDivElement>(null)
   const markdownBodyRef = useRef<HTMLDivElement>(null)
   const activeTocItemRef = useRef<HTMLDivElement>(null)
+  const [readProgressPct, setReadProgressPct] = useState(0)
+
+  // 使用 rAF 节流监听讲义滚动容器，避免移动端高频滚动重渲染
+  useEffect(() => {
+    if (!isOpen || !handout) {
+      setReadProgressPct(0)
+      return
+    }
+    const container = scrollContainerRef.current
+    if (!container) return
+    const updateProgress = () => {
+      setReadProgressPct(
+        clampReadProgress(container.scrollTop, container.scrollHeight, container.clientHeight),
+      )
+    }
+    const throttled = createRafThrottle(updateProgress)
+    updateProgress()
+    container.addEventListener('scroll', throttled, { passive: true })
+    return () => {
+      container.removeEventListener('scroll', throttled)
+      throttled.cancel()
+    }
+  }, [isOpen, handout?.id])
 
   // 实时监听全局主题切换（如顶栏切换白昼/护眼/暗黑四大主题时自动同步）
   useEffect(() => {
@@ -1061,7 +1091,7 @@ export default function HandoutReaderModal({
           {/* Main Reading Text */}
           <div
             ref={scrollContainerRef}
-            className={`flex-1 overflow-y-auto px-3 py-2.5 sm:px-8 sm:py-6 space-y-3 sm:space-y-5 ${aiPanelOpen ? 'pb-[54dvh] sm:pb-6' : 'pb-6 sm:pb-6'} scroll-smooth`}
+            className={`flex-1 overflow-y-auto px-3 py-2.5 sm:px-8 sm:py-6 space-y-3 sm:space-y-5 ${aiPanelOpen ? 'pb-[54dvh] sm:pb-6' : 'pb-24 md:pb-6'} scroll-smooth`}
           >
             {/* Quick summary & stripped frontmatter tags card */}
             <div className={`p-2.5 sm:p-4 rounded-xl border ${summaryCardStyles} space-y-1.5 sm:space-y-2`}>
@@ -1156,7 +1186,7 @@ export default function HandoutReaderModal({
 
         {/* Footer actions */}
         <div
-          className={`px-3 sm:px-6 py-1.5 sm:py-3 pb-[max(0.375rem,env(safe-area-inset-bottom))] sm:pb-3 border-t ${headerFooterStyles} flex flex-nowrap items-center justify-between gap-2 text-xs`}
+          className={`px-3 sm:px-6 py-1.5 sm:py-3 border-t ${headerFooterStyles} flex flex-nowrap items-center justify-between gap-2 text-xs`}
         >
           <div className="flex items-center gap-2">
             <button
@@ -1188,6 +1218,21 @@ export default function HandoutReaderModal({
             </button>
           </div>
         </div>
+        {/* 移动端沉浸式底部工具坞（含实时阅读进度条与 44px 触控热区） */}
+        <MobileHandoutReaderDock
+          progressPct={readProgressPct}
+          showToc={showToc}
+          fontSize={fontSize}
+          paperTheme={paperTheme}
+          clozeMode={clozeMode}
+          aiPanelOpen={aiPanelOpen}
+          isDark={isDark}
+          onToggleToc={() => setShowToc(prev => !prev)}
+          onCycleFontSize={() => setFontSize(prev => cycleReaderFontSize(prev))}
+          onCyclePaperTheme={() => setPaperTheme(prev => cyclePaperTheme(prev))}
+          onToggleCloze={() => setClozeMode(prev => !prev)}
+          onToggleAi={() => setAiPanelOpen(prev => !prev)}
+        />
       </div>
 
       {aiPanelMode === 'floating' && (
