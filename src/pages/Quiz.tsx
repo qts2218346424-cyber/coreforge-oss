@@ -1,4 +1,5 @@
 import { getAuthHeaders, getStoredUser } from '../services/auth'
+import MobileQuizSwipeDeck from '../components/mobile/MobileQuizSwipeDeck'
 import { useAuth } from '../contexts/AuthContext'
 import {
   isDomainEnabled,
@@ -3779,6 +3780,13 @@ export default function Quiz({ lockedDomain }: QuizProps = {}) {
         {/* Dual-Panel Grid Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-[1.22fr_0.78fr] gap-5 items-start min-w-0 max-w-full">
           {/* ───────────────── LEFT PANEL: Question & Solution ───────────────── */}
+          <MobileQuizSwipeDeck
+            canPrev={currentIndex > 0}
+            canNext={currentIndex < questions.length - 1}
+            onPrev={() => goToQuestion(currentIndex - 1)}
+            onNext={() => goToQuestion(currentIndex + 1)}
+            disabled={Boolean(isTimerPaused)}
+          >
           <div className="space-y-3.5 sm:space-y-4 min-w-0 max-w-full">
             <div className="rounded-2xl sm:rounded-3xl border border-slate-200/60 bg-white shadow-xs p-3.5 sm:p-8 space-y-3.5 sm:space-y-5 relative min-w-0 max-w-full overflow-hidden">
               {/* Floating Canvas Action Pill (Subframe Screen 5 Replica) */}
@@ -4629,6 +4637,7 @@ export default function Quiz({ lockedDomain }: QuizProps = {}) {
               </div>
             )}
           </div>
+          </MobileQuizSwipeDeck>
 
           {/* ───────────────── RIGHT PANEL: Strategic Workbench (桌面宽屏常驻) ───────────────── */}
           <div className="hidden lg:block bento-card rounded-xl border border-slate-200/80 bg-white shadow-xs p-5 space-y-4 sticky top-20 shadow-sm">
