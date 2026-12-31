@@ -9,6 +9,12 @@ import rehypeKatex from 'rehype-katex'
 import 'katex/dist/katex.min.css'
 import 'highlight.js/styles/github-dark.css'
 import { Copy, Check, ChevronDown, Sparkles, ZoomIn, X } from 'lucide-react'
+import MobileCodeBlockBar from './mobile/MobileCodeBlockBar'
+import {
+  cycleMobileCodeFontSize,
+  getMobileCodeContentClasses,
+  type MobileCodeFontSize,
+} from '../features/mobile/mobileCodeBlockPrefs'
 import MobileTableWrapper from './mobile/MobileTableWrapper'
 
 let katexFontsWarmed = false
@@ -676,6 +682,10 @@ function CodeBlock({
 
   const [collapsed, setCollapsed] = useState(false)
 
+  const [mobileWrap, setMobileWrap] = useState(false)
+
+  const [mobileFontSize, setMobileFontSize] = useState<MobileCodeFontSize>('md')
+
 
 
   const rawCode = useMemo(() => {
@@ -820,6 +830,17 @@ function CodeBlock({
 
       {/* 代码内容区域 */}
 
+      <MobileCodeBlockBar
+        language={displayLang}
+        lineCount={lineCount}
+        wrap={mobileWrap}
+        fontSize={mobileFontSize}
+        copied={copied}
+        onToggleWrap={() => setMobileWrap(v => !v)}
+        onCycleFontSize={() => setMobileFontSize(s => cycleMobileCodeFontSize(s))}
+        onCopy={handleCopy}
+      />
+
       {collapsed ? (
 
         <div
@@ -840,7 +861,7 @@ function CodeBlock({
 
         <div className="p-2 sm:p-3.5 overflow-x-auto leading-[1.45] sm:leading-relaxed max-h-[420px] sm:max-h-[520px] overflow-y-auto">
 
-          <pre className="m-0 p-0 bg-transparent text-slate-200">
+          <pre className={`m-0 p-0 bg-transparent text-slate-200 ${getMobileCodeContentClasses({ wrap: mobileWrap, fontSize: mobileFontSize })}`}>
 
             <code>{children}</code>
 
