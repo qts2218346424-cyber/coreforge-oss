@@ -6,6 +6,7 @@ import ErrorBoundary from './components/ErrorBoundary'
 import PageFallback from './app/PageFallback'
 import { routeLoaders, safeLazy } from './app/routes'
 import { useMobileViewportMetrics } from './hooks/useMobileViewportMetrics'
+import MobileNetworkStatusBanner from './components/mobile/MobileNetworkStatusBanner'
 import { api } from './services/api'
 import {
   applyCustomCssSnippet,
@@ -52,6 +53,7 @@ function App() {
   useMobileViewportMetrics()
   return (
     <ErrorBoundary>
+      <MobileNetworkStatusBanner />
       <AuthProvider>
         <AudioProvider>
           <WorkspaceCustomizationEffect />
