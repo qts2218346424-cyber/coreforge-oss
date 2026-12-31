@@ -37,6 +37,7 @@ import {
 } from '../components/politics/politicsQuizTypes'
 import TimelineDrillDrawer from '../components/politics/TimelineDrillDrawer'
 import SubjectiveRubricGraderCard from '../components/politics/SubjectiveRubricGraderCard'
+import MobileFilterChipBar from '../components/mobile/MobileFilterChipBar'
 import {
   Landmark,
   MapPin,
@@ -1083,6 +1084,22 @@ export default function Politics() {
       }`}
     >
       {/* ── 顶部统一政治专区导航驾驶舱（2×4 常用刷题置顶分列导航 + 学情 KPI 指标） ── */}
+      <MobileFilterChipBar
+        ariaLabel="政治专区快捷切换"
+        selectedIds={[activeTab]}
+        resetId="real_papers"
+        onChange={(ids) => setActiveTab((ids[0] || 'real_papers') as PoliticsTab)}
+        options={[
+          { id: 'real_papers', label: '真题套卷' },
+          { id: 'practice', label: '专项刷题' },
+          { id: 'mistakes', label: '错题本' },
+          { id: 'booster', label: '冲刺背诵' },
+          { id: 'timeline', label: '史纲时间线' },
+          { id: 'matrices', label: '考点矩阵' },
+          { id: 'library', label: '资料库' },
+          { id: 'favorites', label: '收藏夹' },
+        ]}
+      />
       <section className="bento-card rounded-3xl p-4 sm:p-5 relative overflow-hidden bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-700/70 shadow-xs space-y-4">
         <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
           <div className="min-w-0 space-y-1.5">
