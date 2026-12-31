@@ -1,3 +1,4 @@
+import MobileCapsuleToastHost from './mobile/MobileCapsuleToastHost'
 import MobileBottomSheet from './mobile/MobileBottomSheet'
 import AgentCenter from './layout/AgentCenter'
 import { useEffect, useState, useRef, useCallback, lazy, Suspense, type ReactNode } from 'react'
@@ -1800,6 +1801,7 @@ export default function Layout({ children }: LayoutProps) {
         )}
       </Suspense>
 
+      <MobileCapsuleToastHost />
       {/* Full-Featured Site Navigation & Toolbox Panel (移动端底部手势抽屉 / 桌面端居中全景面板) */}
       <MobileBottomSheet
         open={mobileNavOpen}
