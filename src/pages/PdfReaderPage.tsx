@@ -3,6 +3,7 @@ import { useSearchParams, useNavigate } from 'react-router-dom'
 import { ArrowLeft, Bookmark, Download, FileText, Home } from 'lucide-react'
 import PdfCanvasViewer from '../components/PdfCanvasViewer'
 import PdfBookmarkDrawer from '../components/pdf/PdfBookmarkDrawer'
+import MobilePdfControlDock from '../components/mobile/MobilePdfControlDock'
 import { loadPdfDocState } from '../utils/pdfBookmarkStore'
 import { api, type BookScope } from '../services/api'
 
@@ -127,6 +128,10 @@ export default function PdfReaderPage() {
       <main className="flex-1 w-full h-full overflow-hidden relative">
         <PdfCanvasViewer url={downloadUrl} title={name} />
       </main>
+      <MobilePdfControlDock
+        bookmarkCount={bookmarkCount}
+        onOpenBookmarks={() => setBookmarkOpen(true)}
+      />
       <PdfBookmarkDrawer
         docKey={docKey}
         docTitle={name}
