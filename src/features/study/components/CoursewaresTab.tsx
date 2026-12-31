@@ -36,7 +36,7 @@ export default function CoursewaresTab({ filteredCoursewares, onOpenCourseware }
 
                     onClick={() => onOpenCourseware(item)}
 
-                    className="bento-card rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white dark:bg-zinc-900/90 p-4 sm:p-5 cursor-pointer transition-all duration-200 hover:border-indigo-500/70 dark:hover:border-indigo-400/60 hover:shadow-sm active:scale-[0.99] flex flex-col justify-between group"
+                    className="cf-cv-auto bento-card rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white dark:bg-zinc-900/90 p-4 sm:p-5 cursor-pointer transition-[transform,border-color,box-shadow] duration-200 hover:border-indigo-500/70 dark:hover:border-indigo-400/60 hover:shadow-sm active:scale-[0.99] flex flex-col justify-between group"
 
                   >
 

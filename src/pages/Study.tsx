@@ -1,4 +1,4 @@
-import { Fragment, useState, useEffect, useCallback, useMemo, lazy, Suspense } from 'react'
+import { Fragment, useState, useEffect, useCallback, useMemo, useDeferredValue, useTransition, lazy, Suspense } from 'react'
 import { lazyWithRetry } from '../utils/lazyWithRetry'
 import ChunkErrorBoundary from '../components/ChunkErrorBoundary'
 import SuspenseTimeoutFallback from '../components/ui/SuspenseTimeoutFallback'
@@ -92,13 +92,17 @@ export default function Study() {
     initialRawTab === 'topology' ? 'topology' : 'graph'
   )
 
+  const [isTabPending, startTabTransition] = useTransition()
+
   const handleTabChange = useCallback((newTab: LegacyOrTab) => {
     const resolved = resolveTabGroup(newTab)
-    setTab(resolved)
-    if (newTab === 'pdfs') setMaterialsSubTab('pdfs')
-    else if (newTab === 'coursewares') setMaterialsSubTab('coursewares')
-    if (newTab === 'topology') setGraphSubTab('topology')
-    else if (newTab === 'graph') setGraphSubTab('graph')
+    startTabTransition(() => {
+      setTab(resolved)
+      if (newTab === 'pdfs') setMaterialsSubTab('pdfs')
+      else if (newTab === 'coursewares') setMaterialsSubTab('coursewares')
+      if (newTab === 'topology') setGraphSubTab('topology')
+      else if (newTab === 'graph') setGraphSubTab('graph')
+    })
 
     const newParams = new URLSearchParams(searchParams)
     newParams.set('tab', resolved)
@@ -107,7 +111,7 @@ export default function Study() {
       newParams.delete('courseware')
     }
     setSearchParams(newParams, { replace: true })
-  }, [searchParams, setSearchParams])
+  }, [searchParams, setSearchParams, startTabTransition])
 
 
 
@@ -116,6 +120,7 @@ export default function Study() {
   const [subjectFilter, setSubjectFilter] = useState<string>('all')
 
   const [searchQuery, setSearchQuery] = useState('')
+  const deferredSearchQuery = useDeferredValue(searchQuery)
 
 
 
@@ -639,9 +644,9 @@ export default function Study() {
 
       // Search query
 
-      if (searchQuery.trim()) {
+      if (deferredSearchQuery.trim()) {
 
-        const q = searchQuery.toLowerCase()
+        const q = deferredSearchQuery.toLowerCase()
 
         const titleMatch = h.title.toLowerCase().includes(q)
 
@@ -657,7 +662,7 @@ export default function Study() {
 
     })
 
-  }, [allHandouts, subjectFilter, searchQuery, activeExamProfile])
+  }, [allHandouts, subjectFilter, deferredSearchQuery, activeExamProfile])
 
 
 
@@ -684,9 +689,9 @@ export default function Study() {
 
       }
 
-      if (searchQuery.trim()) {
+      if (deferredSearchQuery.trim()) {
 
-        const q = searchQuery.toLowerCase()
+        const q = deferredSearchQuery.toLowerCase()
 
         return b.name.toLowerCase().includes(q) || b.category.toLowerCase().includes(q)
 
@@ -696,7 +701,7 @@ export default function Study() {
 
     })
 
-  }, [pdfBooks, subjectFilter, searchQuery, activeExamProfile])
+  }, [pdfBooks, subjectFilter, deferredSearchQuery, activeExamProfile])
 
 
 
@@ -726,9 +731,9 @@ export default function Study() {
 
       }
 
-      if (searchQuery.trim()) {
+      if (deferredSearchQuery.trim()) {
 
-        const q = searchQuery.toLowerCase()
+        const q = deferredSearchQuery.toLowerCase()
 
         return c.title.toLowerCase().includes(q) || c.summary.toLowerCase().includes(q)
 
@@ -738,7 +743,7 @@ export default function Study() {
 
     })
 
-  }, [subjectFilter, searchQuery, activeExamProfile])
+  }, [subjectFilter, deferredSearchQuery, activeExamProfile])
 
 
 
@@ -1138,7 +1143,10 @@ export default function Study() {
 
             value={subjectFilter}
 
-            onChange={e => setSubjectFilter(e.target.value)}
+            onChange={e => {
+              const next = e.target.value
+              startTabTransition(() => setSubjectFilter(next))
+            }}
 
             className="text-xs bg-slate-100/80 hover:bg-slate-100 focus:bg-white border border-transparent focus:border-slate-300 rounded-lg px-2.5 py-1.5 text-slate-700 outline-none shrink-0 transition-all cursor-pointer"
 
@@ -1293,7 +1301,7 @@ export default function Study() {
         </Suspense>
 
         <MobileAppShortcutDeck />
-        <div className="mb-3 md:hidden">
+        <div className={`mb-3 md:hidden ${isTabPending ? 'opacity-95 transition-opacity duration-150' : ''}`}>
           <MobileSegmentedTabs
             ariaLabel="学习中心模块切换"
             activeId={tab}

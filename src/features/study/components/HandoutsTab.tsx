@@ -54,7 +54,7 @@ export default function HandoutsTab({ filteredHandouts, onResetFilters, handleOp
 
                       onClick={() => handleOpenHandout(handout)}
 
-                      className="bg-surface border border-cream-200 hover:border-slate-900 rounded-2xl p-5 cursor-pointer transition-all duration-200 hover:shadow-sm flex flex-col justify-between group"
+                      className="cf-cv-auto bg-surface border border-cream-200 hover:border-slate-900 rounded-2xl p-5 cursor-pointer transition-[transform,border-color,box-shadow] duration-200 hover:shadow-sm flex flex-col justify-between group"
 
                     >
 
