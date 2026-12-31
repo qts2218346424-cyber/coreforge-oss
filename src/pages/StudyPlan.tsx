@@ -19,6 +19,7 @@ import { useThemeStyle } from '../hooks/useThemeStyle'
 import { useExamCountdown } from '../utils/examDate'
 import PlanLoadSummaryCard from '../components/study/PlanLoadSummaryCard'
 import StudyMilestoneCard from '../components/study/StudyMilestoneCard'
+import MobileWeekStrip from '../components/mobile/MobileWeekStrip'
 import MobileStickySubHeader from '../components/mobile/MobileStickySubHeader'
 import { analyzePlanLoad } from '../features/study/planLoadBalancer'
 import {
@@ -599,6 +600,7 @@ export default function StudyPlan() {
           draft.dailyHours
         )}
       />
+      <MobileWeekStrip />
       <StudyMilestoneCard />
 
       {/* 2. AI 诊断与优化 Diff 面板 */}
