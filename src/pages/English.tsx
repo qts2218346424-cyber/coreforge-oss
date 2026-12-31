@@ -67,6 +67,7 @@ import EnglishFullPaperView from '../components/english/EnglishFullPaperView'
 import LongSentenceLab from '../components/english/LongSentenceLab'
 import WordLookupPopover, { useEnglishWordLookup } from '../components/english/WordLookupPopover'
 import EssayCoachCard from '../components/english/EssayCoachCard'
+import MobileHorizontalScrollHint from '../components/mobile/MobileHorizontalScrollHint'
 import VocabRootsCard from '../components/english/VocabRootsCard'
 
 const ImportResourceModal = lazyWithRetry(
@@ -1577,6 +1578,7 @@ ${essayInput.trim()}
           ───────────────────────────────────────────────────────────── */}
       {activeTab === 'grading' && (
         <div className="space-y-6">
+          <MobileHorizontalScrollHint hintText="左右滑动查看完整诊断">
           <EssayCoachCard
             essayText={essayInput}
             examType={gradingExamType}
@@ -1586,6 +1588,7 @@ ${essayInput.trim()}
               setEssayInput((prev) => (prev.trim() ? `${prev.trim()} ${phrase} ` : `${phrase} `))
             }
           />
+          </MobileHorizontalScrollHint>
           {/* 顶栏：历年真题写作精选题库快捷选取栏 */}
           <div className="rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-xs space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
