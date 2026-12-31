@@ -35,6 +35,7 @@ import {
 } from '../features/study/pomodoroAnalytics'
 import PomodoroMilestoneCard from '../components/pomodoro/PomodoroMilestoneCard'
 import MobileFocusQuickBar from '../components/mobile/MobileFocusQuickBar'
+import MobileWakeLockPill from '../components/mobile/MobileWakeLockPill'
 
 // ── Types ───────────────────────────────────────────────────────────────────
 
@@ -726,6 +727,7 @@ export default function Pomodoro() {
         onToggle={toggleTimer}
         onReset={reset}
       />
+      <MobileWakeLockPill />
       <PomodoroMilestoneCard logs={sessionLogs} />
     </div>
   )
