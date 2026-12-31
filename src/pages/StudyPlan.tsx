@@ -19,6 +19,7 @@ import { useThemeStyle } from '../hooks/useThemeStyle'
 import { useExamCountdown } from '../utils/examDate'
 import PlanLoadSummaryCard from '../components/study/PlanLoadSummaryCard'
 import StudyMilestoneCard from '../components/study/StudyMilestoneCard'
+import MobileStickySubHeader from '../components/mobile/MobileStickySubHeader'
 import { analyzePlanLoad } from '../features/study/planLoadBalancer'
 import {
   api,
@@ -514,6 +515,10 @@ export default function StudyPlan() {
 
   return (
     <div className="mx-auto max-w-[1360px] space-y-5 pb-20 animate-fade-in-up">
+      <MobileStickySubHeader
+        title="备考计划"
+        subtitle="每日任务 · 阶段里程碑 · 进度闭环"
+      />
       {/* 轻量 Toast */}
       {toast && (
         <div className="fixed bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-slate-900/95 text-white text-xs font-semibold shadow-xl border border-white/10">
