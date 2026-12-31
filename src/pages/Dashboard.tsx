@@ -43,6 +43,7 @@ import { getQuestionCounts } from '../data/questionCounts'
 import { getDailyPomodoroStats, onDailyPomodoroStatsUpdate } from '../utils/pomodoroSync'
 import ReadinessIndexCard from '../components/study/ReadinessIndexCard'
 import ExamCountdownStrategyCard from '../components/dashboard/ExamCountdownStrategyCard'
+import MobilePwaInstallPrompt from '../components/mobile/MobilePwaInstallPrompt'
 import { useExamCountdown } from '../utils/examDate'
 import { computeReadinessIndex } from '../features/study/readinessIndex'
 
@@ -1523,6 +1524,7 @@ export default function Dashboard() {
         targetLabel={countdown.targetLabel}
         dailyFocusMinutes={dailyFocus.minutes}
       />
+      <MobilePwaInstallPrompt />
       </div>
     </div>
   )
