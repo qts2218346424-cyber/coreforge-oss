@@ -35,6 +35,7 @@ import WarmButton from '../components/ui/WarmButton'
 import FolderPickerModal from '../components/FolderPickerModal'
 import { useAudioContext } from '../contexts/AudioContext'
 import FocusAudioTimerBar from '../components/study/FocusAudioTimerBar'
+import MobileAudioControlBar from '../components/mobile/MobileAudioControlBar'
 import { api, type MusicFile } from '../services/api'
 import {
   RADIO_CATEGORIES, ALL_RADIO_STATIONS, AMBIENT_EMOJIS,
@@ -1108,6 +1109,15 @@ export default function Music() {
       <FocusAudioTimerBar
         onApplyVolume={setVolume}
         onTimerEnd={stop}
+      />
+      <MobileAudioControlBar
+        trackTitle={state.currentTrack?.title}
+        isPlaying={state.isPlaying}
+        volume={state.volume}
+        onTogglePlay={togglePlay}
+        onPrev={prev}
+        onNext={next}
+        onVolumeChange={setVolume}
       />
     </div>
   )
