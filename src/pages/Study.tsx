@@ -10,6 +10,7 @@ import { useBodyScrollLock } from '../hooks/useBodyScrollLock'
 import { getAuthHeaders } from '../services/auth'
 import { useAuth } from '../contexts/AuthContext'
 import { isDomainEnabled, isMathSubSubjectEnabled } from '../utils/examProfile'
+import { recordHandoutVisit } from '../utils/handoutMemory'
 import { CURATED_HANDOUTS, type HandoutItem } from '../data/handoutsData'
 import { INTERACTIVE_COURSEWARES, type InteractiveCoursewareItem } from '../data/interactiveCourseware'
 
@@ -44,6 +45,7 @@ import CoursewaresTab from '../features/study/components/CoursewaresTab'
 import HandoutsTab from '../features/study/components/HandoutsTab'
 import StudyHubSummaryBar from '../components/study/StudyHubSummaryBar'
 import MobileSegmentedTabs from '../components/mobile/MobileSegmentedTabs'
+import MobileStudyResumeBar from '../components/mobile/MobileStudyResumeBar'
 import MobileAppShortcutDeck from '../components/mobile/MobileAppShortcutDeck'
 
 // 内存级缓存，避免切页时出现空白等待
@@ -750,6 +752,12 @@ export default function Study() {
   // Handle open Handout
 
   const handleOpenHandout = async (handout: HandoutItem) => {
+    recordHandoutVisit('local', {
+      id: handout.id,
+      title: handout.title,
+      subject: handout.subject,
+      domain: handout.domain || 'general',
+    })
 
     if (handout.content) {
 
@@ -1329,7 +1337,26 @@ export default function Study() {
 
         {/* TAB: 核心讲义精读 */}
         {tab === 'handouts' && (
-          <HandoutsTab filteredHandouts={filteredHandouts} onResetFilters={handleResetHandoutFilters} handleOpenHandout={handleOpenHandout} handlePracticeHandout={handlePracticeHandout} />
+          <div className="space-y-3">
+            <MobileStudyResumeBar
+              userKey="local"
+              weakCount={0}
+              onResume={(recentId) => {
+                const target =
+                  (recentId ? allHandouts.find(h => h.id === recentId) : undefined) ||
+                  filteredHandouts[0] ||
+                  allHandouts[0]
+                if (target) handleOpenHandout(target)
+              }}
+              onOpenDueReview={(firstDueId) => {
+                const target =
+                  (firstDueId ? allHandouts.find(h => h.id === firstDueId) : undefined) ||
+                  filteredHandouts[0]
+                if (target) handleOpenHandout(target)
+              }}
+            />
+            <HandoutsTab filteredHandouts={filteredHandouts} onResetFilters={handleResetHandoutFilters} handleOpenHandout={handleOpenHandout} handlePracticeHandout={handlePracticeHandout} />
+          </div>
         )}
 
         {/* TAB: 仿真课件 & 真题教材资料合集 */}
