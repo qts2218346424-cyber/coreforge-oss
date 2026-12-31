@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react'
+import MobileLoginAppBadge from '../components/mobile/MobileLoginAppBadge'
 import { Navigate, useNavigate, Link, useLocation } from 'react-router-dom'
 import {
   ShieldCheck,
@@ -340,6 +341,7 @@ export default function Login() {
           </div>
         </div>
 
+        <MobileLoginAppBadge />
         {/* 底部客户端下载指引 */}
         <div className="mt-4 text-center">
           <Link
