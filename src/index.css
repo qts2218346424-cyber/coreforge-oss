@@ -5,6 +5,7 @@
 @import "./styles/animations.css";
 @import "./styles/pet-animations.css";
 @import "./styles/prose-academic.css";
+@import "./styles/mobile-app.css";
 
 /* 本地优先高质感现代抗锯齿字体栈（优先鸿蒙/苹方/思源/小米现代无衬线） */
 :root {

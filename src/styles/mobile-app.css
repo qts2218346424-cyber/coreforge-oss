@@ -1,0 +1,64 @@
+/* CoreForge 研核 · 原生 App 级移动端基础体验规范 */
+
+@media (max-width: 767px) {
+  html,
+  body {
+    overscroll-behavior-y: contain;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  /* 彻底消除 iOS Safari 聚焦输入框时的强制画面缩放 */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  textarea,
+  select {
+    font-size: max(16px, 1rem);
+  }
+
+  /* 阻止公式、代码块与表格撑爆手机端横向视口 */
+  .katex-display {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+  }
+
+  pre,
+  table {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* 消除移动端按钮点击 300ms 延迟与双击放大抖动 */
+  button,
+  a,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+}
+
+.cf-touch-target {
+  min-width: 44px;
+  min-height: 44px;
+  touch-action: manipulation;
+}
+
+.cf-mobile-scroll-x {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.cf-mobile-scroll-x::-webkit-scrollbar {
+  display: none;
+}
+
+.cf-safe-bottom {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+}
+
+.cf-kb-aware {
+  bottom: calc(var(--cf-kb-inset, 0px) + env(safe-area-inset-bottom, 0px));
+}
