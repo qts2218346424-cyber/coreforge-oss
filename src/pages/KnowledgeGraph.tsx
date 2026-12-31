@@ -15,6 +15,7 @@ import MasteryRescueModal from '../components/MasteryRescueModal'
 import { OfficialSyllabusModal } from '../components/study/OfficialSyllabusModal'
 import GraphAnalyticsModal from '../components/study/GraphAnalyticsModal'
 import GraphPathPlannerDrawer from '../components/graph/GraphPathPlannerDrawer'
+import MobileGraphControlPill from '../components/mobile/MobileGraphControlPill'
 import { analyzeKnowledgeGraph } from '../features/study/graphAnalytics'
 import { INTERACTIVE_COURSEWARES, type InteractiveCoursewareItem } from '../data/interactiveCourseware'
 import {
@@ -2273,6 +2274,10 @@ export default function KnowledgeGraph({
         report={graphReport}
         onClose={() => setAnalyticsOpen(false)}
         onFocusNode={(label) => setSearchQuery(label)}
+      />
+      <MobileGraphControlPill
+        nodeCount={(data?.nodes || mockNodes).length}
+        onOpenPathPlanner={() => setPathPlannerOpen(true)}
       />
       <GraphPathPlannerDrawer
         open={pathPlannerOpen}
