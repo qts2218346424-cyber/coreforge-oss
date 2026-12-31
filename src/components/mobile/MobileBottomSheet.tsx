@@ -5,6 +5,10 @@ import {
   computeSheetDragOffset,
   shouldDismissBottomSheet,
 } from '../../features/mobile/bottomSheetPhysics'
+import {
+  MOBILE_FOCUSABLE_SELECTOR,
+  computeNextFocusIndex,
+} from '../../features/mobile/mobileA11yFocus'
 
 export interface MobileBottomSheetProps {
   open: boolean
@@ -48,7 +52,22 @@ export default function MobileBottomSheet({
       return
     }
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose()
+      if (e.key === 'Escape') {
+        onClose()
+        return
+      }
+      if (e.key === 'Tab' && sheetRef.current) {
+        const focusables = Array.from(
+          sheetRef.current.querySelectorAll<HTMLElement>(MOBILE_FOCUSABLE_SELECTOR),
+        )
+        if (focusables.length === 0) return
+        const currentIdx = focusables.indexOf(document.activeElement as HTMLElement)
+        const nextIdx = computeNextFocusIndex(currentIdx, focusables.length, e.shiftKey)
+        if (nextIdx >= 0 && focusables[nextIdx]) {
+          e.preventDefault()
+          focusables[nextIdx].focus()
+        }
+      }
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
