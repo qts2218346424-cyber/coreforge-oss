@@ -6,6 +6,8 @@ import LuluAvatar, { PET_PERSONA_LIST, useActivePetPersona, usePetEnabled, PetCh
 import SystemDoctorCard from '../components/SystemDoctorCard'
 import SettingsDiagnosticsCard from '../components/settings/SettingsDiagnosticsCard'
 import MobileReadingPrefsBar from '../components/mobile/MobileReadingPrefsBar'
+import MobileSettingsQuickNav from '../components/mobile/MobileSettingsQuickNav'
+import { buildSettingsNavItems } from '../features/mobile/mobileSettingsGroups'
 import AutoDiscoveryCard from '../components/AutoDiscoveryCard'
 import MobileStudyGuideCard from '../components/MobileStudyGuideCard'
 import DeveloperCustomizationTab from '../components/settings/DeveloperCustomizationTab'
@@ -1558,6 +1560,12 @@ export default function Settings() {
           </div>
         </div>
       )}
+
+      <MobileSettingsQuickNav
+        items={buildSettingsNavItems({ isAdmin, includeMobileGuide: true, includeDeveloper: true })}
+        activeId={activeTab}
+        onSelect={(id) => setActiveTab(id as 'student' | 'doctor' | 'developer' | 'system' | 'mobile')}
+      />
 
       {/* 智能体与环境体检独立面板（面向所有用户开放，支持随时一键体检与复制指令） */}
       {activeTab === 'doctor' && (
