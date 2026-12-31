@@ -24,6 +24,7 @@ import {
 } from '../data/retestData'
 import { api } from '../services/api'
 import RetestReadinessModal from '../components/study/RetestReadinessModal'
+import MobileThumbActionBar from '../components/mobile/MobileThumbActionBar'
 import EnglishIntroSpeechCard from '../components/study/EnglishIntroSpeechCard'
 import { computeRetestReadiness } from '../features/study/retestReadiness'
 
@@ -585,6 +586,25 @@ export default function Retest() {
             </div>
           </div>
         </div>
+      )}
+      {tab === 'interview' && (
+        <MobileThumbActionBar
+          actions={[
+            { id: 'random', label: '随机抽题', onClick: handleRandomQuestion },
+            {
+              id: 'points',
+              label: showAnswerPoints ? '隐藏要点' : '查看要点',
+              active: showAnswerPoints,
+              onClick: () => setShowAnswerPoints((v) => !v),
+            },
+            {
+              id: 'eval',
+              label: '复试评估',
+              primary: true,
+              onClick: () => setReadinessOpen(true),
+            },
+          ]}
+        />
       )}
       <RetestReadinessModal
         open={readinessOpen}
