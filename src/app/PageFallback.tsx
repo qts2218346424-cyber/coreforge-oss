@@ -3,6 +3,7 @@
  */
 import { useEffect, useState } from 'react'
 import { RefreshCw } from 'lucide-react'
+import MobileCardSkeleton from '../components/mobile/MobileCardSkeleton'
 
 export default function PageFallback() {
   // 超过 12 秒仍未加载完成：给出明确提示和重试入口，而不是无限骨架屏
@@ -14,7 +15,12 @@ export default function PageFallback() {
 
   return (
     <div className="w-full max-w-5xl mx-auto px-4 sm:px-6 py-8" role="status" aria-live="polite" aria-label="正在加载">
-      <div className="space-y-4 animate-pulse">
+      <MobileCardSkeleton
+        variant="card"
+        count={3}
+        hint={slow ? '网络较慢，正在努力加载…' : undefined}
+      />
+      <div className="hidden md:block space-y-4 animate-pulse">
         <div className="h-7 w-48 rounded-lg bg-slate-200/80 dark:bg-slate-700/60" />
         <div className="h-4 w-80 max-w-full rounded-md bg-slate-200/60 dark:bg-slate-700/40" />
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
