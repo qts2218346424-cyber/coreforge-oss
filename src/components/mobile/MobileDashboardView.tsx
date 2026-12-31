@@ -36,6 +36,7 @@ import {
 } from 'lucide-react'
 import { useThemeStyle } from '../../hooks/useThemeStyle'
 import TodayChecklistDashboard from '../dashboard/TodayChecklistDashboard'
+import MobilePullToRefresh from './MobilePullToRefresh'
 import type { StudyPlanResponse } from '../../services/api'
 
 interface MobileDashboardViewProps {
@@ -54,6 +55,7 @@ interface MobileDashboardViewProps {
   studyPlanLoading?: boolean
   onTogglePlanTask?: (taskId: string) => void
   togglingTaskIds?: Record<string, boolean>
+  onRefresh?: () => Promise<void> | void
 }
 
 export default function MobileDashboardView({
@@ -72,6 +74,7 @@ export default function MobileDashboardView({
   studyPlanLoading = false,
   onTogglePlanTask,
   togglingTaskIds = {},
+  onRefresh,
 }: MobileDashboardViewProps) {
   const navigate = useNavigate()
   const { themeStyle, isVibrant, isMinimal, isEyecare, isDark, currentThemeMeta, toggleThemeStyle } = useThemeStyle()
@@ -379,6 +382,15 @@ export default function MobileDashboardView({
   const progressPct = Math.min(100, Math.round((doneCount / dailyGoal) * 100))
 
   return (
+    <MobilePullToRefresh
+      onRefresh={async () => {
+        if (onRefresh) {
+          await onRefresh()
+        } else {
+          window.dispatchEvent(new CustomEvent('coreforge:mobile-refresh'))
+        }
+      }}
+    >
     <div className="space-y-2.5 sm:space-y-3 pb-6 w-full min-w-0 font-sans">
       {/* ── 1. 精简单行问候与主题切换顶栏（紧凑呼吸感，不抢占首屏空间） ── */}
       <section className={`rounded-2xl px-3.5 py-2.5 shadow-xs border transition-all duration-300 ${themePalette.countdownCard}`}>
@@ -669,5 +681,6 @@ export default function MobileDashboardView({
         </div>
       </section>
     </div>
+    </MobilePullToRefresh>
   )
 }
