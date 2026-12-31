@@ -32,6 +32,7 @@ import { api, type FileListItem } from '../services/api'
 import { useThemeStyle } from '../hooks/useThemeStyle'
 import type { HandoutItem } from '../data/handoutsData'
 import type { InteractiveCoursewareItem } from '../data/interactiveCourseware'
+import MobileSearchChips from './mobile/MobileSearchChips'
 
 interface SearchModalProps {
   isOpen: boolean
@@ -683,6 +684,15 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
             <X className="w-3.5 h-3.5" />
           </button>
         </div>
+
+        <MobileSearchChips
+          visible={!query.trim()}
+          isDark={isDark}
+          onSelect={(term) => {
+            handleInput(term)
+            inputRef.current?.focus()
+          }}
+        />
 
         {/* Category Filter Tabs */}
         <div
