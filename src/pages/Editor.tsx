@@ -19,6 +19,8 @@ import NoteSnapshotDrawer from '../components/editor/NoteSnapshotDrawer'
 import NoteTemplateModal from '../components/editor/NoteTemplateModal'
 import WikilinkAuditDrawer from '../components/editor/WikilinkAuditDrawer'
 import MathFormulaDrawer from '../components/editor/MathFormulaDrawer'
+import MobileMarkdownToolbar from '../components/mobile/MobileMarkdownToolbar'
+import { applyMobileMarkdownSnippet } from '../features/mobile/mobileMarkdownInsert'
 import {
   clearNoteSnapshots,
   loadNoteSnapshots,
@@ -3310,6 +3312,9 @@ export default function Editor() {
         knownNoteNames={knownNoteNames}
         onClose={() => setWikilinkAuditOpen(false)}
         onInsertMissingChecklist={(md) => handleInsertTemplateMarkdown(md, 'append')}
+      />
+      <MobileMarkdownToolbar
+        onInsert={(snippet) => setContent((prev) => applyMobileMarkdownSnippet(prev, snippet))}
       />
       <MathFormulaDrawer
         open={formulaDrawerOpen}
