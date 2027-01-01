@@ -1937,7 +1937,7 @@ export default function Quiz({ lockedDomain }: QuizProps = {}) {
                   <button
                     type="button"
                     onClick={() => handleExitWithOption('save')}
-                    className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm transition-all cursor-pointer active:scale-98"
+                    className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm transition-[transform,background-color,border-color,box-shadow] cursor-pointer active:scale-98"
                   >
                     <Save className="w-4 h-4" />
                     <span>保存进度并退出 (推荐，下次可回溯继续)</span>
@@ -1946,7 +1946,7 @@ export default function Quiz({ lockedDomain }: QuizProps = {}) {
                   <button
                     type="button"
                     onClick={() => handleExitWithOption('clear')}
-                    className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 transition-all cursor-pointer active:scale-98"
+                    className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 transition-[transform,background-color,border-color,box-shadow] cursor-pointer active:scale-98"
                   >
                     <Trash2 className="w-4 h-4" />
                     <span>清除记录并退出 (放弃本次进度，不再保留)</span>
@@ -2992,7 +2992,7 @@ export default function Quiz({ lockedDomain }: QuizProps = {}) {
                     })
                     setSelectedSubjects((prev) => new Set(prev).add(activeCsSubjectTab))
                   }}
-                  className="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-medium transition-all cursor-pointer active:scale-95"
+                  className="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-medium transition-[transform,background-color,border-color,box-shadow] cursor-pointer active:scale-95"
                 >
                   ⚡ 全选本门章节
                 </button>
@@ -3001,7 +3001,7 @@ export default function Quiz({ lockedDomain }: QuizProps = {}) {
                   <button
                     type="button"
                     onClick={() => setSelectedCsChapters(new Set())}
-                    className="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-[11px] font-medium transition-all cursor-pointer active:scale-95"
+                    className="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-[11px] font-medium transition-[transform,background-color,border-color,box-shadow] cursor-pointer active:scale-95"
                   >
                     🔄 清空细分(刷整科)
                   </button>
@@ -4583,7 +4583,7 @@ export default function Quiz({ lockedDomain }: QuizProps = {}) {
                         <button
                           key={reason}
                           onClick={() => recordErrorReason(reason)}
-                          className={`text-xs px-2.5 py-1.5 rounded-xl border font-medium transition-all active:scale-95 ${
+                          className={`text-xs px-2.5 py-1.5 rounded-xl border font-medium transition-[transform,background-color,border-color,box-shadow] active:scale-95 ${
                             active
                               ? 'bg-rose-500 text-white border-rose-500 font-bold shadow-sm'
                               : 'bg-white border-slate-200 text-slate-600 hover:border-slate-300'
@@ -4875,7 +4875,7 @@ export default function Quiz({ lockedDomain }: QuizProps = {}) {
               type="button"
               onClick={() => toggleBookmark(currentQ.id)}
               title={isBookmarked ? '已收入好题收藏夹（点击取消）' : '收藏到好题收藏夹'}
-              className={`p-1.5 rounded-lg border transition-all active:scale-95 cursor-pointer shrink-0 ${
+              className={`p-1.5 rounded-lg border transition-[transform,background-color,border-color,box-shadow] active:scale-95 cursor-pointer shrink-0 ${
                 isBookmarked ? 'bg-amber-50 border-amber-300 text-amber-500' : 'bg-slate-50 border-slate-200 text-slate-400'
               }`}
               aria-label="收藏好题"
@@ -5586,7 +5586,7 @@ export default function Quiz({ lockedDomain }: QuizProps = {}) {
                             <button
                               key={reason}
                               onClick={() => setErrorReasons(prev => ({ ...prev, [q.id]: reason }))}
-                              className={`text-xs px-2.5 py-1.5 rounded-xl border font-medium transition-all active:scale-95 ${
+                              className={`text-xs px-2.5 py-1.5 rounded-xl border font-medium transition-[transform,background-color,border-color,box-shadow] active:scale-95 ${
                                 active
                                   ? 'bg-rose-500 text-white border-rose-500 font-bold shadow-xs'
                                   : 'bg-white border-slate-200 text-slate-600 hover:border-slate-300'
