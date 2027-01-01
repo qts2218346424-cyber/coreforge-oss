@@ -410,7 +410,7 @@ export default function Music() {
                 navigate('/dashboard')
               }
             }}
-            className="p-2 sm:px-3 sm:py-2 rounded-xl bg-white dark:bg-slate-800 border border-warm-200/90 dark:border-slate-700 hover:bg-warm-100 dark:hover:bg-slate-700 text-warm-800 dark:text-slate-100 font-semibold text-xs sm:text-sm flex items-center gap-1.5 shadow-xs active:scale-95 transition-all cursor-pointer shrink-0"
+            className="p-2 sm:px-3 sm:py-2 rounded-xl bg-white dark:bg-slate-800 border border-warm-200/90 dark:border-slate-700 hover:bg-warm-100 dark:hover:bg-slate-700 text-warm-800 dark:text-slate-100 font-semibold text-xs sm:text-sm flex items-center gap-1.5 shadow-xs active:scale-95 transition-[transform,background-color,border-color,color,opacity] cursor-pointer shrink-0"
             title="退出音乐电台，返回上一页"
           >
             <ArrowLeft className="w-4 h-4 text-warm-700 dark:text-slate-200" />
@@ -419,7 +419,7 @@ export default function Music() {
           <button
             type="button"
             onClick={() => navigate('/dashboard')}
-            className="p-2 rounded-xl bg-white dark:bg-slate-800 border border-warm-200/90 dark:border-slate-700 hover:bg-warm-100 dark:hover:bg-slate-700 text-warm-600 dark:text-slate-300 font-medium text-xs flex items-center gap-1 shadow-xs active:scale-95 transition-all cursor-pointer shrink-0"
+            className="p-2 rounded-xl bg-white dark:bg-slate-800 border border-warm-200/90 dark:border-slate-700 hover:bg-warm-100 dark:hover:bg-slate-700 text-warm-600 dark:text-slate-300 font-medium text-xs flex items-center gap-1 shadow-xs active:scale-95 transition-[transform,background-color,border-color,color,opacity] cursor-pointer shrink-0"
             title="返回首页仪表盘"
           >
             <Home className="w-3.5 h-3.5" />
@@ -440,7 +440,7 @@ export default function Music() {
               setActiveTab('radio')
               setSearchParams({ tab: 'radio' }, { replace: true })
             }}
-            className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 cursor-pointer ${
+            className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-[transform,background-color,border-color,color,opacity] flex items-center gap-1.5 cursor-pointer ${
               activeTab === 'radio'
                 ? 'bg-accent-orange text-white shadow-xs'
                 : 'bg-cream-100 dark:bg-slate-800 text-warm-600 dark:text-slate-300 border border-cream-200 dark:border-slate-700 hover:bg-cream-200'
@@ -454,7 +454,7 @@ export default function Music() {
               setActiveTab('library')
               setSearchParams({ tab: 'library' }, { replace: true })
             }}
-            className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 cursor-pointer ${
+            className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-[transform,background-color,border-color,color,opacity] flex items-center gap-1.5 cursor-pointer ${
               activeTab === 'library'
                 ? 'bg-accent-orange text-white shadow-xs'
                 : 'bg-cream-100 dark:bg-slate-800 text-warm-600 dark:text-slate-300 border border-cream-200 dark:border-slate-700 hover:bg-cream-200'
@@ -584,7 +584,7 @@ export default function Music() {
           <div className="p-1.5 bg-cream-100/80 dark:bg-slate-800/80 rounded-2xl border border-cream-200 dark:border-slate-700 flex items-center gap-2">
             <button
               onClick={() => setLibrarySubTab('cloud')}
-              className={`flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-medium flex items-center justify-center gap-2 transition-all cursor-pointer ${
+              className={`flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-medium flex items-center justify-center gap-2 transition-[transform,background-color,border-color,color,opacity] cursor-pointer ${
                 librarySubTab === 'cloud'
                   ? 'bg-white dark:bg-slate-900 text-accent-orange shadow-xs font-semibold'
                   : 'text-warm-600 dark:text-slate-400 hover:text-warm-900 hover:bg-white/40'
@@ -595,7 +595,7 @@ export default function Music() {
             </button>
             <button
               onClick={() => setLibrarySubTab('device')}
-              className={`flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-medium flex items-center justify-center gap-2 transition-all cursor-pointer ${
+              className={`flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-medium flex items-center justify-center gap-2 transition-[transform,background-color,border-color,color,opacity] cursor-pointer ${
                 librarySubTab === 'device'
                   ? 'bg-white dark:bg-slate-900 text-accent-orange shadow-xs font-semibold'
                   : 'text-warm-600 dark:text-slate-400 hover:text-warm-900 hover:bg-white/40'
@@ -656,7 +656,7 @@ export default function Music() {
                     <button
                       onClick={() => fetchCloudMusic(false)}
                       disabled={loadingCloud}
-                      className="p-2 rounded-xl border border-cream-200 dark:border-slate-700 hover:bg-cream-100 dark:hover:bg-slate-700 text-warm-600 dark:text-slate-300 transition-all cursor-pointer"
+                      className="p-2 rounded-xl border border-cream-200 dark:border-slate-700 hover:bg-cream-100 dark:hover:bg-slate-700 text-warm-600 dark:text-slate-300 transition-[transform,background-color,border-color,color,opacity] cursor-pointer"
                       title="刷新云端曲库"
                     >
                       <RefreshCw className={`w-4 h-4 ${loadingCloud ? 'animate-spin text-accent-orange' : ''}`} />
@@ -710,7 +710,7 @@ export default function Music() {
                       handleCloudUploadFiles(e.dataTransfer.files)
                     }
                   }}
-                  className={`mt-4 rounded-2xl border-2 border-dashed transition-all p-5 text-center ${
+                  className={`mt-4 rounded-2xl border-2 border-dashed transition-[transform,background-color,border-color,color,opacity] p-5 text-center ${
                     isDragOver
                       ? 'border-accent-orange bg-accent-orange/10 scale-[0.99]'
                       : 'border-cream-300/80 dark:border-slate-700 bg-cream-50/50 dark:bg-slate-800/40'
