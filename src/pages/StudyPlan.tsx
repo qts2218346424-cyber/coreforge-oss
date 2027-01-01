@@ -556,7 +556,7 @@ export default function StudyPlan() {
           <button
             type="button"
             onClick={handleCopyPlanMarkdown}
-            className={`px-3.5 py-2 rounded-xl border text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer active:scale-95 transition-all ${palette.btnSecondary}`}
+            className={`px-3.5 py-2 rounded-xl border text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer active:scale-95 transition-[transform,background-color,border-color,color,opacity] ${palette.btnSecondary}`}
             title="复制为 Obsidian 兼容的 Markdown 清单"
           >
             <Copy className="w-3.5 h-3.5" />
@@ -566,7 +566,7 @@ export default function StudyPlan() {
             <button
               type="button"
               onClick={handleUndoAi}
-              className={`px-3.5 py-2 rounded-xl border text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer active:scale-95 transition-all ${palette.btnSecondary}`}
+              className={`px-3.5 py-2 rounded-xl border text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer active:scale-95 transition-[transform,background-color,border-color,color,opacity] ${palette.btnSecondary}`}
             >
               <Undo2 className="w-3.5 h-3.5" />
               <span>撤销 AI 优化</span>
@@ -576,7 +576,7 @@ export default function StudyPlan() {
             type="button"
             disabled={aiStatus === 'analyzing'}
             onClick={handleTriggerAiOptimize}
-            className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 shadow-sm cursor-pointer active:scale-95 transition-all disabled:opacity-60 ${palette.btnPrimary}`}
+            className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 shadow-sm cursor-pointer active:scale-95 transition-[transform,background-color,border-color,color,opacity] disabled:opacity-60 ${palette.btnPrimary}`}
           >
             {aiStatus === 'analyzing' ? (
               <Loader2 className="w-4 h-4 animate-spin" />
@@ -782,7 +782,7 @@ export default function StudyPlan() {
               return (
                 <label
                   key={item.id}
-                  className={`rounded-xl border p-3 flex items-start gap-3 cursor-pointer transition-all ${palette.sub} ${
+                  className={`rounded-xl border p-3 flex items-start gap-3 cursor-pointer transition-[transform,background-color,border-color,color,opacity] ${palette.sub} ${
                     checked ? '' : 'opacity-60'
                   }`}
                 >
@@ -857,7 +857,7 @@ export default function StudyPlan() {
                       key={pid}
                       type="button"
                       onClick={() => applyPreset(pid)}
-                      className={`px-2.5 py-1.5 rounded-xl text-2xs sm:text-xs font-bold border cursor-pointer transition-all active:scale-95 ${
+                      className={`px-2.5 py-1.5 rounded-xl text-2xs sm:text-xs font-bold border cursor-pointer transition-[transform,background-color,border-color,color,opacity] active:scale-95 ${
                         active ? `${palette.btnPrimary} border-transparent` : palette.btnSecondary
                       }`}
                     >
@@ -1026,7 +1026,7 @@ export default function StudyPlan() {
                 type="button"
                 disabled={saving}
                 onClick={() => persistPlan(draft, '已保存学习计划设置并同步首页')}
-                className={`w-full py-2.5 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer active:scale-[0.99] transition-all disabled:opacity-60 ${
+                className={`w-full py-2.5 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer active:scale-[0.99] transition-[transform,background-color,border-color,color,opacity] disabled:opacity-60 ${
                   dirty ? palette.btnPrimary : `${palette.btnSecondary} border`
                 }`}
               >
@@ -1150,7 +1150,7 @@ export default function StudyPlan() {
                       type="button"
                       onClick={() => handleToggleTask(task.id)}
                       aria-label={task.done ? '取消完成' : '标记完成'}
-                      className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 cursor-pointer transition-all ${
+                      className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 cursor-pointer transition-[transform,background-color,border-color,color,opacity] ${
                         task.done ? palette.checkDone : palette.checkTodo
                       }`}
                     >
