@@ -584,7 +584,7 @@ export default function Settings() {
           <button
             type="button"
             onClick={() => setActiveTab('student')}
-            className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+            className={`px-3 py-1.5 rounded-lg transition-[transform,background-color,border-color,color,opacity] cursor-pointer ${
               activeTab === 'student' ? 'bg-white text-slate-900 shadow-xs font-bold' : 'text-slate-500 hover:text-slate-900'
             }`}
           >
@@ -593,7 +593,7 @@ export default function Settings() {
           <button
             type="button"
             onClick={() => setActiveTab('doctor')}
-            className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center gap-1.5 ${
+            className={`px-3 py-1.5 rounded-lg transition-[transform,background-color,border-color,color,opacity] cursor-pointer flex items-center gap-1.5 ${
               activeTab === 'doctor' ? 'bg-white text-emerald-700 shadow-xs font-bold' : 'text-slate-500 hover:text-slate-900'
             }`}
           >
@@ -603,7 +603,7 @@ export default function Settings() {
           <button
             type="button"
             onClick={() => setActiveTab('mobile')}
-            className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center gap-1.5 ${
+            className={`px-3 py-1.5 rounded-lg transition-[transform,background-color,border-color,color,opacity] cursor-pointer flex items-center gap-1.5 ${
               activeTab === 'mobile' ? 'bg-white text-teal-700 shadow-xs font-bold' : 'text-slate-500 hover:text-slate-900'
             }`}
           >
@@ -614,7 +614,7 @@ export default function Settings() {
             <button
               type="button"
               onClick={() => setActiveTab('developer')}
-              className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center gap-1.5 ${
+              className={`px-3 py-1.5 rounded-lg transition-[transform,background-color,border-color,color,opacity] cursor-pointer flex items-center gap-1.5 ${
                 activeTab === 'developer' ? 'bg-white text-indigo-700 shadow-xs font-bold' : 'text-slate-500 hover:text-slate-900'
               }`}
             >
@@ -626,7 +626,7 @@ export default function Settings() {
             <button
               type="button"
               onClick={() => setActiveTab('system')}
-              className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+              className={`px-3 py-1.5 rounded-lg transition-[transform,background-color,border-color,color,opacity] cursor-pointer ${
                 activeTab === 'system' ? 'bg-white text-indigo-700 shadow-xs font-bold' : 'text-slate-500 hover:text-slate-900'
               }`}
             >
@@ -700,7 +700,7 @@ export default function Settings() {
               <button
                 type="button"
                 onClick={() => window.dispatchEvent(new CustomEvent('open-mobile-modal'))}
-                className="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shadow-xs flex items-center gap-1.5 transition-all cursor-pointer active:scale-95"
+                className="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shadow-xs flex items-center gap-1.5 transition-[transform,background-color,border-color,color,opacity] cursor-pointer active:scale-95"
               >
                 <QrCode className="w-3.5 h-3.5" />
                 <span>立即扫码互联</span>
@@ -708,7 +708,7 @@ export default function Settings() {
               <button
                 type="button"
                 onClick={() => setActiveTab('mobile')}
-                className="px-3 py-1.5 rounded-lg bg-white border border-teal-300 hover:bg-teal-50 text-teal-800 text-xs font-semibold shadow-xs flex items-center gap-1 transition-all cursor-pointer"
+                className="px-3 py-1.5 rounded-lg bg-white border border-teal-300 hover:bg-teal-50 text-teal-800 text-xs font-semibold shadow-xs flex items-center gap-1 transition-[transform,background-color,border-color,color,opacity] cursor-pointer"
               >
                 <span>查阅手把手教程 &rarr;</span>
               </button>
@@ -765,7 +765,7 @@ export default function Settings() {
                   <button
                     type="button"
                     onClick={() => window.dispatchEvent(new CustomEvent('open-change-password-modal'))}
-                    className="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/50 text-slate-700 hover:text-indigo-600 text-xs font-semibold shadow-xs transition-all flex items-center gap-1.5 cursor-pointer shrink-0"
+                    className="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/50 text-slate-700 hover:text-indigo-600 text-xs font-semibold shadow-xs transition-[transform,background-color,border-color,color,opacity] flex items-center gap-1.5 cursor-pointer shrink-0"
                     title="修改当前账号的登录密码"
                   >
                     <KeyRound className="w-3.5 h-3.5 text-indigo-500" />
