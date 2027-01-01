@@ -149,7 +149,7 @@ function MetricCard({ label, value, subtext, icon: Icon, to, colorTheme = 'amber
   const v = isVibrant ? vibrantThemeMap[colorTheme] : null
 
   const inner = (
-    <div className={`bento-card bento-card-hover rounded-xl p-4 sm:p-5 relative overflow-hidden group h-full flex flex-col justify-between active:scale-[0.99] transition-all ${
+    <div className={`cf-cv-auto bento-card bento-card-hover rounded-xl p-4 sm:p-5 relative overflow-hidden group h-full flex flex-col justify-between active:scale-[0.99] transition-all ${
       v ? v.card : ''
     }`}>
       <div className="flex items-center justify-between gap-2 mb-3">
@@ -677,7 +677,7 @@ export default function Dashboard() {
           {/* 断点续练直通车 */}
           {savedQuizDraft && (
             <div
-              className={`bento-card bento-card-hover rounded-xl p-4 sm:p-5 relative overflow-hidden ${
+              className={`cf-cv-auto bento-card bento-card-hover rounded-xl p-4 sm:p-5 relative overflow-hidden ${
                 isVibrant
                   ? 'border-indigo-200/90 bg-gradient-to-r from-indigo-50/70 via-white to-blue-50/50'
                   : ''
@@ -700,7 +700,7 @@ export default function Dashboard() {
                   <div className="flex items-center gap-3 pt-0.5">
                     <div className="flex-1 max-w-[220px] h-1.5 rounded-full bg-slate-200/80 overflow-hidden">
                       <div
-                        className="h-full rounded-full bg-indigo-600 transition-all duration-500 progress-shimmer"
+                        className="h-full rounded-full bg-indigo-600 transition-[width] duration-300 progress-shimmer"
                         style={{
                           width: `${Math.max(
                             6,
@@ -726,7 +726,7 @@ export default function Dashboard() {
                   </button>
                   <Link
                     to="/quiz"
-                    className={`h-9 px-4 rounded-xl text-xs font-semibold text-white inline-flex items-center gap-1.5 transition-all active:scale-95 ${
+                    className={`h-9 px-4 rounded-xl text-xs font-semibold text-white inline-flex items-center gap-1.5 transition-[transform,background-color,border-color,box-shadow] active:scale-95 ${
                       isVibrant
                         ? 'bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 shadow-sm shadow-indigo-500/25'
                         : 'subframe-btn-black'
@@ -848,7 +848,7 @@ export default function Dashboard() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 motion-stagger">
         {/* 408 Computer Science Station Card */}
         {enable408 && (
-        <div className={`bento-card bento-card-hover rounded-xl p-5 relative overflow-hidden group flex flex-col justify-between transition-all ${
+        <div className={`cf-cv-auto bento-card bento-card-hover rounded-xl p-5 relative overflow-hidden group flex flex-col justify-between transition-all ${
           isVibrant ? 'border-blue-200/90 bg-gradient-to-br from-blue-50/50 via-white to-indigo-50/30 hover:border-blue-300 shadow-blue-500/5' : ''
         }`}>
           {/* Top Canvas Cover */}
@@ -939,7 +939,7 @@ export default function Dashboard() {
 
         {/* Math Station Card */}
         {enableMath && (
-        <div className={`bento-card bento-card-hover rounded-xl p-5 relative overflow-hidden group flex flex-col justify-between transition-all ${
+        <div className={`cf-cv-auto bento-card bento-card-hover rounded-xl p-5 relative overflow-hidden group flex flex-col justify-between transition-all ${
           isVibrant ? 'border-purple-200/90 bg-gradient-to-br from-purple-50/50 via-white to-violet-50/30 hover:border-purple-300 shadow-purple-500/5' : ''
         }`}>
           {/* Top Canvas Cover */}
@@ -1024,7 +1024,7 @@ export default function Dashboard() {
 
         {/* Politics Station Card */}
         {enablePolitics && (
-        <div className={`bento-card bento-card-hover rounded-xl p-5 relative overflow-hidden group flex flex-col justify-between transition-all ${
+        <div className={`cf-cv-auto bento-card bento-card-hover rounded-xl p-5 relative overflow-hidden group flex flex-col justify-between transition-all ${
           isVibrant ? 'border-rose-200/90 bg-gradient-to-br from-rose-50/50 via-white to-amber-50/30 hover:border-rose-300 shadow-rose-500/5' : ''
         }`}>
           <div className={`rounded-lg p-4 border mb-4 transition-colors ${
@@ -1107,7 +1107,7 @@ export default function Dashboard() {
 
         {/* English Station Card */}
         {enableEnglish && (
-        <div className={`bento-card bento-card-hover rounded-xl p-5 relative overflow-hidden group flex flex-col justify-between transition-all ${
+        <div className={`cf-cv-auto bento-card bento-card-hover rounded-xl p-5 relative overflow-hidden group flex flex-col justify-between transition-all ${
           isVibrant ? 'border-emerald-200/90 bg-gradient-to-br from-emerald-50/50 via-white to-teal-50/30 hover:border-emerald-300 shadow-emerald-500/5' : ''
         }`}>
           <div className={`rounded-lg p-4 border mb-4 transition-colors ${
@@ -1450,7 +1450,7 @@ export default function Dashboard() {
               <button
                 type="button"
                 onClick={() => window.dispatchEvent(new CustomEvent('open-mobile-modal'))}
-                className="flex-1 py-1.5 px-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shadow-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-95"
+                className="flex-1 py-1.5 px-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shadow-xs flex items-center justify-center gap-1.5 transition-[transform,background-color,border-color,box-shadow] cursor-pointer active:scale-95"
               >
                 <QrCode className="w-3.5 h-3.5" />
                 <span>立即扫码互联</span>
