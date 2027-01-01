@@ -18,7 +18,7 @@
 <p>
   <a href="https://claudexxb.online"><img src="https://img.shields.io/badge/⚡_1秒免注册在线试用-claudexxb.online-0071E3?style=for-the-badge" alt="1秒免注册在线试用" /></a>
   <a href="https://github.com/qts2218346424-cyber/coreforge-oss/releases/latest"><img src="https://img.shields.io/badge/⬇_下载桌面版-Releases-10B981?style=for-the-badge" alt="下载桌面版" /></a>
-  <a href="#-30-秒快速上手"><img src="https://img.shields.io/badge/🚀_30秒本地启动-v2.5.0-1D1D1F?style=for-the-badge" alt="30秒本地启动 v2.5.0" /></a>
+  <a href="#-30-秒快速上手"><img src="https://img.shields.io/badge/🚀_30秒本地启动-v2.6.0-1D1D1F?style=for-the-badge" alt="30秒本地启动 v2.6.0" /></a>
 </p>
 
 <p>
@@ -57,9 +57,11 @@
 > **选哪个版本？** 在本机管理 Obsidian 笔记、离线练习，请使用开源版。系统课堂、账号空间和小维斯多步任务请看独立维护的 [网页版](https://claudexxb.online)。
 
 > [!NOTE]
-> **Windows 安装包已发布**：[下载 CoreForge-Setup-2.5.0.exe](https://github.com/qts2218346424-cyber/coreforge-oss/releases/download/v2.5.0/CoreForge-Setup-2.5.0.exe) · [查看 v2.5.0 发布页](https://github.com/qts2218346424-cyber/coreforge-oss/releases/tag/v2.5.0)。安装包对应发布标签；体验发布后的改动请使用 `main` 源码或从源码构建 Docker 镜像。
+> **Windows 安装包已发布**：[下载 CoreForge-Setup-2.6.0.exe](https://github.com/qts2218346424-cyber/coreforge-oss/releases/download/v2.6.0/CoreForge-Setup-2.6.0.exe) · [查看 v2.6.0 发布页](https://github.com/qts2218346424-cyber/coreforge-oss/releases/tag/v2.6.0)。安装包对应发布标签；体验发布后的改动请使用 `main` 源码或从源码构建 Docker 镜像。
 
-## 最近更新 · 2026-12-31
+## 最近更新 · 2027-01-01
+
+- **`v2.6.0`**：同步 15 阶段 · 75 个全站流畅度与移动端矩阵升级 PR（`#136`–`#210`，双仓累计 150 PR），覆盖 `Quiz`/`English`/`Politics`/`Editor`/`Dashboard` 渲染加速与刷题、研学、闪卡、英语、政治、编辑器、AI 伴学、图谱、计划/番茄/声场、复试/错题、性能缓存、无障碍及数据洞察全套 `*Logic.ts` 单测与轻量移动端组件。
 
 - **`v2.5.0`**：同步前端流畅度引擎与手机研学界面升级——新增 `.cf-cv-auto` / `.cf-gpu-layer` / `.cf-mobile-surface` 与 `mobilePerf.ts` 帧率节流工具；研学中心接入 `useDeferredValue` 并发搜索与 `useTransition` 非阻塞切换；同步 `handoutMemory.ts`、手机端研学中心快捷续学条 `MobileStudyResumeBar` 及讲义阅读器沉浸式底部工具坞 `MobileHandoutReaderDock`。
 - **`v2.4.0`**：同步 49 项移动端原生 App 级体验改进 PR（底部手势抽屉、触控热区、弱网横幅、PWA 安装引导、刷题与闪卡手势、阅读偏好与各类移动端快捷条）。
