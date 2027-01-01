@@ -1281,7 +1281,7 @@ export default function KnowledgeGraph({
           <div className="flex items-center p-1 bg-white border border-slate-200/80 rounded-full shadow-xs">
             <button
               onClick={() => setViewMode('mastery')}
-              className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold transition-[transform,background-color,border-color,color,opacity] cursor-pointer ${
                 viewMode === 'mastery'
                   ? 'bg-gradient-to-r from-rose-500 via-amber-500 to-orange-500 text-white shadow-xs'
                   : 'text-slate-600 hover:text-slate-900'
@@ -1294,7 +1294,7 @@ export default function KnowledgeGraph({
 
             <button
               onClick={() => setViewMode('topology')}
-              className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold transition-[transform,background-color,border-color,color,opacity] cursor-pointer ${
                 viewMode === 'topology'
                   ? 'bg-slate-900 text-white shadow-xs'
                   : 'text-slate-600 hover:text-slate-900'
@@ -1308,7 +1308,7 @@ export default function KnowledgeGraph({
           <button
             type="button"
             onClick={() => setShowGuideModal(true)}
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold transition-all shadow-2xs active:scale-95 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold transition-[transform,background-color,border-color,color,opacity] shadow-2xs active:scale-95 cursor-pointer"
             title="查看色谱图与知识图谱的功能作用与使用说明"
           >
             <HelpCircle className="w-3.5 h-3.5 text-indigo-600" />
@@ -1825,7 +1825,7 @@ export default function KnowledgeGraph({
                   <button
                     type="button"
                     onClick={() => setMasteryFilter('all')}
-                    className={`px-2 py-1 rounded-lg transition-all cursor-pointer ${
+                    className={`px-2 py-1 rounded-lg transition-[transform,background-color,border-color,color,opacity] cursor-pointer ${
                       masteryFilter === 'all'
                         ? 'bg-slate-900 text-white font-bold shadow-2xs'
                         : 'text-slate-600 hover:bg-slate-100'
@@ -1836,7 +1836,7 @@ export default function KnowledgeGraph({
                   <button
                     type="button"
                     onClick={() => toggleMasteryFilter('mastered')}
-                    className={`flex items-center gap-1.5 px-2 py-1 rounded-lg transition-all cursor-pointer ${
+                    className={`flex items-center gap-1.5 px-2 py-1 rounded-lg transition-[transform,background-color,border-color,color,opacity] cursor-pointer ${
                       masteryFilter === 'mastered'
                         ? 'bg-emerald-600 text-white font-bold shadow-2xs'
                         : 'hover:bg-emerald-50 text-slate-700'
@@ -1848,7 +1848,7 @@ export default function KnowledgeGraph({
                   <button
                     type="button"
                     onClick={() => toggleMasteryFilter('moderate')}
-                    className={`flex items-center gap-1.5 px-2 py-1 rounded-lg transition-all cursor-pointer ${
+                    className={`flex items-center gap-1.5 px-2 py-1 rounded-lg transition-[transform,background-color,border-color,color,opacity] cursor-pointer ${
                       masteryFilter === 'moderate'
                         ? 'bg-amber-500 text-white font-bold shadow-2xs'
                         : 'hover:bg-amber-50 text-slate-700'
@@ -1860,7 +1860,7 @@ export default function KnowledgeGraph({
                   <button
                     type="button"
                     onClick={() => toggleMasteryFilter('critical')}
-                    className={`flex items-center gap-1.5 px-2 py-1 rounded-lg transition-all cursor-pointer ${
+                    className={`flex items-center gap-1.5 px-2 py-1 rounded-lg transition-[transform,background-color,border-color,color,opacity] cursor-pointer ${
                       masteryFilter === 'critical'
                         ? 'bg-rose-600 text-white font-bold shadow-2xs'
                         : 'hover:bg-rose-50 text-rose-600 font-bold'
@@ -1890,7 +1890,7 @@ export default function KnowledgeGraph({
                         type="button"
                         key={key}
                         onClick={() => toggleGroup(key)}
-                        className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-2xs transition-all cursor-pointer ${
+                        className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-2xs transition-[transform,background-color,border-color,color,opacity] cursor-pointer ${
                           isExplicitSelected
                             ? 'bg-slate-900 text-white font-bold shadow-sm ring-1 ring-slate-900/20'
                             : isActive
