@@ -1519,7 +1519,7 @@ export default function Editor() {
                 <FilePlus className="w-3 h-3" /> <span>新建</span>
               </button>
               <button onClick={() => handleNewFile(true)}
-                className="hidden sm:flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition-all shrink-0 cursor-pointer shadow-xs"
+                className="hidden sm:flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition-[transform,background-color,border-color] shrink-0 cursor-pointer shadow-xs"
                 title="选择学习卡片、错题复盘或灵感模板并指定目录">
                 <span>模板</span>
               </button>
@@ -1538,7 +1538,7 @@ export default function Editor() {
               </span>
             </button>
             <button onClick={handleSave} disabled={saving || (!dirty && !!currentFile)}
-              className="flex items-center gap-1 sm:gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg text-2xs sm:text-xs bg-slate-900 text-white hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed transition-all shrink-0 font-semibold shadow-xs cursor-pointer active:scale-95">
+              className="flex items-center gap-1 sm:gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg text-2xs sm:text-xs bg-slate-900 text-white hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed transition-[transform,background-color,opacity] shrink-0 font-semibold shadow-xs cursor-pointer active:scale-95">
               {saving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />} 
               <span>保存</span>
             </button>
@@ -1572,7 +1572,7 @@ export default function Editor() {
               <button
                 onClick={() => setPracticeModalOpen(true)}
                 disabled={!currentFile && !content.trim()}
-                className="subframe-btn-secondary px-2.5 py-1.5 text-xs font-medium flex items-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed transition-all shrink-0 cursor-pointer shadow-xs"
+                className="subframe-btn-secondary px-2.5 py-1.5 text-xs font-medium flex items-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed transition-[transform,background-color,border-color] shrink-0 cursor-pointer shadow-xs"
                 title="基于本篇笔记考点，立即生成 3 道测试题进行随堂真题测验"
               >
                 <Target className="w-3.5 h-3.5 text-slate-700" /> <span>即学即练</span>
@@ -1598,7 +1598,7 @@ export default function Editor() {
               <button
                 type="button"
                 onClick={() => setEditorTourOpen(true)}
-                className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/80 font-semibold transition-all shrink-0 cursor-pointer shadow-xs active:scale-95"
+                className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/80 font-semibold transition-[transform,background-color,border-color] shrink-0 cursor-pointer shadow-xs active:scale-95"
                 title="开启笔记系统细致分步功能导览"
               >
                 <Compass className="w-3.5 h-3.5 text-indigo-600" />
@@ -1607,7 +1607,7 @@ export default function Editor() {
               <button
                 type="button"
                 onClick={openEditorManual}
-                className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 transition-all shrink-0 cursor-pointer shadow-xs"
+                className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 transition-[transform,background-color,border-color] shrink-0 cursor-pointer shadow-xs"
                 title="查阅详细图文使用手册（涵盖公式、目录、手写等全部操作）"
               >
                 <BookOpen className="w-3.5 h-3.5 text-slate-500" />
@@ -2447,7 +2447,7 @@ export default function Editor() {
                         type="button"
                         disabled={generatingDeepNote}
                         onClick={() => void handleGenerateDeepNote(missingNoteTopic)}
-                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm transition-all cursor-pointer active:scale-95 disabled:opacity-60"
+                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm transition-[transform,background-color,border-color,box-shadow] cursor-pointer active:scale-95 disabled:opacity-60"
                       >
                         {generatingDeepNote ? <Loader2 className="w-4 h-4 animate-spin" /> : <Wand2 className="w-4 h-4" />}
                         <span>{generatingDeepNote ? '正在深度撰写干货笔记…' : '✨ AI 结合知识库与错题深度生成'}</span>
