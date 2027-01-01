@@ -147,7 +147,7 @@ export default function Login() {
                       setActiveTab('login')
                       setError(null)
                     }}
-                    className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 text-xs font-medium rounded-lg transition-all cursor-pointer ${
+                    className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 text-xs font-medium rounded-lg transition-[transform,background-color,border-color,color,opacity] cursor-pointer ${
                       activeTab === 'login'
                         ? 'bg-white text-slate-900 shadow-sm font-semibold'
                         : 'text-slate-500 hover:text-slate-900'
@@ -162,7 +162,7 @@ export default function Login() {
                       setActiveTab('register')
                       setError(null)
                     }}
-                    className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 text-xs font-medium rounded-lg transition-all cursor-pointer ${
+                    className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 text-xs font-medium rounded-lg transition-[transform,background-color,border-color,color,opacity] cursor-pointer ${
                       activeTab === 'register'
                         ? 'bg-white text-slate-900 shadow-sm font-semibold'
                         : 'text-slate-500 hover:text-slate-900'
@@ -192,7 +192,7 @@ export default function Login() {
                         ? '用户名 (字母/数字，至少 3 位)'
                         : '请输入账号名称'
                     }
-                    className="w-full py-2.5 px-3 rounded-lg bg-[#e2e2e5] text-[#18181b] placeholder-[#8e9196] text-[13px] focus:outline-none focus:ring-2 focus:ring-slate-400 transition-all"
+                    className="w-full py-2.5 px-3 rounded-lg bg-[#e2e2e5] text-[#18181b] placeholder-[#8e9196] text-[13px] focus:outline-none focus:ring-2 focus:ring-slate-400 transition-[transform,background-color,border-color,color,opacity]"
                   />
                 </div>
 
@@ -203,7 +203,7 @@ export default function Login() {
                       value={displayName}
                       onChange={(e) => setDisplayName(e.target.value)}
                       placeholder={isInitMode ? '显示昵称 (如：研核掌舵人)' : '显示昵称 (选填)'}
-                      className="w-full py-2.5 px-3 rounded-lg bg-[#e2e2e5] text-[#18181b] placeholder-[#8e9196] text-[13px] focus:outline-none focus:ring-2 focus:ring-slate-400 transition-all"
+                      className="w-full py-2.5 px-3 rounded-lg bg-[#e2e2e5] text-[#18181b] placeholder-[#8e9196] text-[13px] focus:outline-none focus:ring-2 focus:ring-slate-400 transition-[transform,background-color,border-color,color,opacity]"
                     />
                   </div>
                 )}
@@ -216,7 +216,7 @@ export default function Login() {
                     autoComplete={activeTab === 'register' || isInitMode ? 'new-password' : 'current-password'}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="登录密码 (至少 6 位)"
-                    className="w-full py-2.5 pl-3 pr-10 rounded-lg bg-[#e2e2e5] text-[#18181b] placeholder-[#8e9196] text-[13px] focus:outline-none focus:ring-2 focus:ring-slate-400 transition-all"
+                    className="w-full py-2.5 pl-3 pr-10 rounded-lg bg-[#e2e2e5] text-[#18181b] placeholder-[#8e9196] text-[13px] focus:outline-none focus:ring-2 focus:ring-slate-400 transition-[transform,background-color,border-color,color,opacity]"
                   />
                   <button
                     type="button"
@@ -237,7 +237,7 @@ export default function Login() {
                       autoComplete="new-password"
                       onChange={(e) => setConfirmPassword(e.target.value)}
                       placeholder="请再次输入相同密码确认"
-                      className="w-full py-2.5 px-3 rounded-lg bg-[#e2e2e5] text-[#18181b] placeholder-[#8e9196] text-[13px] focus:outline-none focus:ring-2 focus:ring-slate-400 transition-all"
+                      className="w-full py-2.5 px-3 rounded-lg bg-[#e2e2e5] text-[#18181b] placeholder-[#8e9196] text-[13px] focus:outline-none focus:ring-2 focus:ring-slate-400 transition-[transform,background-color,border-color,color,opacity]"
                     />
                   </div>
                 )}
@@ -245,7 +245,7 @@ export default function Login() {
                 <button
                   type="submit"
                   disabled={submitting || isLoading}
-                  className="w-full mt-1 flex items-center justify-center gap-2 rounded-lg bg-[#1c1c1f] hover:bg-[#2a2a2e] active:scale-[0.98] py-2.5 px-4 text-[13px] font-semibold text-white shadow-sm transition-all disabled:opacity-50 cursor-pointer"
+                  className="w-full mt-1 flex items-center justify-center gap-2 rounded-lg bg-[#1c1c1f] hover:bg-[#2a2a2e] active:scale-[0.98] py-2.5 px-4 text-[13px] font-semibold text-white shadow-sm transition-[transform,background-color,border-color,color,opacity] disabled:opacity-50 cursor-pointer"
                 >
                   {submitting ? (
                     <span>正在处理...</span>
