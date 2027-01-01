@@ -1091,7 +1091,7 @@ export default function HandoutReaderModal({
           {/* Main Reading Text */}
           <div
             ref={scrollContainerRef}
-            className={`flex-1 overflow-y-auto px-3 py-2.5 sm:px-8 sm:py-6 space-y-3 sm:space-y-5 ${aiPanelOpen ? 'pb-[54dvh] sm:pb-6' : 'pb-24 md:pb-6'} scroll-smooth`}
+            className={`flex-1 overflow-y-auto px-3 py-2.5 sm:px-8 sm:py-6 space-y-3 sm:space-y-5 ${aiPanelOpen ? 'pb-[54dvh] sm:pb-6' : 'pb-24 md:pb-6'} sm:scroll-smooth`}
           >
             {/* Quick summary & stripped frontmatter tags card */}
             <div className={`p-2.5 sm:p-4 rounded-xl border ${summaryCardStyles} space-y-1.5 sm:space-y-2`}>
@@ -1232,6 +1232,7 @@ export default function HandoutReaderModal({
           onCyclePaperTheme={() => setPaperTheme(prev => cyclePaperTheme(prev))}
           onToggleCloze={() => setClozeMode(prev => !prev)}
           onToggleAi={() => setAiPanelOpen(prev => !prev)}
+          onScrollTop={() => scrollContainerRef.current?.scrollTo({ top: 0, behavior: 'smooth' })}
         />
       </div>
 
