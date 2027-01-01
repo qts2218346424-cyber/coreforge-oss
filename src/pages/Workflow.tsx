@@ -233,7 +233,7 @@ function IngestionPanel() {
             onDragLeave={handleDragLeave}
             onDrop={handleDrop}
             onClick={() => fileInputRef.current?.click()}
-            className={`border-2 border-dashed rounded-2xl p-6 sm:p-8 text-center transition-all cursor-pointer select-none flex flex-col items-center justify-center gap-3 ${
+            className={`border-2 border-dashed rounded-2xl p-6 sm:p-8 text-center transition-[transform,background-color,border-color,color,opacity] cursor-pointer select-none flex flex-col items-center justify-center gap-3 ${
               isDragging
                 ? 'border-indigo-500 bg-indigo-50/60 scale-[0.99] shadow-sm'
                 : 'border-slate-200 hover:border-slate-300 hover:bg-slate-50/80 bg-white shadow-2xs'
@@ -766,7 +766,7 @@ function LintPanel() {
                     schedule?.enabled ? 'bg-accent-sage' : 'bg-cream-300'
                   }`}
                 >
-                  <div className={`w-3 h-3 rounded-full bg-white absolute top-0.5 transition-all ${
+                  <div className={`w-3 h-3 rounded-full bg-white absolute top-0.5 transition-[transform,background-color,border-color,color,opacity] ${
                     schedule?.enabled ? 'left-4.5' : 'left-0.5'
                   }`} />
                 </button>
@@ -843,7 +843,7 @@ export default function Workflow() {
           <button
             key={p.key}
             onClick={() => setActivePipeline(p.key)}
-            className={`px-4 py-2 rounded-lg text-xs font-medium transition-all cursor-pointer ${
+            className={`px-4 py-2 rounded-lg text-xs font-medium transition-[transform,background-color,border-color,color,opacity] cursor-pointer ${
               activePipeline === p.key
                 ? 'bg-slate-900 text-white shadow-xs border border-slate-900'
                 : 'subframe-btn-secondary text-slate-600 hover:text-slate-900'
