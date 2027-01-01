@@ -354,7 +354,7 @@ export default function Pomodoro() {
           <div className="inline-flex items-center p-0.5 rounded-full bg-slate-200/80 border border-slate-300/60 text-xs font-medium">
             <button
               onClick={() => switchTimerType('countdown')}
-              className={`px-3 py-1 rounded-full transition-all cursor-pointer ${
+              className={`px-3 py-1 rounded-full transition-[transform,background-color,border-color,color,opacity] cursor-pointer ${
                 timerType === 'countdown'
                   ? 'bg-white text-slate-900 shadow-xs font-semibold'
                   : 'text-slate-600 hover:text-slate-900'
@@ -364,7 +364,7 @@ export default function Pomodoro() {
             </button>
             <button
               onClick={() => switchTimerType('stopwatch')}
-              className={`px-3 py-1 rounded-full transition-all cursor-pointer ${
+              className={`px-3 py-1 rounded-full transition-[transform,background-color,border-color,color,opacity] cursor-pointer ${
                 timerType === 'stopwatch'
                   ? 'bg-white text-slate-900 shadow-xs font-semibold'
                   : 'text-slate-600 hover:text-slate-900'
@@ -398,7 +398,7 @@ export default function Pomodoro() {
                     key={m}
                     onClick={() => switchMode(m)}
                     disabled={status === 'running'}
-                    className={`flex-1 py-2 sm:py-2.5 px-3 rounded-xl text-xs font-medium transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 ${
+                    className={`flex-1 py-2 sm:py-2.5 px-3 rounded-xl text-xs font-medium transition-[transform,background-color,border-color,color,opacity] duration-200 flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 ${
                       mode === m
                         ? 'metal-tab-active font-semibold'
                         : 'metal-tab-inactive hover:text-slate-200'
@@ -452,7 +452,7 @@ export default function Pomodoro() {
                     strokeLinecap="round"
                     strokeDasharray={circumference}
                     strokeDashoffset={dashOffset}
-                    className="transition-all duration-1000 ease-linear"
+                    className="transition-[transform,background-color,border-color,color,opacity] duration-1000 ease-linear"
                   />
                 </svg>
 
@@ -493,7 +493,7 @@ export default function Pomodoro() {
                 <button
                   type="button"
                   onClick={toggleTimer}
-                  className="flex-1 py-2.5 px-4 rounded-lg bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-white text-xs font-semibold shadow-sm flex items-center justify-center gap-2 transition-all cursor-pointer"
+                  className="flex-1 py-2.5 px-4 rounded-lg bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-white text-xs font-semibold shadow-sm flex items-center justify-center gap-2 transition-[transform,background-color,border-color,color,opacity] cursor-pointer"
                 >
                   {status === 'running' ? (
                     <>
@@ -511,7 +511,7 @@ export default function Pomodoro() {
                 <button
                   type="button"
                   onClick={reset}
-                  className="py-2.5 px-3.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 active:scale-[0.98] text-slate-700 text-xs font-medium transition-all cursor-pointer shadow-xs flex items-center gap-1.5"
+                  className="py-2.5 px-3.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 active:scale-[0.98] text-slate-700 text-xs font-medium transition-[transform,background-color,border-color,color,opacity] cursor-pointer shadow-xs flex items-center gap-1.5"
                   title="重置当前时钟"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
@@ -521,7 +521,7 @@ export default function Pomodoro() {
                 <button
                   type="button"
                   onClick={addFiveMinutes}
-                  className="py-2.5 px-3.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 active:scale-[0.98] text-slate-700 text-xs font-medium transition-all cursor-pointer shadow-xs flex items-center gap-1"
+                  className="py-2.5 px-3.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 active:scale-[0.98] text-slate-700 text-xs font-medium transition-[transform,background-color,border-color,color,opacity] cursor-pointer shadow-xs flex items-center gap-1"
                   title="延长 5 分钟"
                 >
                   <Plus className="h-3.5 w-3.5" />
@@ -531,7 +531,7 @@ export default function Pomodoro() {
                 <button
                   type="button"
                   onClick={() => setShowSettings(!showSettings)}
-                  className={`py-2.5 px-3 rounded-lg border text-xs font-medium transition-all cursor-pointer shadow-xs ${
+                  className={`py-2.5 px-3 rounded-lg border text-xs font-medium transition-[transform,background-color,border-color,color,opacity] cursor-pointer shadow-xs ${
                     showSettings
                       ? 'bg-slate-100 border-slate-300 text-slate-900'
                       : 'bg-white border-slate-200 hover:bg-slate-50 text-slate-600'
