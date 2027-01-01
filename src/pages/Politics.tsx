@@ -1121,7 +1121,7 @@ export default function Politics() {
             <button
               type="button"
               onClick={() => setActiveTab('mistakes')}
-              className="rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-slate-50/70 dark:bg-slate-800/70 hover:border-emerald-300 px-3.5 py-2.5 text-left cursor-pointer transition-all"
+              className="cf-cv-card-sm rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-slate-50/70 dark:bg-slate-800/70 hover:border-emerald-300 px-3.5 py-2.5 text-left cursor-pointer transition-all"
             >
               <div className="text-[11px] font-semibold text-slate-400">已刷 / 正确率</div>
               <div className="text-sm font-black font-mono text-emerald-600 dark:text-emerald-400 tabular-nums mt-0.5">
@@ -1132,7 +1132,7 @@ export default function Politics() {
             <button
               type="button"
               onClick={() => setActiveTab('mistakes')}
-              className="rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-slate-50/70 dark:bg-slate-800/70 hover:border-rose-300 px-3.5 py-2.5 text-left cursor-pointer transition-all"
+              className="cf-cv-card-sm rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-slate-50/70 dark:bg-slate-800/70 hover:border-rose-300 px-3.5 py-2.5 text-left cursor-pointer transition-all"
             >
               <div className="text-[11px] font-semibold text-slate-400">待攻克错题</div>
               <div className="text-sm font-black font-mono text-rose-600 dark:text-rose-400 tabular-nums mt-0.5">
@@ -1143,7 +1143,7 @@ export default function Politics() {
             <button
               type="button"
               onClick={() => setActiveTab('real_papers')}
-              className="hidden sm:block rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-slate-50/70 dark:bg-slate-800/70 hover:border-indigo-300 px-3.5 py-2.5 text-left cursor-pointer transition-all"
+              className="hidden sm:block cf-cv-card-sm rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-slate-50/70 dark:bg-slate-800/70 hover:border-indigo-300 px-3.5 py-2.5 text-left cursor-pointer transition-all"
             >
               <div className="text-[11px] font-semibold text-slate-400">十年真题已练</div>
               <div className="text-sm font-black font-mono text-indigo-600 dark:text-indigo-400 tabular-nums mt-0.5">
@@ -1154,7 +1154,7 @@ export default function Politics() {
             <button
               type="button"
               onClick={() => openImportModal('books')}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-gradient-to-r from-rose-600 to-indigo-600 hover:from-rose-500 hover:to-indigo-500 text-white text-xs font-extrabold shadow-xs transition-all active:scale-95 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-gradient-to-r from-rose-600 to-indigo-600 hover:from-rose-500 hover:to-indigo-500 text-white text-xs font-extrabold shadow-xs transition-[transform,background-color,border-color,box-shadow] active:scale-95 cursor-pointer"
             >
               <Upload className="w-3.5 h-3.5 shrink-0" />
               <span>上传政治资料 / 题库</span>
@@ -2487,7 +2487,7 @@ export default function Politics() {
                 <button
                   type="button"
                   onClick={() => jumpToXiaoByHistory(activeYear)}
-                  className={`w-full py-2.5 px-3 rounded-xl font-black text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-98 ${
+                  className={`w-full py-2.5 px-3 rounded-xl font-black text-xs flex items-center justify-center gap-1.5 transition-[transform,background-color,border-color,box-shadow] cursor-pointer active:scale-98 ${
                     isCinemaTimeline
                       ? 'bg-gradient-to-r from-amber-500 to-yellow-600 hover:from-amber-400 hover:to-yellow-500 text-slate-950 shadow-sm'
                       : 'bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-500 hover:to-amber-500 text-white shadow-xs'
