@@ -237,7 +237,7 @@ export default function Retest() {
           <button
             type="button"
             onClick={() => setTab('interview')}
-            className={`min-h-[42px] px-4 rounded-xl text-xs sm:text-sm font-extrabold inline-flex items-center gap-1.5 transition-all ${
+            className={`min-h-[42px] px-4 rounded-xl text-xs sm:text-sm font-extrabold inline-flex items-center gap-1.5 transition-[transform,background-color,border-color,color,opacity] ${
               tab === 'interview'
                 ? 'bg-slate-900 dark:bg-indigo-600 text-white shadow-xs'
                 : 'bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-zinc-200'
@@ -249,7 +249,7 @@ export default function Retest() {
           <button
             type="button"
             onClick={() => setTab('english')}
-            className={`min-h-[42px] px-4 rounded-xl text-xs sm:text-sm font-extrabold inline-flex items-center gap-1.5 transition-all ${
+            className={`min-h-[42px] px-4 rounded-xl text-xs sm:text-sm font-extrabold inline-flex items-center gap-1.5 transition-[transform,background-color,border-color,color,opacity] ${
               tab === 'english'
                 ? 'bg-slate-900 dark:bg-indigo-600 text-white shadow-xs'
                 : 'bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-zinc-200'
@@ -262,7 +262,7 @@ export default function Retest() {
             type="button"
             onClick={() => setReadinessOpen(true)}
             title="打开复试准备度诊断与手册导出"
-            className="min-h-[42px] px-3.5 rounded-xl text-xs sm:text-sm font-extrabold inline-flex items-center gap-1.5 bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-200 hover:bg-indigo-100 dark:hover:bg-indigo-500/25 transition-all cursor-pointer"
+            className="min-h-[42px] px-3.5 rounded-xl text-xs sm:text-sm font-extrabold inline-flex items-center gap-1.5 bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-200 hover:bg-indigo-100 dark:hover:bg-indigo-500/25 transition-[transform,background-color,border-color,color,opacity] cursor-pointer"
           >
             <Target className="w-4 h-4" />
             <span>诊断 {readinessReport.overallPct}%</span>
@@ -311,7 +311,7 @@ export default function Retest() {
                     key={q.id}
                     type="button"
                     onClick={() => handleSelectQuestion(q)}
-                    className={`w-full text-left rounded-2xl border p-3.5 transition-all ${
+                    className={`w-full text-left rounded-2xl border p-3.5 transition-[transform,background-color,border-color,color,opacity] ${
                       active
                         ? 'bg-indigo-50/90 dark:bg-indigo-500/15 border-indigo-400 dark:border-indigo-500/50'
                         : 'bg-white dark:bg-[#12141a] border-slate-200/80 dark:border-white/10 hover:border-slate-300'
@@ -461,7 +461,7 @@ export default function Retest() {
                   key={t.id}
                   type="button"
                   onClick={() => setTplId(t.id)}
-                  className={`w-full text-left rounded-xl border p-3 transition-all ${
+                  className={`w-full text-left rounded-xl border p-3 transition-[transform,background-color,border-color,color,opacity] ${
                     tplId === t.id
                       ? 'bg-indigo-50 dark:bg-indigo-500/15 border-indigo-400'
                       : 'bg-slate-50 dark:bg-white/[0.03] border-slate-200 dark:border-white/10'
@@ -575,7 +575,7 @@ export default function Retest() {
             </div>
 
             <div
-              className={`rounded-xl border border-slate-200/80 dark:border-white/10 bg-slate-50/80 dark:bg-[#161922] p-4 text-sm leading-7 whitespace-pre-line transition-all ${
+              className={`rounded-xl border border-slate-200/80 dark:border-white/10 bg-slate-50/80 dark:bg-[#161922] p-4 text-sm leading-7 whitespace-pre-line transition-[transform,background-color,border-color,color,opacity] ${
                 maskMode ? 'blur-xs select-none' : ''
               }`}
             >
