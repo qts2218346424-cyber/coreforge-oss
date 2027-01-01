@@ -800,7 +800,7 @@ ${essayInput.trim()}
               <button
                 type="button"
                 onClick={() => openUploadModal('books')}
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white text-2xs font-bold shadow-xs transition-all cursor-pointer active:scale-95"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white text-2xs font-bold shadow-xs transition-[transform,background-color,border-color,box-shadow] cursor-pointer active:scale-95"
               >
                 <Upload className="w-3 h-3 text-amber-300" />
                 <span>📤 上传英语真题 / 外刊讲义</span>
@@ -823,7 +823,7 @@ ${essayInput.trim()}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 shrink-0 text-center">
             <div
               onClick={() => setActiveTab('vocab')}
-              className={`rounded-2xl border p-3 shadow-xs cursor-pointer transition-all active:scale-95 ${
+              className={`rounded-2xl border p-3 shadow-xs cursor-pointer transition-[transform,background-color,border-color,box-shadow] active:scale-95 ${
                 activeTab === 'vocab'
                   ? 'border-indigo-500 bg-indigo-50/70 dark:bg-indigo-950/60 ring-2 ring-indigo-500/30'
                   : 'border-slate-200/80 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 hover:border-indigo-300 dark:hover:border-indigo-700'
@@ -839,7 +839,7 @@ ${essayInput.trim()}
             </div>
             <div
               onClick={() => setActiveTab('practice')}
-              className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 hover:border-indigo-300 dark:hover:border-indigo-700 p-3 shadow-xs cursor-pointer transition-all"
+              className="cf-cv-card-sm rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 hover:border-indigo-300 dark:hover:border-indigo-700 p-3 shadow-xs cursor-pointer transition-[transform,border-color,box-shadow]"
             >
               <div className="text-2xs font-semibold text-slate-400">分题型题库</div>
               <div className="text-base font-black font-mono text-indigo-600 dark:text-indigo-300 mt-0.5">
