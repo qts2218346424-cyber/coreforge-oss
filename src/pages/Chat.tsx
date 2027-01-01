@@ -3180,7 +3180,7 @@ export default function Chat() {
                               <span className="font-mono opacity-55">0{idx + 1}</span>
                               <span>{badges[idx % badges.length]}</span>
                             </span>
-                            <span className="text-2xs text-slate-400 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all">
+                            <span className="text-2xs text-slate-400 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-[transform,background-color,border-color,color,opacity]">
                               →
                             </span>
                           </div>
@@ -3237,7 +3237,7 @@ export default function Chat() {
                   <button
                     type="button"
                     onClick={scrollToTop}
-                    className="pointer-events-auto px-2.5 py-1 rounded-full bg-white/95 dark:bg-slate-800/95 border border-slate-200/90 dark:border-slate-700 shadow-sm text-2xs font-semibold text-slate-600 dark:text-slate-200 hover:text-indigo-600 flex items-center gap-1 transition-all cursor-pointer backdrop-blur-xs"
+                    className="pointer-events-auto px-2.5 py-1 rounded-full bg-white/95 dark:bg-slate-800/95 border border-slate-200/90 dark:border-slate-700 shadow-sm text-2xs font-semibold text-slate-600 dark:text-slate-200 hover:text-indigo-600 flex items-center gap-1 transition-[transform,background-color,border-color,color,opacity] cursor-pointer backdrop-blur-xs"
                     title="回到对话顶部"
                   >
                     <ArrowUp className="w-3 h-3" />
@@ -3356,7 +3356,7 @@ export default function Chat() {
         {showFiles && (
           <div
             onMouseDown={handleNotePanelResizeStart}
-            className="hidden md:flex items-center justify-center w-1.5 hover:w-2 -mx-1 hover:mx-0 bg-transparent hover:bg-amber-500/30 active:bg-amber-500 cursor-col-resize transition-all shrink-0 rounded-full my-6 z-10 group"
+            className="hidden md:flex items-center justify-center w-1.5 hover:w-2 -mx-1 hover:mx-0 bg-transparent hover:bg-amber-500/30 active:bg-amber-500 cursor-col-resize transition-[transform,background-color,border-color,color,opacity] shrink-0 rounded-full my-6 z-10 group"
             title="拖拽调节知识库伴读分栏宽度"
           >
             <div className="w-0.5 h-6 bg-slate-300 group-hover:bg-amber-500 rounded-full" />
@@ -3447,7 +3447,7 @@ export default function Chat() {
                       handleSelectAgent(agent)
                       setShowAgentPicker(false)
                     }}
-                    className={`w-full p-3 rounded-2xl border text-left transition-all flex items-center gap-3 ${
+                    className={`w-full p-3 rounded-2xl border text-left transition-[transform,background-color,border-color,color,opacity] flex items-center gap-3 ${
                       isSelected
                         ? 'border-indigo-500 bg-indigo-50/70 shadow-xs'
                         : 'border-slate-200 bg-slate-50/50'
