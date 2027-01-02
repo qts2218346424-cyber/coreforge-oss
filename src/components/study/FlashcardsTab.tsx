@@ -422,8 +422,39 @@ export default function FlashcardsTab() {
     })
   }, [scopedCards, onlyForgotten, searchQuery])
 
+  const todayPrefix = new Date().toISOString().slice(0, 10)
+  const reviewedTodayCount = useMemo(
+    () => cards.filter(c => c.lastReviewedAt?.slice(0, 10) === todayPrefix).length,
+    [cards, todayPrefix]
+  )
+  const reviewedTodayPct = cards.length === 0 ? 0 : Math.min(100, Math.round((reviewedTodayCount / cards.length) * 100))
+
   return (
-    <div className="space-y-5">
+    <div className="space-y-4 sm:space-y-5">
+      {cards.length > 0 && (
+        <div className="rounded-2xl border border-slate-200/85 bg-white px-3.5 py-2.5 shadow-2xs space-y-1.5">
+          <div className="flex items-center justify-between gap-2 text-xs">
+            <span className="font-semibold text-slate-800">
+              今日闪卡进度：<span className="font-mono tabular-nums">{reviewedTodayCount} / {cards.length}</span>
+            </span>
+            <span className={`font-bold text-[11px] px-2 py-0.5 rounded-full ${
+              reviewedTodayPct >= 100
+                ? 'bg-emerald-500/15 text-emerald-700'
+                : 'bg-indigo-500/10 text-indigo-700'
+            }`}>
+              {reviewedTodayPct >= 100 ? '今日已清空' : `${reviewedTodayPct}%`}
+            </span>
+          </div>
+          <div className="h-1.5 w-full rounded-full bg-slate-100 overflow-hidden">
+            <div
+              className={`h-full rounded-full transition-[width] duration-300 ${
+                reviewedTodayPct >= 100 ? 'bg-emerald-500' : 'bg-indigo-600'
+              }`}
+              style={{ width: `${reviewedTodayPct}%` }}
+            />
+          </div>
+        </div>
+      )}
       <MobileFlashcardSwipeHint cards={cards} />
       <FlashcardForecastBar cards={cards} />
       {loadError && (
@@ -868,21 +899,21 @@ export default function FlashcardsTab() {
                       </span>
                     </div>
 
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-2 w-full sm:w-auto">
                       <button
                         onClick={e => handleReviewCard(card.id, false, e)}
-                        className="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold transition-colors cursor-pointer flex items-center gap-1"
+                        className="flex-1 sm:flex-none min-h-[42px] sm:min-h-0 px-3 py-1.5 sm:px-2.5 sm:py-1 rounded-xl sm:rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold transition-colors cursor-pointer flex items-center justify-center gap-1"
                         title="标记为模糊，增加复习权重"
                       >
-                        <Frown className="w-3 h-3" />
+                        <Frown className="w-3.5 h-3.5 sm:w-3 sm:h-3" />
                         <span>模糊</span>
                       </button>
                       <button
                         onClick={e => handleReviewCard(card.id, true, e)}
-                        className="px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-semibold transition-colors cursor-pointer flex items-center gap-1"
+                        className="flex-1 sm:flex-none min-h-[42px] sm:min-h-0 px-3 py-1.5 sm:px-2.5 sm:py-1 rounded-xl sm:rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-semibold transition-colors cursor-pointer flex items-center justify-center gap-1"
                         title="已记住"
                       >
-                        <Smile className="w-3 h-3" />
+                        <Smile className="w-3.5 h-3.5 sm:w-3 sm:h-3" />
                         <span>记住</span>
                       </button>
                     </div>

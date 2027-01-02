@@ -1,5 +1,11 @@
 import { getAuthHeaders, getStoredUser } from '../services/auth'
 import MobileQuizSwipeDeck from '../components/mobile/MobileQuizSwipeDeck'
+import {
+  clearQuestionEliminated,
+  computeQuizStreak,
+  toggleEliminatedOption,
+  type EliminatedOptionsMap,
+} from '../features/quiz/quizEliminateLogic'
 import { useAuth } from '../contexts/AuthContext'
 import {
   isDomainEnabled,
@@ -245,6 +251,11 @@ export default function Quiz({ lockedDomain }: QuizProps = {}) {
   const [answers, setAnswers] = useState<Record<string, string>>({})
   const [selectedOption, setSelectedOption] = useState<string | null>(null)
   const [multiDraft, setMultiDraft] = useState<string[]>([])
+  const [eliminatedMap, setEliminatedMap] = useState<EliminatedOptionsMap>({})
+  const quizStreakStats = useMemo(
+    () => computeQuizStreak(answers, questions),
+    [answers, questions],
+  )
   const [passageExpanded, setPassageExpanded] = useState<boolean>(true)
   const [resultExpandedPassages, setResultExpandedPassages] = useState<Set<string>>(new Set())
   const [blankInput, setBlankInput] = useState('')
@@ -3818,6 +3829,30 @@ export default function Quiz({ lockedDomain }: QuizProps = {}) {
               </div>
 
               {/* Question Meta Badges */}
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5 min-w-0">
+                <div className="flex items-center gap-1.5 text-[11px] font-medium text-slate-500">
+                  <span>已答 {quizStreakStats.answeredCount} / {quizStreakStats.totalCount}</span>
+                  {quizStreakStats.answeredCount > 0 && (
+                    <span className="px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-700 font-semibold tabular-nums">
+                      正确率 {quizStreakStats.accuracyPct}%
+                    </span>
+                  )}
+                  {quizStreakStats.currentStreak >= 2 && (
+                    <span className="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 border border-amber-500/25 font-bold tabular-nums">
+                      连对 {quizStreakStats.currentStreak} 题
+                    </span>
+                  )}
+                </div>
+                {(eliminatedMap[currentQ.id]?.length ?? 0) > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setEliminatedMap(prev => clearQuestionEliminated(prev, currentQ.id))}
+                    className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-600 cursor-pointer transition-colors"
+                  >
+                    恢复已排除 ({eliminatedMap[currentQ.id].length})
+                  </button>
+                )}
+              </div>
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 min-w-0">
                 <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 min-w-0">
                   <span className={`text-2xs font-bold px-2.5 py-0.5 rounded-full ${
@@ -3979,8 +4014,12 @@ export default function Quiz({ lockedDomain }: QuizProps = {}) {
                       : key === stdLetters
 
                     const isMissedCorrect = showResult && isMultiChoice && isCorrectAnswer && !isSelected
+                    const isEliminated = !showResult && Boolean(eliminatedMap[currentQ.id]?.includes(key))
 
                     let btnStyle = 'border-slate-200/85 bg-white hover:border-slate-300 hover:bg-slate-50/60 text-slate-800'
+                    if (isEliminated && !isSelected) {
+                      btnStyle = 'border-dashed border-slate-200 bg-slate-50/70 text-slate-400 opacity-55'
+                    }
                     if (isSelected && !showResult) {
                       btnStyle = isMultiChoice
                         ? 'border-purple-600 bg-purple-50/75 ring-1 ring-purple-500 text-purple-950 font-semibold shadow-xs'
@@ -4023,9 +4062,36 @@ export default function Quiz({ lockedDomain }: QuizProps = {}) {
                           {key}
                         </span>
 
-                        <div className="flex-1 min-w-0 text-sm pt-0.5 leading-relaxed quiz-option-scroll">
+                        <div className={`flex-1 min-w-0 text-sm pt-0.5 leading-relaxed quiz-option-scroll ${isEliminated && !isSelected ? 'line-through decoration-slate-400' : ''}`}>
                           <MarkdownRenderer content={optionText} inline />
                         </div>
+
+                        {!showResult && !hasSubmitted && (
+                          <span
+                            role="button"
+                            tabIndex={0}
+                            aria-label={isEliminated ? `恢复选项 ${key}` : `排除选项 ${key}`}
+                            title={isEliminated ? '恢复此选项' : '用排除法划掉此选项'}
+                            onClick={(e) => {
+                              e.stopPropagation()
+                              setEliminatedMap(prev => toggleEliminatedOption(prev, currentQ.id, key))
+                            }}
+                            onKeyDown={(e) => {
+                              if (e.key === 'Enter' || e.key === ' ') {
+                                e.preventDefault()
+                                e.stopPropagation()
+                                setEliminatedMap(prev => toggleEliminatedOption(prev, currentQ.id, key))
+                              }
+                            }}
+                            className={`text-[10.5px] font-semibold px-2 py-1 rounded-lg border shrink-0 mt-0.5 transition-colors cursor-pointer select-none ${
+                              isEliminated
+                                ? 'bg-slate-200 text-slate-700 border-slate-300'
+                                : 'bg-slate-50 hover:bg-rose-50 text-slate-400 hover:text-rose-600 border-slate-200/80 hover:border-rose-200'
+                            }`}
+                          >
+                            {isEliminated ? '恢复' : '排除'}
+                          </span>
+                        )}
 
                         {/* 多选题揭晓答案时的精细正误徽章（选对 / 漏选 / 错选） */}
                         {showResult && isMultiChoice && (

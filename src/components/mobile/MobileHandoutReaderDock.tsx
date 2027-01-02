@@ -1,4 +1,4 @@
-import { Eye, EyeOff, List, Palette, Sparkles, Type } from 'lucide-react'
+import { ArrowUp, Eye, EyeOff, List, Palette, Sparkles, Type } from 'lucide-react'
 import {
   formatPaperThemeLabel,
   formatReaderFontLabel,
@@ -19,6 +19,7 @@ export interface MobileHandoutReaderDockProps {
   onCyclePaperTheme: () => void
   onToggleCloze: () => void
   onToggleAi: () => void
+  onScrollTop?: () => void
 }
 
 export default function MobileHandoutReaderDock({
@@ -34,6 +35,7 @@ export default function MobileHandoutReaderDock({
   onCyclePaperTheme,
   onToggleCloze,
   onToggleAi,
+  onScrollTop,
 }: MobileHandoutReaderDockProps) {
   const safePct = Math.max(0, Math.min(100, Math.round(progressPct)))
   const baseBtn = `cf-pressable min-h-[44px] flex-1 flex flex-col items-center justify-center gap-0.5 rounded-xl text-[10px] font-medium cursor-pointer transition-colors`
@@ -54,6 +56,23 @@ export default function MobileHandoutReaderDock({
           : 'cf-mobile-surface border-slate-200/85'
       }`}
     >
+      {/* 滚动超过 15% 时提供单手一键回顶轻圆钮 */}
+      {onScrollTop && safePct >= 15 && (
+        <button
+          type="button"
+          onClick={onScrollTop}
+          aria-label={`回到讲义顶部，当前进度 ${safePct}%`}
+          className={`cf-pressable absolute -top-12 right-3 h-9 px-2.5 rounded-full border shadow-md inline-flex items-center gap-1 text-[11px] font-mono font-semibold cursor-pointer ${
+            isDark
+              ? 'bg-zinc-900/95 border-white/15 text-slate-100'
+              : 'bg-white/95 border-slate-200 text-slate-800'
+          }`}
+        >
+          <ArrowUp className="w-3.5 h-3.5" />
+          <span>{safePct}%</span>
+        </button>
+      )}
+
       {/* 顶部 2px 实时阅读进度条 */}
       <div
         aria-hidden="true"
