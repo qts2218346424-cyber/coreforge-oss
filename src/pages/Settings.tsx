@@ -3,6 +3,11 @@ import { createPortal } from 'react-dom'
 import { useAuth } from '../contexts/AuthContext'
 import DangoAvatar, { DangoColorPicker } from '../components/DangoAvatar'
 import LuluAvatar, { PET_PERSONA_LIST, useActivePetPersona, usePetEnabled, PetChibiHead, usePetReminderConfig } from '../components/Pet/LuluAvatar'
+import {
+  DESKTOP_PET_FLOAT_EVENT,
+  getSavedDesktopPetFreeFloat,
+  setSavedDesktopPetFreeFloat,
+} from '../components/layout/CompanionDynamicPill'
 import SystemDoctorCard from '../components/SystemDoctorCard'
 import SettingsDiagnosticsCard from '../components/settings/SettingsDiagnosticsCard'
 import MobileDataSaverToggle from '../components/mobile/MobileDataSaverToggle'
@@ -49,7 +54,17 @@ export default function Settings() {
   const [profileSavedTip, setProfileSavedTip] = useState(false)
   const [activePetPersona, setActivePetPersona] = useActivePetPersona()
   const [petEnabled, setPetEnabled] = usePetEnabled()
+  const [desktopPetFreeFloat, setDesktopPetFreeFloat] = useState<boolean>(() => getSavedDesktopPetFreeFloat())
   const [petReminders, setPetReminders] = usePetReminderConfig()
+
+  useEffect(() => {
+    const syncFloat = (e: Event) => {
+      const detail = (e as CustomEvent<boolean>).detail
+      setDesktopPetFreeFloat(typeof detail === 'boolean' ? detail : getSavedDesktopPetFreeFloat())
+    }
+    window.addEventListener(DESKTOP_PET_FLOAT_EVENT, syncFloat)
+    return () => window.removeEventListener(DESKTOP_PET_FLOAT_EVENT, syncFloat)
+  }, [])
 
   // 判别「开源桌面端/本地单机」与「线上多租户云端站」
   const isElectron = typeof window !== 'undefined' && Boolean((window as any).electronAPI || (window as any).electron)
@@ -1192,6 +1207,9 @@ export default function Settings() {
                     onClick={() => {
                       const next = !petEnabled
                       setPetEnabled(next)
+                      if (next) {
+                        setSavedDesktopPetFreeFloat(true)
+                      }
                       setMessage({
                         type: 'success',
                         text: next ? `已打开桌面伴学宠物「${activePetPersona.name}」！` : '已关闭桌面伴学宠物（可在系统设置随时重新打开）。',
@@ -1210,6 +1228,43 @@ export default function Settings() {
                       aria-hidden="true"
                       className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${
                         petEnabled ? 'translate-x-5' : 'translate-x-0'
+                      }`}
+                    />
+                  </button>
+                </div>
+              </div>
+
+              <div className="pt-2 border-t border-slate-200/70 flex flex-wrap items-center justify-between gap-2">
+                <span className="text-2xs font-semibold text-slate-600">桌面 3D 悬浮萌宠本体</span>
+                <div className="flex items-center gap-2">
+                  <span className="text-2xs text-slate-500">
+                    {petEnabled && desktopPetFreeFloat ? '已放出显示' : '仅保留灵动岛'}
+                  </span>
+                  <button
+                    type="button"
+                    disabled={!petEnabled}
+                    onClick={() => {
+                      const next = !desktopPetFreeFloat
+                      setSavedDesktopPetFreeFloat(next)
+                      setMessage({
+                        type: 'success',
+                        text: next
+                          ? `已放出 3D 悬浮萌宠「${activePetPersona.name}」！`
+                          : '已收起 3D 悬浮萌宠，保留底部灵动岛。',
+                      })
+                      setTimeout(() => setMessage(null), 2500)
+                    }}
+                    className={`relative inline-flex h-5 w-9 shrink-0 rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
+                      !petEnabled ? 'cursor-not-allowed opacity-50 bg-slate-300' : desktopPetFreeFloat ? 'cursor-pointer bg-amber-500' : 'cursor-pointer bg-slate-300'
+                    }`}
+                    role="switch"
+                    aria-checked={petEnabled && desktopPetFreeFloat}
+                    aria-label="放出或收起桌面 3D 悬浮萌宠"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${
+                        petEnabled && desktopPetFreeFloat ? 'translate-x-4' : 'translate-x-0'
                       }`}
                     />
                   </button>

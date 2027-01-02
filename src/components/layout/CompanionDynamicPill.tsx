@@ -107,6 +107,9 @@ export function getSavedDesktopPetFreeFloat(): boolean {
 export function setSavedDesktopPetFreeFloat(enabled: boolean) {
   try {
     localStorage.setItem(DESKTOP_PET_FLOAT_KEY, enabled ? '1' : '0')
+    if (enabled) {
+      localStorage.removeItem('coreforge_pet_hidden')
+    }
   } catch {
     // ignore
   }
@@ -731,7 +734,11 @@ export default function CompanionDynamicPill({
       <div className="flex items-center justify-between pt-0.5 text-[11px]">
         <button
           type="button"
-          onClick={() => setSavedDesktopPetFreeFloat(!freeFloatPet)}
+          onClick={() => {
+            const next = !freeFloatPet
+            setSavedDesktopPetFreeFloat(next)
+            if (next) setExpanded(false)
+          }}
           className={`hover:underline cursor-pointer ${isDark ? 'text-zinc-400' : 'text-slate-500'}`}
         >
           {freeFloatPet ? '🔽 收起桌面大号萌宠' : '✨ 放出桌面 3D 萌宠'}
