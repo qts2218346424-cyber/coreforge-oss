@@ -28,6 +28,7 @@ import {
   type HitZone,
 } from './NailongRigAvatar'
 import { FEIYU_DIALOGUES, FEIYU_CLICK_LINES } from './FeiyuRigAvatar'
+import { DESKTOP_PET_FLOAT_EVENT } from '../layout/CompanionDynamicPill'
 
 export type { PetMood }
 
@@ -267,10 +268,16 @@ export default function DesktopPet({ onOpenQuickPractice }: DesktopPetProps) {
   const petBoxWidth = minimized ? (isMobile ? 124 : 138) : petSize
 
   useEffect(() => {
-    if (isMobile && isQuizPage) {
-      setMinimized(true)
+    const handleFloatChange = (e: Event) => {
+      const detail = (e as CustomEvent<boolean>).detail
+      if (detail === true) {
+        setPetHidden(false)
+        setMinimized(false)
+      }
     }
-  }, [isMobile, isQuizPage])
+    window.addEventListener(DESKTOP_PET_FLOAT_EVENT, handleFloatChange)
+    return () => window.removeEventListener(DESKTOP_PET_FLOAT_EVENT, handleFloatChange)
+  }, [])
 
   useEffect(() => {
     if (typeof window === 'undefined') return
@@ -1355,7 +1362,7 @@ export default function DesktopPet({ onOpenQuickPractice }: DesktopPetProps) {
     return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`
   }
 
-  if (isChatPage || (isMobile && isQuizPage)) {
+  if (isChatPage) {
     return null
   }
 
